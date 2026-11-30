@@ -82,9 +82,18 @@ Open the printed address in **Google Chrome** and allow the microphone.
 
 ## The teacher view (a demo)
 
-A simple version of the classroom half, with no sign-in and a made-up class of
-eight. It is not connected to the student practice in this demo, and nothing is
-sent anywhere.
+A simple version of the teacher's side, with no sign-in. The teacher view sends
+nothing anywhere. It has two tabs.
+
+**Home practice** shows what the app measured from practice done in the same
+browser: sessions, effort points, streak and stage, the focus the rules picked
+and its confidence, and for each recording the seconds, words, pace, filler
+words, silence, pauses, volume evenness and pitch movement (whichever could be
+measured). It shows no self-check answers or reflections, and no recording or
+transcript is kept. The numbers describe a recording and are not grades.
+
+**Live class** uses a made-up class of eight, which is not connected to that
+practice.
 
 - **Plan.** Small groups or whole class, and a class activity. Students carry a
   readiness label (sample data), listed alphabetically. No score or ranking.
@@ -232,6 +241,7 @@ backend and a fuller teacher's tool for live class turns.
 ## Privacy
 
 Practice data stays in your browser (**Settings → Reset** clears it). The
+**Teacher view** shows its measurements to anyone using the same browser. The
 recording is held in memory only. Chrome's speech recognition sends audio to
 Google to turn it into text. With a Gemini key, the recording is also sent to
 Google's Gemini API.

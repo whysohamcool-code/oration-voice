@@ -4,7 +4,28 @@ import type { ScheduleEntry } from './shared/scheduling.ts'
 import type { Answers } from './intake.ts'
 import type { Rubric } from './shared/rubric.ts'
 
+/** What was measured from one recording. Null means it was not measured. */
+export interface PracticeEntry {
+  at: string | null
+  prompt: string
+  source: string
+  seconds: number | null
+  words: number | null
+  wordsPerMinute: number | null
+  fillers: number | null
+  fillersPerMinute: number | null
+  pauseRatio: number | null
+  pauses: number | null
+  longestPause: number | null
+  volumeEvenness: number | null
+  pitchSemitones: number | null
+  focus: string | null
+  confidence: string | null
+}
+
 export interface State {
+  /** One entry per recording, oldest first. */
+  log: PracticeEntry[]
   xp: number
   streak: number
   lastActive: string | null
@@ -24,17 +45,44 @@ const KEY = 'oration.demo'
 const GEMINI = 'oration.geminiKey'
 const fresh = (): State => ({
   xp: 0, streak: 0, lastActive: null, stage: 0, reps: 0, sessions: 0,
-  takes: [], schedule: [], focus: null, asked: false, intake: null,
+  takes: [], schedule: [], focus: null, asked: false, intake: null, log: [],
 })
+
+/** Practice saved before there was a log still has its measurements. */
+function fromTakes(takes: SubmissionSignals[]): PracticeEntry[] {
+  return takes.map((t) => ({
+    at: null, prompt: '', source: '',
+    seconds: t.duration_seconds ?? null,
+    words: t.word_count ?? null,
+    wordsPerMinute: t.words_per_minute ?? null,
+    fillers: null,
+    fillersPerMinute: t.filler_per_minute ?? null,
+    pauseRatio: t.pause_ratio ?? null,
+    pauses: t.pause_count ?? null,
+    longestPause: t.longest_pause_seconds ?? null,
+    volumeEvenness: t.volume_consistency ?? null,
+    pitchSemitones: t.pitch_variation_semitones ?? null,
+    focus: null, confidence: null,
+  }))
+}
 
 let memory = fresh()
 
 export function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) memory = { ...fresh(), ...JSON.parse(raw) }
+    if (raw) {
+      const stored = JSON.parse(raw)
+      memory = { ...fresh(), ...stored }
+      if (!stored.log) memory.log = fromTakes(memory.takes)
+    }
   } catch { /* private window: keep it in memory */ }
   return memory
+}
+
+export function logPractice(entry: PracticeEntry): void {
+  const state = load()
+  save({ ...state, log: [...state.log, entry].slice(-20) })
 }
 
 export function save(state: State): void {

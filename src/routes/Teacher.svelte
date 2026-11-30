@@ -1,7 +1,9 @@
 <script lang="ts">
   // The classroom half, as a small demo: plan an activity, score live turns,
-  // and see the one line each student would receive. No sign-in. The class is
-  // made up, and nothing leaves this browser.
+  // and see the one line each student would receive, plus the measurements from
+  // practice done in this browser. No sign-in. The class is made up, and the
+  // teacher view sends nothing anywhere.
+  import TeacherPractice from './TeacherPractice.svelte'
   import activitiesJson from '../../content/published/activities.json'
   import {
     DIMENSIONS, QUICK, isSafeForStudent, isScored, shapeNextStepFor, weakest,
@@ -29,6 +31,7 @@
   }))
 
   let cls = $state<ClassState>(loadClass())
+  let view = $state<'class' | 'practice'>('class')
   let scoring = $state<string | null>(null)
   let draft = $state<Rubric>({})
 
@@ -108,15 +111,26 @@
   <div class="top card">
     <p class="eyebrow">Teacher view · demo</p>
     <h1 class="display">
-      {cls.stage === 'plan' ? 'Plan the class' : cls.stage === 'live' ? 'Class is running' : 'After class'}
+      {view === 'practice' ? 'Home practice'
+        : cls.stage === 'plan' ? 'Plan the class'
+        : cls.stage === 'live' ? 'Class is running' : 'After class'}
     </h1>
     <p class="note">
-      A made-up class of eight. No sign-in, nothing is sent, and it is not
-      connected to the student practice in this demo.
+      {view === 'practice'
+        ? 'Measured from the practice done in this browser. No sign-in.'
+        : 'A made-up class of eight. No sign-in, and the teacher view sends nothing.'}
     </p>
+    <div class="two switch">
+      <button class="pick" class:on={view === 'class'} aria-pressed={view === 'class'}
+              onclick={() => (view = 'class')}>Live class</button>
+      <button class="pick" class:on={view === 'practice'} aria-pressed={view === 'practice'}
+              onclick={() => (view = 'practice')}>Home practice</button>
+    </div>
   </div>
 
-  {#if cls.stage === 'plan'}
+  {#if view === 'practice'}
+    <TeacherPractice />
+  {:else if cls.stage === 'plan'}
     <section class="card">
       <p class="eyebrow">How will they speak?</p>
       <div class="two">
@@ -232,6 +246,7 @@
   .shell { max-width: 480px; margin: 0 auto; padding: 0 18px 32px; display: grid; gap: 14px; }
   .top h1 { margin-bottom: 6px; }
   .note { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .switch { margin-top: 14px; }
   .now { margin: 0; color: var(--ink-soft); font-size: 15px; }
   .fine { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -20,7 +20,7 @@ import {
 import type { Acoustics } from './acoustics'
 import { startingLevel, WORRIES } from './intake'
 import { geminiListen, type Heard } from './gemini'
-import { geminiKey, load, save, serverHasKey, today } from './store'
+import { geminiKey, load, logPractice, save, serverHasKey, today } from './store'
 import { stripDone, transcript as liveTranscript, transcriptFailed } from './voice'
 
 export const recordings = new Map<string, Blob>()
@@ -165,6 +165,17 @@ async function takesProcess(body: {
     const note = geminiFailed
       ? ' (Gemini did not answer, so check your key)'
       : ''
+    // No words, so only what the sound itself showed is logged.
+    logPractice({
+      at: new Date().toISOString(), prompt: body.promptText ?? '', source: 'waveform analysis only',
+      seconds, words: null, wordsPerMinute: null, fillers: null, fillersPerMinute: null,
+      pauseRatio: acoustics?.pause_ratio ?? null,
+      pauses: acoustics?.pause_count ?? null,
+      longestPause: acoustics?.longest_pause_seconds ?? null,
+      volumeEvenness: acoustics?.volume_consistency ?? null,
+      pitchSemitones: acoustics?.pitch_variation_semitones ?? null,
+      focus: null, confidence: null,
+    })
     return { ...waveformOnly(seconds, acoustics, transcriptFailed()), source: `waveform analysis${note}` }
   }
 
@@ -186,6 +197,20 @@ async function takesProcess(body: {
   s.takes = [...s.takes, signals].slice(-12)
   s.focus = result.gap
   save(s)
+  logPractice({
+    at: new Date().toISOString(), prompt: body.promptText ?? '', source,
+    seconds: metrics.duration_seconds,
+    words: metrics.word_count,
+    wordsPerMinute: metrics.words_per_minute,
+    fillers: metrics.filler_count,
+    fillersPerMinute: metrics.filler_per_minute,
+    pauseRatio: metrics.acoustics?.pause_ratio ?? null,
+    pauses: metrics.acoustics?.pause_count ?? null,
+    longestPause: metrics.acoustics?.longest_pause_seconds ?? null,
+    volumeEvenness: metrics.acoustics?.volume_consistency ?? null,
+    pitchSemitones: metrics.acoustics?.pitch_variation_semitones ?? null,
+    focus: labelFor(result.gap), confidence: result.confidence,
+  })
 
   const feedBack = [...(heard?.strengths ?? []), ...(heard?.observations ?? [])]
   if (!feedBack.length) {

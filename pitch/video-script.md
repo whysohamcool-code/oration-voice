@@ -15,11 +15,13 @@ practice data", and make sure no Gemini key is saved.
 | 1:05 | Done, reflection, Finish | "What went better than you feared?" |
 | 1:18 | Result screen, tap Hear this feedback | "No grade and no accent score. What I did, and what to do next." |
 | 1:40 | Practise tab, then Leaderboard | "Openers and warm-ups for before you speak. Points reward effort, never talent. These classmates are samples." |
-| 1:52 | Tap Teacher view | "Now the classroom half, as a demo with a made-up class. The teacher picks small groups or the whole class, and an activity. Students show a readiness label, never a score or ranking." |
+| 1:52 | Tap Teacher view, then Home practice | "The teacher side, as a demo. Here is what the app measured from the practice I just did: pace, fillers, silence and pauses. These describe a recording. They are not grades." |
+| 2:02 | Tap Live class | "In class, with a made-up class: the teacher picks groups or the whole class, and an activity. Students show a readiness label, never a score or ranking." |
 | 2:10 | Start class, tap a student, mark three things, Save turn. Do two students, one marked low on Shape | "After each turn the teacher taps what they saw. It takes a few seconds." |
 | 2:30 | Finish class | "Each student gets one next step, with no score. The teacher sees what to work on next." |
 | 2:45 | Plan or home screen | "The teacher gives the push, the voice gives the practice." |
 
 Show the real product. If it mishears you, record again and cut the retake. Say
-plainly that the teacher view is a demo: it uses a made-up class, it is not
-connected to the student's practice yet, and Hindi and Marathi are not built.
+plainly that the teacher view is a demo: the live class is made up, home practice
+shows only what was done in this browser, class feedback does not reach the
+student's practice yet, and Hindi and Marathi are not built.
