@@ -26,7 +26,14 @@ table{border-collapse:collapse;width:100%;font-size:19px}
 td,th{text-align:left;padding:10px 14px;border-bottom:1px solid #dde1f3;vertical-align:top}
 th{color:#2f45e6}td:first-child{font-weight:700}
 .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:46px;color:#12143a;display:block;line-height:1.1}
-.tight td,.tight th{padding:11px 14px}
+.snug{padding-top:44px}.snug h2{margin-bottom:20px}
+.snug .box{padding:16px 22px;font-size:18px;line-height:1.4}.snug .box b.t{font-size:21px;margin-bottom:5px}
+.dense{font-size:18px;line-height:1.3}
+.dense td,.dense th{padding:7px 12px}
+cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e6}
+.stats{margin:0 0 8px}.stats .num{color:#fff;font-size:36px}
+.snug .dark p{color:#fff;font-size:18px}
+.refs p{font-size:15px;line-height:1.35;padding-left:34px;text-indent:-34px;margin-bottom:7px;color:#12143a}
 .src{position:absolute;left:80px;right:80px;bottom:26px;font-size:14px;line-height:1.4;color:#5c5f85}
 </style>
 </head>
@@ -67,13 +74,50 @@ th{color:#2f45e6}td:first-child{font-weight:700}
   <div class="src">(1) Ministry of Education, UDISE+ 2024–25. (2) Ministry of Education, AISHE 2023–24. These count students and teachers, not people with speaking anxiety.</div>
 </section>
 
+<section class="snug">
+  <small>The psychology of the fear</small>
+  <h2>Why the fear lasts, and what research says reduces it</h2>
+  <p style="color:#12143a;font-weight:600;margin:-10px 0 14px">In Clark and Wells’s (1995) cognitive model of social phobia, these keep the fear going:</p>
+  <div class="three">
+    <div class="box"><b class="t">Attention turns inward</b>People watch themselves as they speak, and miss signs that things are going better than they think.</div>
+    <div class="box"><b class="t">Safety behaviours</b>Habits meant to prevent embarrassment stop them finding out that the fear is exaggerated.</div>
+    <div class="box"><b class="t">Replaying it afterwards</b>Going back over what seemed to go wrong helps keep the fear in place.</div>
+  </div>
+  <div class="box dark" style="margin-top:16px">
+    <b class="t">The evidence: this fear responds to psychological interventions</b>
+    <div class="three stats">
+      <div><span class="num">30</span>randomised controlled trials</div>
+      <div><span class="num">1,355</span>participants</div>
+      <div><span class="num">g = 0.74</span>less fear than control groups<br>(95% CI 0.61–0.87)</div>
+    </div>
+    <p>No theoretical approach clearly did better than the others, and technology-assisted delivery worked as well as face-to-face. The authors found some signs of publication bias (Ebrahimi et al., 2019). An older meta-analysis of self-report data found that skills training alone had the smallest effect (Allen et al., 1989).</p>
+  </div>
+  <div class="src">Clark and Wells wrote about social phobia; applying their model to everyday speaking fear is our extension. The trials did not test Oration. References: last slide.</div>
+</section>
+
+<section class="snug">
+  <small>From psychology to design</small>
+  <h2>Six research ideas, and where each one shows up</h2>
+  <table class="dense">
+    <tr><th style="width:285px">Principle</th><th style="width:450px">What the research says or proposes</th><th>In Oration</th></tr>
+    <tr><td>Graded exposure<cite>(Wolpe, 1958)</cite></td><td>Approach what you fear in manageable steps</td><td>Short answers in private first; longer speaking only after repeats</td></tr>
+    <tr><td>Expectancy violation<cite>(Craske et al., 2014)</cite></td><td>Test what you expect to go wrong. Feeling calm is not the main aim</td><td>After speaking: “What went better than you feared?”</td></tr>
+    <tr><td>Cognitive reappraisal<cite>(Beck, 1976)</cite></td><td>Examine the thought that drives the feeling</td><td>Before speaking, can look at their worry another way</td></tr>
+    <tr><td>Self-efficacy<cite>(Bandura, 1977)</cite></td><td>Succeeding yourself is the most dependable source of self-belief</td><td>Moves up only after enough repeats and sessions</td></tr>
+    <tr><td>Feedback and attention<cite>(Kluger &amp; DeNisi, 1996; Hattie &amp; Timperley, 2007)</cite></td><td>Feedback can lower performance, more so as attention shifts to the self. Show where to go next</td><td>One next step about the speaking. No grade, no label</td></tr>
+    <tr><td>Spaced practice<cite>(Cepeda et al., 2006)</cite></td><td>Spaced study beats massed study. Shown for verbal recall; using it for speaking is our extrapolation</td><td>Questions return after 1, 3, 7, 14 and 30 days (our chosen gaps)</td></tr>
+  </table>
+  <p class="line" style="margin-top:14px;font-size:19px">At home there is no audience, so private practice is only the first step. The fear of being judged has to be tested in front of people. That is what the class phase is for.</p>
+  <div class="src">The research informs the design. It does not show that Oration works: the app has not yet been tested for effect.</div>
+</section>
+
 <section>
   <small>The product we are building</small>
   <h2>A two-phase loop: a teacher gives the push, the voice gives the practice</h2>
   <div class="two">
     <div class="box"><b class="t">Phase 1 · In class</b>
       <ul>
-        <li>Peer activities, designed on exposure and reframing research, to take the sting out of being judged.</li>
+        <li>Peer activities, designed around exposure (Wolpe, 1958) and reframing (Beck, 1976), to take the sting out of being judged.</li>
         <li>Mixed cohorts, so no child is left behind.</li>
         <li>The teacher gives feedback on what AI shouldn't judge: posture, presence and confidence in the room.</li>
       </ul>
@@ -102,21 +146,6 @@ th{color:#2f45e6}td:first-child{font-weight:700}
 </section>
 
 <section>
-  <small>Our method</small>
-  <h2>One practice session, and the research behind each step</h2>
-  <table class="tight">
-    <tr><th>Step</th><th>What the student does</th><th>Why</th></tr>
-    <tr><td>Settle</td><td>Slow breathing, a warm-up, a worry to reframe</td><td>Cognitive and skills approaches are among the studied treatments (1, 2)</td></tr>
-    <tr><td>Speak</td><td>Answers a short question aloud, in private</td><td>Graded exposure: the feared act in small steps (1, 3)</td></tr>
-    <tr><td>Reflect</td><td>“What went better than you feared?”</td><td>Finding the feared result did not happen matters more than feeling calm (4)</td></tr>
-    <tr><td>One next step</td><td>Hears what was measured and what to do now</td><td>Say what to do next, and keep attention off the self (5, 6)</td></tr>
-    <tr><td>Come back</td><td>Meets questions again after 1, 3, 7, 14, 30 days</td><td>Spacing beats massed practice (7). The exact gaps are our choice</td></tr>
-    <tr><td>Move up</td><td>Speaks longer only after enough repeats</td><td>Your own successes build self-belief most dependably (8)</td></tr>
-  </table>
-  <div class="src">(1) Allen, Hunter &amp; Donohue, 1989. (2) Beck, 1976. (3) Wolpe, 1958. (4) Craske et al., 2014. (5) Hattie &amp; Timperley, 2007. (6) Kluger &amp; DeNisi, 1996. (7) Cepeda et al., 2006. (8) Bandura, 1977. Full references are in the README. These support the design; Oration has not yet been tested for effect.</div>
-</section>
-
-<section>
   <small>Our methodology</small>
   <h2>The app measures, written rules decide, the student gets one step</h2>
   <div class="three">
@@ -125,10 +154,9 @@ th{color:#2f45e6}td:first-child{font-weight:700}
     <div class="box dark"><b class="t">3 · Decide</b>Written rules pick one focus and say how confident they are. A model never picks it. The focus shapes the next warm-ups.</div>
   </div>
   <div class="two" style="margin-top:18px">
-    <div class="box"><b class="t">What we never do</b>No grade or labels (6, 9). No accent score, because accent and being understood are partly separate (10). No ranking of talent. No diagnosis.</div>
+    <div class="box"><b class="t">What we never do</b>No grade or labels (Kluger &amp; DeNisi, 1996). No accent score: a strong accent does not necessarily make speech hard to understand (Munro &amp; Derwing, 1995). No ranking of talent. No diagnosis.</div>
     <div class="box"><b class="t">How far to trust it</b>The thresholds, practice gaps and starting rules are reasoned choices, not fitted to data. A pilot has to show whether the fear actually drops.</div>
   </div>
-  <div class="src">(6) Kluger &amp; DeNisi, 1996. (9) Clark &amp; Wells, 1995. (10) Munro &amp; Derwing, 1995.</div>
 </section>
 
 <section>
@@ -199,6 +227,25 @@ th{color:#2f45e6}td:first-child{font-weight:700}
   </table>
   <p class="line">Logins and streaks don't count. The real test comes later: an interview or a townhall.</p>
   <img class="ori" src="../public/ori-cheer.png" alt="" style="width:170px;bottom:100px;right:80px">
+</section>
+
+<section class="snug">
+  <small>References</small>
+  <h2>The research this deck cites</h2>
+  <div class="refs">
+    <p>Allen, M., Hunter, J. E., &amp; Donohue, W. A. (1989). Meta-analysis of self-report data on the effectiveness of public speaking anxiety treatment techniques. <i>Communication Education, 38</i>(1), 54–76.</p>
+    <p>Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. <i>Psychological Review, 84</i>(2), 191–215. https://doi.org/10.1037/0033-295X.84.2.191</p>
+    <p>Beck, A. T. (1976). <i>Cognitive therapy and the emotional disorders.</i> International Universities Press.</p>
+    <p>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <i>Psychological Bulletin, 132</i>(3), 354–380. https://doi.org/10.1037/0033-2909.132.3.354</p>
+    <p>Clark, D. M., &amp; Wells, A. (1995). A cognitive model of social phobia. In R. G. Heimberg, M. R. Liebowitz, D. A. Hope, &amp; F. R. Schneier (Eds.), <i>Social phobia: Diagnosis, assessment, and treatment</i> (pp. 69–93). Guilford Press.</p>
+    <p>Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., &amp; Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. <i>Behaviour Research and Therapy, 58</i>, 10–23. https://doi.org/10.1016/j.brat.2014.04.006</p>
+    <p>Ebrahimi, O. V., Pallesen, S., Kenter, R. M. F., &amp; Nordgreen, T. (2019). Psychological interventions for the fear of public speaking: A meta-analysis. <i>Frontiers in Psychology, 10</i>, 488. https://doi.org/10.3389/fpsyg.2019.00488</p>
+    <p>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <i>Review of Educational Research, 77</i>(1), 81–112. https://doi.org/10.3102/003465430298487</p>
+    <p>Kluger, A. N., &amp; DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. <i>Psychological Bulletin, 119</i>(2), 254–284.</p>
+    <p>Munro, M. J., &amp; Derwing, T. M. (1995). Foreign accent, comprehensibility, and intelligibility in the speech of second language learners. <i>Language Learning, 45</i>(1), 73–97. https://doi.org/10.1111/j.1467-1770.1995.tb00963.x</p>
+    <p>Wolpe, J. (1958). <i>Psychotherapy by reciprocal inhibition.</i> Stanford University Press.</p>
+  </div>
+  <div class="src">User figures on slide 3: Ministry of Education, UDISE+ 2024–25 and AISHE 2023–24.</div>
 </section>
 
 </body>

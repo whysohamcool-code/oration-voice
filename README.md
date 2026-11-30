@@ -95,6 +95,19 @@ kept in that browser only. No key is ever in this repository.
 lack of information, so the method is built around speaking, again and again, at
 a size the student can manage.
 
+### Why the fear lasts, and what reduces it
+
+In Clark and Wells’s (1995) cognitive model of social phobia, attention turned
+on oneself, safety behaviours and going over the event afterwards keep the fear
+going. Applying that model to everyday speaking fear is our extension.
+
+A meta-analysis of 30 randomised controlled trials (1,355 participants) found
+that psychological interventions reduced fear of public speaking compared with
+control groups (g = 0.74, 95% CI 0.61–0.87). No theoretical approach clearly did
+better than the others, technology-assisted delivery did as well as
+face-to-face, and the authors found some signs of publication bias (Ebrahimi et
+al. 2019). Those trials tested other interventions, not this app.
+
 ### One practice session
 
 | Step | What the student does | Why | Source |
@@ -104,7 +117,7 @@ a size the student can manage.
 | Speak | Answers a short question aloud, in private | Graded exposure: meet the feared act in small steps | Wolpe 1958; Allen et al. 1989 |
 | Reflect | Answers “What went better than you feared?” | In exposure work, what matters is finding that the feared result did not happen, more than feeling calm during the attempt | Craske et al. 2014 |
 | Hear one next step | Reads or hears what was measured and what to do now | Useful feedback says what to do next. Feedback that turns attention to the self can make performance worse | Hattie & Timperley 2007; Kluger & DeNisi 1996 |
-| Come back | Meets earlier questions again after 1, 3, 7, 14 and 30 days | Spaced practice beats massed practice. These exact gaps are our choice | Cepeda et al. 2006 |
+| Come back | Meets earlier questions again after 1, 3, 7, 14 and 30 days | Spaced study beats massed study. This was shown for verbal recall, so using it for speaking is our extrapolation. The exact gaps are our choice | Cepeda et al. 2006 |
 | Move up | Longer speaking comes only after enough repeats | Succeeding at the task yourself is the most dependable source of self-belief, so a step reached too early works against it | Bandura 1977 |
 
 ### How feedback is decided
@@ -120,9 +133,9 @@ a size the student can manage.
 ### What we deliberately never do
 
 - **No grade and no labels.** A reading describes one recording, not the person
-  (Kluger & DeNisi 1996; Clark & Wells 1995).
-- **No accent score.** Accent and being understood are partly separate things
-  (Munro & Derwing 1995).
+  (Kluger & DeNisi 1996).
+- **No accent score.** A strong accent does not necessarily make speech hard to
+  understand (Munro & Derwing 1995).
 - **No ranking of talent.** Points reward finished sessions only.
 - **No diagnosis.** Someone who says they avoid speaking is pointed gently to
   help, and can keep practising (performance-only social anxiety, DSM-5, is
@@ -148,6 +161,11 @@ that they avoid speaking is also shown a gentle pointer to a helpline.
   Allen et al. 1989, Cepeda et al. 2006, and the figures cited from Kluger &
   DeNisi and Hattie & Timperley. The other sources are widely cited works that
   the notes do not mark as checked in that way.
+- At home there is no audience, so private practice is only the first step. The
+  fear of being judged has to be tested in front of people, which is what the
+  class phase of the full product is for.
+- The figures above from Ebrahimi et al. were checked against the publisher’s
+  page.
 - In Allen et al., combined approaches did well and skills training alone had the
   smallest effect. That is why this is not only a delivery drill. Their result
   for all three combined rests on just two small studies.
@@ -169,12 +187,13 @@ which we will confirm before use.
 - Allen, M., Hunter, J. E., & Donohue, W. A. (1989). Meta-analysis of self-report data on the effectiveness of public speaking anxiety treatment techniques. *Communication Education, 38*(1), 54–76.
 - Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. *Psychological Review, 84*(2), 191–215.
 - Beck, A. T. (1976). *Cognitive Therapy and the Emotional Disorders.*
-- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks. *Psychological Bulletin, 132*(3), 354–380.
-- Clark, D. M., & Wells, A. (1995). A cognitive model of social phobia. In *Social Phobia* (Guilford).
+- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380.
+- Clark, D. M., & Wells, A. (1995). A cognitive model of social phobia. In R. G. Heimberg, M. R. Liebowitz, D. A. Hope, & F. R. Schneier (Eds.), *Social phobia: Diagnosis, assessment, and treatment* (pp. 69–93). Guilford Press.
 - Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., & Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. *Behaviour Research and Therapy, 58*, 10–23.
+- Ebrahimi, O. V., Pallesen, S., Kenter, R. M. F., & Nordgreen, T. (2019). Psychological interventions for the fear of public speaking: A meta-analysis. *Frontiers in Psychology, 10*, 488. https://doi.org/10.3389/fpsyg.2019.00488
 - Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112.
 - Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance. *Psychological Bulletin, 119*(2), 254–284.
-- Munro, M. J., & Derwing, T. M. (1995). Foreign accent, comprehensibility, and intelligibility. *Language Learning, 45*(1), 73–97.
+- Munro, M. J., & Derwing, T. M. (1995). Foreign accent, comprehensibility, and intelligibility in the speech of second language learners. *Language Learning, 45*(1), 73–97.
 - Wolpe, J. (1958). *Psychotherapy by Reciprocal Inhibition.*
 - Yaikhong, K., & Usaha, S. (2012). A measure of EFL public speaking class anxiety. *English Language Teaching, 5*(12), 23–35.
 
