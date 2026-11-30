@@ -64,7 +64,9 @@ Open the printed address in **Google Chrome** and allow the microphone.
 
 ## Try it in two minutes
 
-1. Tap **Start today's task**.
+1. Tap **Start today's task**. The first time, answer three short questions about
+   how speaking feels (or skip them). They choose your first topics, warm-ups and
+   the worry to reframe.
 2. Optional: **Hear the question**, or open **Need a moment first?** for
    breathing, a warm-up or a worry to reframe.
 3. Tap the record button and answer aloud (speech recognition expects English). Say **"I am done"** (or tap stop).
@@ -85,6 +87,18 @@ Open the printed address in **Google Chrome** and allow the microphone.
 
 With Docker, `GEMINI_API_KEY` stays on the server. A key typed into Settings is
 kept in that browser only. No key is ever in this repository.
+
+## How the starting questions are used
+
+| Question | What it changes |
+|---|---|
+| How speaking in front of others feels | With the next answer, the level of the first topics |
+| Who you could speak in front of today | Familiar topics, stories and explanations, or opinions |
+| Biggest worry | The thought to reframe, and which warm-ups come first |
+
+The rules are in `src/lib/intake.ts`. They are our own questions, not a
+validated anxiety scale, and they give no score or label. Someone who answers
+that they avoid speaking is also shown a gentle pointer to a helpline.
 
 ## What is real and what is simplified
 

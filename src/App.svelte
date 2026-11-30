@@ -4,8 +4,9 @@
   import Speak from './routes/Speak.svelte'
   import Practise from './routes/Practise.svelte'
   import You from './routes/You.svelte'
+  import Onboarding from './routes/Onboarding.svelte'
   import Icon from './lib/Icon.svelte'
-  import { geminiKey, setGeminiKey, serverHasKey, reset } from './lib/store'
+  import { geminiKey, setGeminiKey, serverHasKey, reset, load } from './lib/store'
   import { canTranscribe } from './lib/voice'
 
   // The student shell from the full product, without accounts.
@@ -16,7 +17,35 @@
   let focus = $state<SessionPlan['focus']>(null)
   let practiseOpened = $state(false)
   let speakBusy = $state(false)
-  const showTabs = $derived(!speakBusy && !inSession)
+  // The self-check: before the first task, or again from Settings.
+  let asking = $state<'before-task' | 'from-settings' | null>(null)
+  const showTabs = $derived(!speakBusy && !inSession && !asking)
+
+  function begin(plan: SessionPlan) {
+    settingsOpen = false
+    if (!load().asked) {
+      asking = 'before-task'
+      return
+    }
+    startPlan = plan
+    inSession = true
+  }
+
+  function answered() {
+    const then = asking
+    asking = null
+    if (then === 'before-task') {
+      // No plan is handed over: it has to be made again from the new answers.
+      startPlan = null
+      inSession = true
+    }
+  }
+
+  function changeAnswers() {
+    settingsOpen = false
+    tab = 'today'
+    asking = 'from-settings'
+  }
   $effect(() => { if (tab === 'practise') practiseOpened = true })
 
   let settingsOpen = $state(false)
@@ -83,13 +112,18 @@
         Save in this browser
       </button>
     {/if}
+    <button class="btn btn-secondary btn-block" onclick={changeAnswers}>
+      Answer the starting questions again
+    </button>
     <button class="link-btn" onclick={startOver}>Reset my practice data</button>
   </div>
 {/if}
 
 <main class:tabbed={showTabs}>
   <div hidden={tab !== 'today'}>
-    {#if inSession}
+    {#if asking}
+      <Onboarding onDone={answered} onBack={() => (asking = null)} />
+    {:else if inSession}
       <Speak
         initialPlan={startPlan}
         onBusyChange={(b) => (speakBusy = b)}
@@ -97,7 +131,7 @@
         onPractise={() => { inSession = false; speakBusy = false; tab = 'practise' }} />
     {:else}
       <Home
-        onStart={(plan) => { startPlan = plan; inSession = true; settingsOpen = false }}
+        onStart={begin}
         onPractise={() => (tab = 'practise')}
         onPlan={(p) => (focus = p.focus ?? null)} />
     {/if}

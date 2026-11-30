@@ -1,6 +1,7 @@
 /** Everything the prototype remembers. It lives in this browser and nowhere else. */
 import type { SubmissionSignals } from './shared/evaluation.ts'
 import type { ScheduleEntry } from './shared/scheduling.ts'
+import type { Answers } from './intake.ts'
 
 export interface State {
   xp: number
@@ -13,13 +14,16 @@ export interface State {
   takes: SubmissionSignals[]
   schedule: ScheduleEntry[]
   focus: string | null
+  /** Whether the self-check questions have been offered, and the answers. */
+  asked: boolean
+  intake: Answers | null
 }
 
 const KEY = 'oration.demo'
 const GEMINI = 'oration.geminiKey'
 const fresh = (): State => ({
   xp: 0, streak: 0, lastActive: null, stage: 0, reps: 0, sessions: 0,
-  takes: [], schedule: [], focus: null,
+  takes: [], schedule: [], focus: null, asked: false, intake: null,
 })
 
 let memory = fresh()

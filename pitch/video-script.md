@@ -7,7 +7,7 @@ microphone. Play sound through speakers so the app's voice is captured, and do a
 | Time | Show | Say |
 |---|---|---|
 | 0:00 | Home screen | "People know what they want to say. They freeze saying it in front of others, scared of being judged. No app can force you to go out there and speak. A teacher can. Oration gets you ready for that moment." |
-| 0:20 | Greeting and today's task | "This is the at-home half. No sign-in, and one thing to do." |
+| 0:20 | Tap Start, answer the three questions | "No sign-in. Three quick questions decide where I start: how speaking feels, who I could face today, and what worries me most." |
 | 0:30 | Open "Need a moment first?", show breathing briefly | "If you're nervous, settle first." |
 | 0:45 | Hear the question, record, answer, say "I am done" | (answer the question naturally) |
 | 1:20 | Done, reflection, Finish | "What went better than you feared?" |

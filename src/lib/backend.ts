@@ -18,6 +18,7 @@ import {
   type Gap, type SubmissionSignals,
 } from './shared/evaluation.ts'
 import type { Acoustics } from './acoustics'
+import { startingLevel, WORRIES } from './intake'
 import { geminiListen, type Heard } from './gemini'
 import { geminiKey, load, save, serverHasKey, today } from './store'
 import { stripDone, transcript as liveTranscript } from './voice'
@@ -38,15 +39,20 @@ function sessionNext() {
   const s = load()
   const rung = rungs[Math.min(s.stage, rungs.length - 1)]
   const momentum = s.takes.length >= 3 ? 'some' : 'none'
-  const atLevel = prompts.filter((p) => p.level === rung.order_index)
+  // The self-check sets where the questions start; the stage reached through
+  // practice can only raise it.
+  const level = Math.min(3, Math.max(startingLevel(s.intake), rung.order_index))
+  const worry = s.intake ? WORRIES[s.intake.worry] : null
+  const atLevel = prompts.filter((p) => p.level === level)
   const pool = atLevel.length ? atLevel : prompts
   const choice = choosePrompt(pool, s.schedule, new Date())
   const prompt = prompts.find((p) => p.id === choice?.promptId) ?? pool[0]
   const gap = s.focus as Gap | null
-  const skills = gap ? toolSkillsForFocus(gap) : []
+  // Until a recording has been read, the stated worry chooses the warm-ups.
+  const skills = gap ? toolSkillsForFocus(gap) : worry?.skills ?? []
   const aimed = drills.filter((d) => skills.includes(d.skill))
   const minutes = sessionBudgetMinutes(rung.order_index, momentum)
-  const reframe = pick(reframesJson)
+  const reframe = reframesJson.find((r) => r.worry === worry?.reframe) ?? pick(reframesJson)
 
   return {
     rung: { id: rung.id, order_index: rung.order_index, title: rung.title, description: rung.description },
@@ -56,7 +62,7 @@ function sessionNext() {
     drill: pick(aimed.length ? aimed : drills),
     reframe: { worry: reframe.worry, counters: reframe.counters },
     session: { minutes, speakSeconds: speakSecondsFor(rung.order_index, momentum) },
-    focus: gap ? { toolSkills: skills, label: labelFor(gap) } : null,
+    focus: skills.length ? { toolSkills: skills, label: gap ? labelFor(gap) : '' } : null,
   }
 }
 
