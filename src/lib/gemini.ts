@@ -1,6 +1,7 @@
 /**
- * Optional listening with the user's own Gemini key, kept in their browser.
- * The model listens and describes. The rules in shared/evaluation.ts decide.
+ * Optional listening with Gemini. With a key typed into Settings the browser
+ * calls Google directly. With an empty key it calls this app's own server,
+ * which holds the key. The model listens and describes; the rules decide.
  */
 const MODELS = ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-flash-latest']
 
@@ -38,10 +39,15 @@ export async function geminiListen(blob: Blob, key: string, task: string): Promi
   let last = 'no model answered'
   for (const model of MODELS) {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      key
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+        : `api/gemini/${model}:generateContent`,
       {
         method: 'POST',
-        headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(key ? { 'x-goog-api-key': key } : { 'x-oration': '1' }),
+        },
         body,
         signal: AbortSignal.timeout(30_000),
       },

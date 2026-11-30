@@ -19,7 +19,7 @@ import {
 } from './shared/evaluation.ts'
 import type { Acoustics } from './acoustics'
 import { geminiListen, type Heard } from './gemini'
-import { geminiKey, load, save, today } from './store'
+import { geminiKey, load, save, serverHasKey, today } from './store'
 import { stripDone, transcript as liveTranscript } from './voice'
 
 export const recordings = new Map<string, Blob>()
@@ -135,8 +135,10 @@ async function takesProcess(body: {
   let text = ''
   let heard: Heard | null = null
   let source = 'browser speech recognition'
+  // A key typed into Settings wins; otherwise the server's, if it has one.
   const key = geminiKey()
-  if (key) {
+  const useGemini = Boolean(key) || (await serverHasKey())
+  if (useGemini) {
     try {
       heard = await geminiListen(blob, key, body.promptText ?? 'speak aloud')
       text = stripDone(heard.transcript)
@@ -149,9 +151,11 @@ async function takesProcess(body: {
   if (!heard) text = liveTranscript()
 
   // A key that failed is still said out loud, or nobody would know to fix it.
-  const geminiFailed = Boolean(key) && !heard
+  const geminiFailed = useGemini && !heard
   if (!text) {
-    const note = geminiFailed ? ' (Gemini did not answer, so check your key)' : ''
+    const note = geminiFailed
+      ? ' (Gemini did not answer, so check your key)'
+      : useGemini ? '' : ' (Gemini key not set)'
     return { ...waveformOnly(seconds, acoustics), source: `waveform analysis${note}` }
   }
 
@@ -180,7 +184,7 @@ async function takesProcess(body: {
   }
 
   return {
-    source,
+    source: useGemini ? source : `${source} (Gemini key not set)`,
     transcript: text,
     shown: studentFacingMetrics(metrics, []),
     feedback: { feed_back: feedBack, feed_forward: { step: listenNowFor(result.gap), why: briefFor(result.gap) } },

@@ -54,6 +54,19 @@ export function currentStreak(s: State): number {
   return s.lastActive === today() || s.lastActive === today(1) ? s.streak : 0
 }
 
+let serverKey: Promise<boolean> | null = null
+
+/**
+ * Whether the Docker server holds a Gemini key. Only a yes or no ever reaches
+ * the browser. A static host or the dev server has no such endpoint: no.
+ */
+export function serverHasKey(): Promise<boolean> {
+  serverKey ??= fetch('api/status', { signal: AbortSignal.timeout(4000) })
+    .then(async (res) => res.ok && (await res.json()).gemini === true)
+    .catch(() => false)
+  return serverKey
+}
+
 export function geminiKey(): string {
   try { return localStorage.getItem(GEMINI) ?? '' } catch { return '' }
 }

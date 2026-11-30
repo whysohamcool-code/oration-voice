@@ -1,0 +1,48 @@
+# nginx fills in ${GEMINI_API_KEY} when the container starts. The key lives only
+# in this server: the browser never receives it.
+
+# Empty, or still the placeholder from .env.example, means "not set".
+map "${GEMINI_API_KEY}" $gemini_key_set {
+    ""                    "false";
+    "your-gemini-api-key" "false";
+    default               "true";
+}
+
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Tells the app whether a key is set, never what it is.
+    location = /api/status {
+        default_type application/json;
+        add_header Cache-Control "no-store";
+        return 200 '{"gemini":$gemini_key_set}';
+    }
+
+    # Forwards a recording to Gemini and adds the key on the way.
+    location ~ "^/api/gemini/(?<model>[a-z0-9.-]+):generateContent$" {
+        if ($gemini_key_set = "false") { return 503; }
+        if ($request_method != POST) { return 405; }
+        # A custom header forces a browser preflight, so another website open in
+        # the same browser cannot spend the key.
+        if ($http_x_oration != "1") { return 403; }
+
+        client_max_body_size 8m;
+        resolver 127.0.0.11 ipv6=off valid=300s;
+        set $gemini_host generativelanguage.googleapis.com;
+        proxy_pass https://$gemini_host/v1beta/models/$model:generateContent;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $gemini_host;
+        proxy_set_header x-goog-api-key "${GEMINI_API_KEY}";
+        proxy_set_header Cookie "";
+        proxy_set_header Authorization "";
+        proxy_read_timeout 40s;
+    }
+
+    location /api/ { return 404; }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

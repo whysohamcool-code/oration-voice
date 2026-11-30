@@ -8,7 +8,34 @@ Theme: Inclusive education.
 
 No sign-in, no server and no keys needed.
 
-## Run it
+## Run it with Docker
+
+```bash
+docker compose up --build
+```
+
+Open <http://localhost:8080> in **Google Chrome** and allow the microphone. Stop
+it with `Ctrl+C`, then `docker compose down`.
+
+No `.env` file or key is needed: `docker compose up` starts the app and shows
+its main screen, with **Gemini: key not set** at the top.
+
+### Environment variables
+
+Listed with placeholders in [.env.example](.env.example). Both are optional.
+
+| Variable | What it does | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | Lets Gemini listen to recordings. Held by the server in the container and never sent to the browser | not set |
+| `PORT` | Port on your computer | `8080` |
+
+To set them, copy `.env.example` to `.env`, edit it, and run
+`docker compose up` again. The app is only reachable from your own computer.
+
+Use the `localhost` address. Browsers block the microphone on plain `http` at
+any other address, such as your computer's network IP.
+
+## Run it without Docker
 
 ```bash
 npm install
@@ -31,15 +58,15 @@ Open the printed address in **Google Chrome** and allow the microphone.
 
 ## With and without a key
 
-| | No key (default) | Your own Gemini key (Settings) |
+| | No key (default) | With a Gemini key (`.env` with Docker, or Settings) |
 |---|---|---|
 | Speech to text | Browser speech recognition | Gemini listens to the recording |
 | Sound analysis | In the browser, from the waveform | Same |
 | Choosing the focus | Rules in `src/lib/shared/evaluation.ts` | Same rules |
 | If it fails | No words: feedback from the waveform only | Falls back to the browser |
 
-The key is typed into the app and kept in that browser's local storage. It is
-never in this repository.
+With Docker, `GEMINI_API_KEY` stays on the server. A key typed into Settings is
+kept in that browser only. No key is ever in this repository.
 
 ## What is real and what is simplified
 

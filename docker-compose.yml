@@ -1,0 +1,10 @@
+services:
+  oration:
+    build: .
+    environment:
+      # Empty when there is no .env file. The app still starts.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      # Only this computer can reach it, so nobody on the network can use your
+      # key. Open http://localhost:8080 (browsers allow the microphone there).
+      - "127.0.0.1:${PORT:-8080}:80"

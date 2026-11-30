@@ -129,7 +129,7 @@ th{color:#2f45e6}td:first-child{font-weight:700}
     <tr><td>Consent</td><td>Classes 9 to 12 are mostly minors. A school pilot needs parental consent and careful handling of voice data first.</td></tr>
     <tr><td>Browser speech recognition</td><td>The prototype's default. Best in Chrome, needs internet, and Chrome sends audio to Google.</td></tr>
     <tr><td>Waveform analysis</td><td>Runs in the browser. Used on its own if no words are picked up.</td></tr>
-    <tr><td>Gemini API (optional)</td><td>The user's own key, kept in their browser. If it fails, the app falls back.</td></tr>
+    <tr><td>Gemini API (optional)</td><td>A key held by the Docker server, or typed into Settings. Without one the app says “key not set” and still works.</td></tr>
     <tr><td>Phone and microphone</td><td>Some phones cannot record and transcribe at once. Noise and recognition errors affect results.</td></tr>
   </table>
 </section>

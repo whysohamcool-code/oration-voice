@@ -5,7 +5,7 @@
   import Practise from './routes/Practise.svelte'
   import You from './routes/You.svelte'
   import Icon from './lib/Icon.svelte'
-  import { geminiKey, setGeminiKey, reset } from './lib/store'
+  import { geminiKey, setGeminiKey, serverHasKey, reset } from './lib/store'
   import { canTranscribe } from './lib/voice'
 
   // The student shell from the full product, without accounts.
@@ -22,6 +22,11 @@
   let settingsOpen = $state(false)
   let savedKey = $state(geminiKey())
   let keyInput = $state('')
+  let onServer = $state(false)
+  serverHasKey().then((has) => (onServer = has))
+  const keyStatus = $derived(
+    savedKey ? 'set in this browser' : onServer ? 'set on the server' : 'key not set',
+  )
 
   function saveKey() {
     setGeminiKey(keyInput.trim())
@@ -46,14 +51,19 @@
   {#if showTabs}
     <button class="link-btn settings" aria-expanded={settingsOpen}
             onclick={() => (settingsOpen = !settingsOpen)}>
-      {savedKey ? 'Gemini on' : 'Settings'}
+      Settings
     </button>
   {/if}
 </header>
 
+{#if showTabs && !settingsOpen}
+  <p class="key-status">Gemini: {keyStatus}</p>
+{/if}
+
 {#if settingsOpen && showTabs}
   <div class="panel card">
     <p class="eyebrow">Optional Gemini key</p>
+    <p><strong>Gemini: {keyStatus}</strong></p>
     <p>
       Oration works without one, using {canTranscribe
         ? "your browser's speech recognition and the sound of your recording"
@@ -130,6 +140,10 @@
     letter-spacing: -0.02em; color: var(--brand);
   }
   .settings { font-size: 14px; }
+  .key-status {
+    max-width: 480px; margin: -6px auto 10px; padding: 0 22px;
+    font-size: 13px; color: var(--ink-faint);
+  }
   .panel { width: calc(100% - 36px); max-width: 444px; margin: 0 auto 14px; display: grid; gap: 10px; }
   .panel p { margin: 0; }
   .panel .small { font-size: 13px; color: var(--ink-faint); }
