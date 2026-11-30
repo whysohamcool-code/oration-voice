@@ -194,7 +194,7 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e
   <h2>What we rely on, and what happens if it fails</h2>
   <table class="dense tighter">
     <tr><th style="width:300px">Tool, model or service</th><th style="width:330px">What we use it for</th><th>If it gets costly or stops working</th></tr>
-    <tr><td>Browser speech-to-text<cite>Chrome sends the audio to Google</cite></td><td>Turns speech into words. The default, with no fee to us</td><td>Recording and feedback from the sound alone still work. We would then need another speech-to-text service or a model on our own servers (not built)</td></tr>
+    <tr><td>Browser speech-to-text (prototype)<cite>Chrome sends the audio to Google</cite></td><td>Turns speech into words. The default, with no fee to us</td><td>Recording and feedback from the sound alone still work. We would then need another speech-to-text service or a model on our own servers (not built)</td></tr>
     <tr><td>Browser text-to-speech<cite>A stand-in for this prototype</cite></td><td>Reads the question and feedback aloud</td><td>Both stay on screen as text. Production needs a good voice model (not yet chosen or built)</td></tr>
     <tr><td>Waveform analysis<cite>Our code, in the browser</cite></td><td>Pauses, silence, volume and pitch</td><td>No outside service and no per-use fee</td></tr>
     <tr><td>Gemini API<cite>Optional AI model</cite></td><td>Transcribes and adds one short observation</td><td>The app falls back to browser speech-to-text. Remove the key and it keeps working. Written rules, not the model, choose the focus</td></tr>
