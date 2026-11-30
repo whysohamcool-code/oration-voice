@@ -1,0 +1,14 @@
+[
+  { "frame": "The reason I think ___ is ___.", "level": 1, "graduates_to": "free_opinion",
+    "research_basis": "Lexical chunks reduce the speaker's planning load and the listener's processing effort at the same time, so they raise fluency and intelligibility together." },
+  { "frame": "One thing I like about ___ is ___.", "level": 1, "graduates_to": "free_descriptive" },
+  { "frame": "It started when ___, and then ___.", "level": 1, "graduates_to": "free_narrative" },
+  { "frame": "I am not sure, but I think ___.", "level": 1, "graduates_to": "free_opinion",
+    "research_basis": "A hedging frame: gives a nervous speaker a safe way to start before they are certain, rather than staying silent." },
+  { "frame": "For example, ___. That is why ___.", "level": 2, "graduates_to": "free_argument" },
+  { "frame": "On one hand ___. On the other hand ___.", "level": 2, "graduates_to": "free_argument" },
+  { "frame": "What I mean is ___.", "level": 2, "graduates_to": "free_repair",
+    "research_basis": "A repair frame. Being able to restart a sentence out loud is what stops a stumble becoming a stop." },
+  { "frame": "To finish, I would say ___.", "level": 2, "graduates_to": "free_closing",
+    "research_basis": "A rehearsed closing line: the end of a turn is where speakers most often trail off." }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Talking about your day",
+    "level": 1,
+    "research_basis": "Vocabulary in context (Nation): words practised inside a spoken sentence are the ones that come out under pressure. Isolated flashcards are not.",
+    "words": [
+      { "word": "usually", "hint": "the thing you do most days", "example": "I usually leave home at eight." },
+      { "word": "hardly", "hint": "almost not at all", "example": "I hardly slept last night." },
+      { "word": "manage", "hint": "to succeed in doing something difficult", "example": "I managed to finish it on time." },
+      { "word": "end up", "hint": "where you finally get to", "example": "We ended up walking home." },
+      { "word": "turn out", "hint": "how something finally happened", "example": "It turned out better than I expected." },
+      { "word": "put off", "hint": "to delay something", "example": "I put off studying until the evening." }
+    ]
+  },
+  {
+    "title": "Saying what you think",
+    "level": 2,
+    "research_basis": "Opinion vocabulary supports the level-3 argument prompts; meaning-focused output.",
+    "words": [
+      { "word": "in my view", "hint": "a calm way to start an opinion", "example": "In my view, it is worth trying." },
+      { "word": "on the whole", "hint": "mostly, generally", "example": "On the whole, the class went well." },
+      { "word": "the main reason", "hint": "your strongest point", "example": "The main reason is that it saves time." },
+      { "word": "having said that", "hint": "used before a point against your own", "example": "Having said that, it is expensive." },
+      { "word": "it depends on", "hint": "when the answer is not simple", "example": "It depends on how much time we have." },
+      { "word": "I would rather", "hint": "your preference", "example": "I would rather work in a team." }
+    ]
+  },
+  {
+    "title": "Explaining something clearly",
+    "level": 2,
+    "research_basis": "Explanatory connectives; supports the 'explain something you know well' prompts.",
+    "words": [
+      { "word": "first of all", "hint": "the opening step", "example": "First of all, you need a pen." },
+      { "word": "after that", "hint": "the next step", "example": "After that, you fold the paper." },
+      { "word": "in other words", "hint": "saying it a simpler way", "example": "In other words, it is cheaper." },
+      { "word": "for instance", "hint": "giving an example", "example": "For instance, my brother does this." },
+      { "word": "as a result", "hint": "what happened because of it", "example": "As a result, we arrived late." },
+      { "word": "to sum up", "hint": "your closing line", "example": "To sum up, it is worth the effort." }
+    ]
+  }
+]

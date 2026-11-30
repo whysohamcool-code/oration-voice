@@ -1,0 +1,86 @@
+[
+  {
+    "order_index": 1,
+    "title": "Speak alone to your phone",
+    "description": "Twenty-five seconds, no audience, nobody listening but you. The point is not to be good. The point is to start.",
+    "context": "home",
+    "target_skills": [
+      "exposure",
+      "fluency"
+    ],
+    "prompt_pool": "level_1",
+    "unlock_rule": {
+      "min_reps_on_prev": 0,
+      "min_sessions": 0
+    },
+    "research_basis": "Graded exposure: the first rung must be an achievable win, because mastery experience is the strongest source of self-efficacy (Bandura)."
+  },
+  {
+    "order_index": 2,
+    "title": "Listen back to yourself",
+    "description": "Record, then play it back. Most people find they sound far better than they feared.",
+    "context": "home",
+    "target_skills": [
+      "exposure",
+      "self_modeling"
+    ],
+    "prompt_pool": "level_1",
+    "unlock_rule": {
+      "min_reps_on_prev": 3,
+      "min_sessions": 2
+    },
+    "research_basis": "Self-modeling: seeing yourself succeed is direct evidence against the catastrophic prediction."
+  },
+  {
+    "order_index": 3,
+    "title": "Speak for longer",
+    "description": "Ninety seconds on a topic that actually matters to you, with a beginning, a middle and an end.",
+    "context": "home",
+    "target_skills": [
+      "structure",
+      "fluency",
+      "exposure"
+    ],
+    "prompt_pool": "level_2",
+    "unlock_rule": {
+      "min_reps_on_prev": 4,
+      "min_sessions": 4
+    },
+    "research_basis": "Graded exposure with rising duration; meaning-focused output (Nation's four strands)."
+  },
+  {
+    "order_index": 4,
+    "title": "Speak to a small group in class",
+    "description": "Three or four classmates. Your teacher will set this up. A real audience, still small.",
+    "context": "class",
+    "target_skills": [
+      "exposure",
+      "audience",
+      "composure"
+    ],
+    "prompt_pool": "level_3",
+    "unlock_rule": {
+      "min_reps_on_prev": 4,
+      "min_sessions": 6
+    },
+    "research_basis": "Moving up the WTC situational axis: a small, familiar group before a full class."
+  },
+  {
+    "order_index": 5,
+    "title": "Speak to the whole class",
+    "description": "The thing you came here to be able to do.",
+    "context": "class",
+    "target_skills": [
+      "exposure",
+      "audience",
+      "composure",
+      "structure"
+    ],
+    "prompt_pool": "level_3",
+    "unlock_rule": {
+      "min_reps_on_prev": 2,
+      "min_sessions": 9
+    },
+    "research_basis": "The target behaviour. Reached only after the lower rungs have made it survivable."
+  }
+]

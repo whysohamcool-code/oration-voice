@@ -1,0 +1,198 @@
+/**
+ * Design tokens — dark, built from Ori.
+ *
+ * Sampled from ori-wave.png:
+ *
+ *   #82cfca  the turquoise he sits on    #101f1f  panda ink
+ *   #f9f3ef  his belly / off-white       #3fbfb2  his sunglasses
+ *
+ * His panda ink becomes the ground and his turquoise becomes the light. There
+ * is no second hue: emphasis is carried by brightness, not by another colour.
+ * Red survives in exactly one place — a live recording indicator — because
+ * that one is a convention, not decoration.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  /* --- Ori --- */
+  --brand: #82cfca;          /* his turquoise: the brightest thing on screen */
+  --brand-bright: #a5e0dc;
+  --brand-deep: #4fb8ae;
+  --brand-dark: #2b7d75;     /* the lip under a pressed button */
+  --brand-dim: #1d4b47;
+
+  /* Grounds, darkest to lightest. */
+  --paper: #0d1a19;
+  --paper-raised: #152523;
+  --paper-sunk: #0a1413;
+
+  --ink: #e8f4f2;
+  --ink-soft: #a4c1bd;
+  --ink-faint: #6c8b87;
+  --line: #23403c;
+
+  /* Existing components speak in teal/accent. Both now point at the same
+     turquoise family, so nothing renders orange anywhere. */
+  --teal: var(--brand);
+  --teal-soft: #14302d;
+  --teal-line: #295a54;
+  --teal-ink: #b8e8e3;
+
+  --accent: var(--brand);
+  --accent-soft: #14302d;
+  --accent-line: #295a54;
+  --accent-ink: #b8e8e3;
+  --accent-deep: var(--brand-dark);
+  --accent-glow: rgba(130, 207, 202, 0.22);
+
+  --danger: #ff7b7b;
+  --danger-soft: #33191a;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Tap targets are sized for a thumb on a cheap phone, not a mouse. */
+  --tap-min: 44px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2.5px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------- shared primitives ---------- */
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 10px;
+}
+
+h1.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+.sub { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 20px; }
+
+/* Buttons sit on a darker lip that compresses when pressed — most of the
+   difference between a form and something that wants to be tapped. */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: var(--tap-min);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.15s ease;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #06201d;
+  box-shadow: 0 3px 0 var(--brand-dark);
+}
+.btn-primary:hover:not(:disabled) { background: var(--brand-bright); }
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--brand-dark);
+}
+.btn-secondary {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+.btn-secondary:hover:not(:disabled) { border-color: var(--brand-deep); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+.btn-block { width: 100%; }
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 5px;
+}
+.field input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  /* 16px minimum, or iOS Safari zooms the whole page on focus. */
+  font-size: 16px;
+  background: var(--paper-sunk);
+  color: var(--ink);
+  min-height: var(--tap-min);
+}
+.field input::placeholder { color: var(--ink-faint); }
+.field input:focus { border-color: var(--brand-deep); }
+
+.msg {
+  font-size: 13.5px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+.msg-error { background: var(--danger-soft); color: var(--danger); }
+.msg-info { background: var(--teal-soft); color: var(--teal-ink); }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--brand);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 4px;
+}
+
+.hidden { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

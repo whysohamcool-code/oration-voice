@@ -1,0 +1,28 @@
+[
+  { "text": "Describe your ideal weekend, from morning to night.", "level": 1, "tags": ["personal", "narrative"] },
+  { "text": "Talk about a place near your home that you like going to.", "level": 1, "tags": ["personal", "descriptive"] },
+  { "text": "Describe a meal you really enjoyed. Who made it?", "level": 1, "tags": ["personal", "descriptive"] },
+  { "text": "Talk about something you are good at, however small.", "level": 1, "tags": ["personal", "confidence"] },
+  { "text": "Describe your journey to college in the morning.", "level": 1, "tags": ["personal", "narrative"] },
+  { "text": "Recommend a film or show to someone who has never heard of it.", "level": 1, "tags": ["personal", "persuasive"] },
+  { "text": "Talk about a song you keep coming back to.", "level": 1, "tags": ["personal", "descriptive"] },
+  { "text": "Describe what you usually do after class.", "level": 1, "tags": ["personal", "narrative"] },
+
+  { "text": "Tell the story of a day that did not go to plan.", "level": 2, "tags": ["narrative", "structure"] },
+  { "text": "Describe someone who taught you something you still use.", "level": 2, "tags": ["personal", "narrative"] },
+  { "text": "Talk about a hobby of yours and how you started it.", "level": 2, "tags": ["personal", "structure"] },
+  { "text": "Explain something you know well to someone who has never heard of it.", "level": 2, "tags": ["explanatory", "structure"] },
+  { "text": "Describe a decision you are glad you made.", "level": 2, "tags": ["personal", "reflective"] },
+  { "text": "Talk about a place you would like to visit, and why that one.", "level": 2, "tags": ["descriptive", "persuasive"] },
+  { "text": "Describe a time you were more nervous than you needed to be.", "level": 2, "tags": ["reflective", "confidence"] },
+  { "text": "Explain how to do something you can do without thinking.", "level": 2, "tags": ["explanatory", "structure"] },
+
+  { "text": "Should students be able to choose more of their own subjects? Say what you think.", "level": 3, "tags": ["opinion", "argument"] },
+  { "text": "What is one thing you would change about your college, and how?", "level": 3, "tags": ["opinion", "argument"] },
+  { "text": "Is it better to work in a team or on your own? Argue for one side.", "level": 3, "tags": ["opinion", "argument"] },
+  { "text": "Describe a problem in your city and one realistic way to reduce it.", "level": 3, "tags": ["opinion", "argument"] },
+  { "text": "What advice would you give someone starting first year?", "level": 3, "tags": ["opinion", "explanatory"] },
+  { "text": "Name a skill you think everyone should learn, and defend it.", "level": 3, "tags": ["opinion", "argument"] },
+  { "text": "Has technology made it easier or harder to concentrate? Take a side.", "level": 3, "tags": ["opinion", "argument"] },
+  { "text": "What does a good teacher do differently? Give examples.", "level": 3, "tags": ["opinion", "explanatory"] }
+]

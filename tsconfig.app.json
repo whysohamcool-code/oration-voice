@@ -1,0 +1,34 @@
+{
+  "extends": "@tsconfig/svelte/tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "module": "esnext",
+    "types": ["svelte", "vite/client"],
+    "allowArbitraryExtensions": true,
+    /**
+     * `_shared` files are imported by the app AND loaded directly by
+     * `node --test`, which resolves no extensions. Writing the `.ts` keeps
+     * one path working in both, so a shared module can be reached from a
+     * test without the app needing a second copy of what it imports.
+     */
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    /**
+     * Typecheck JS in `.svelte` and `.js` files by default.
+     * Disable checkJs if you'd like to use dynamic types in JS.
+     * Note that setting allowJs false does not prevent the use
+     * of JS in `.svelte` files.
+     */
+    "allowJs": true,
+    "checkJs": true,
+    "moduleDetection": "force"
+  },
+  "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"],
+  /**
+   * Tests are run by `node --test` from the repo root (`npm test`), not by
+   * Vite, so they import node builtins and `.ts` paths that this config has
+   * no types for. Excluding them keeps `npm run check` about the app.
+   */
+  "exclude": ["src/**/*.test.ts"]
+}
