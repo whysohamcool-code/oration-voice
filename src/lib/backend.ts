@@ -161,7 +161,7 @@ async function takesProcess(body: {
   if (!text) {
     const note = geminiFailed
       ? ' (Gemini did not answer, so check your key)'
-      : useGemini ? '' : ' (Gemini key not set)'
+      : ''
     return { ...waveformOnly(seconds, acoustics), source: `waveform analysis${note}` }
   }
 
@@ -190,7 +190,7 @@ async function takesProcess(body: {
   }
 
   return {
-    source: useGemini ? source : `${source} (Gemini key not set)`,
+    source,
     transcript: text,
     shown: studentFacingMetrics(metrics, []),
     feedback: { feed_back: feedBack, feed_forward: { step: listenNowFor(result.gap), why: briefFor(result.gap) } },

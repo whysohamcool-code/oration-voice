@@ -26,6 +26,7 @@ table{border-collapse:collapse;width:100%;font-size:19px}
 td,th{text-align:left;padding:10px 14px;border-bottom:1px solid #dde1f3;vertical-align:top}
 th{color:#2f45e6}td:first-child{font-weight:700}
 .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:46px;color:#12143a;display:block;line-height:1.1}
+.tight td,.tight th{padding:11px 14px}
 .src{position:absolute;left:80px;right:80px;bottom:26px;font-size:14px;line-height:1.4;color:#5c5f85}
 </style>
 </head>
@@ -97,13 +98,37 @@ th{color:#2f45e6}td:first-child{font-weight:700}
     <div class="box"><b class="t">Safe to fail</b>At home there is no audience and no grade. A student can try many times before facing the class.</div>
     <div class="box"><b class="t">Their language</b>The goal is voice guidance for students more at ease in Hindi or Marathi. This is planned: the prototype listens in English.</div>
   </div>
-  <table style="margin-top:26px">
-    <tr><th>Design choice</th><th>Why</th></tr>
-    <tr><td>Gradual, low-stakes speaking</td><td>Skills training and desensitisation reduced public speaking anxiety in a meta-analysis, as did working on anxious thoughts (3)</td></tr>
-    <tr><td>Repeat a task, come back to it</td><td>Succeeding at something yourself is a strong source of confidence (4)</td></tr>
-    <tr><td>Always a next step</td><td>Useful feedback points to what to do next (5)</td></tr>
+  <p class="line">The teacher gives the push, the voice gives the practice. So voice is the main way this works, not a feature on top.</p>
+</section>
+
+<section>
+  <small>Our method</small>
+  <h2>One practice session, and the research behind each step</h2>
+  <table class="tight">
+    <tr><th>Step</th><th>What the student does</th><th>Why</th></tr>
+    <tr><td>Settle</td><td>Slow breathing, a warm-up, a worry to reframe</td><td>Cognitive and skills approaches are among the studied treatments (1, 2)</td></tr>
+    <tr><td>Speak</td><td>Answers a short question aloud, in private</td><td>Graded exposure: the feared act in small steps (1, 3)</td></tr>
+    <tr><td>Reflect</td><td>“What went better than you feared?”</td><td>Finding the feared result did not happen matters more than feeling calm (4)</td></tr>
+    <tr><td>One next step</td><td>Hears what was measured and what to do now</td><td>Say what to do next, and keep attention off the self (5, 6)</td></tr>
+    <tr><td>Come back</td><td>Meets questions again after 1, 3, 7, 14, 30 days</td><td>Spacing beats massed practice (7). The exact gaps are our choice</td></tr>
+    <tr><td>Move up</td><td>Speaks longer only after enough repeats</td><td>Your own successes build self-belief most dependably (8)</td></tr>
   </table>
-  <div class="src">(3) Allen, Hunter &amp; Donohue, Communication Education, 1989. (4) Bandura, self-efficacy theory. (5) Hattie &amp; Timperley, Review of Educational Research, 2007. These support the design; Oration has not yet been tested for effect.</div>
+  <div class="src">(1) Allen, Hunter &amp; Donohue, 1989. (2) Beck, 1976. (3) Wolpe, 1958. (4) Craske et al., 2014. (5) Hattie &amp; Timperley, 2007. (6) Kluger &amp; DeNisi, 1996. (7) Cepeda et al., 2006. (8) Bandura, 1977. Full references are in the README. These support the design; Oration has not yet been tested for effect.</div>
+</section>
+
+<section>
+  <small>Our methodology</small>
+  <h2>The app measures, written rules decide, the student gets one step</h2>
+  <div class="three">
+    <div class="box"><b class="t">1 · Start</b>Three self-check questions set the first topics, warm-ups and the worry to reframe. Our own questions, not a validated scale, with no score.</div>
+    <div class="box"><b class="t">2 · Measure</b>Words, pace and fillers from the transcript. Pauses, silence, volume and pitch from the waveform.</div>
+    <div class="box dark"><b class="t">3 · Decide</b>Written rules pick one focus and say how confident they are. A model never picks it. The focus shapes the next warm-ups.</div>
+  </div>
+  <div class="two" style="margin-top:18px">
+    <div class="box"><b class="t">What we never do</b>No grade or labels (6, 9). No accent score, because accent and being understood are partly separate (10). No ranking of talent. No diagnosis.</div>
+    <div class="box"><b class="t">How far to trust it</b>The thresholds, practice gaps and starting rules are reasoned choices, not fitted to data. A pilot has to show whether the fear actually drops.</div>
+  </div>
+  <div class="src">(6) Kluger &amp; DeNisi, 1996. (9) Clark &amp; Wells, 1995. (10) Munro &amp; Derwing, 1995.</div>
 </section>
 
 <section>
@@ -130,7 +155,7 @@ th{color:#2f45e6}td:first-child{font-weight:700}
     <tr><td>Consent</td><td>Classes 9 to 12 are mostly minors. A school pilot needs parental consent and careful handling of voice data first.</td></tr>
     <tr><td>Browser speech recognition</td><td>The prototype's default. Best in Chrome, needs internet, and Chrome sends audio to Google.</td></tr>
     <tr><td>Waveform analysis</td><td>Runs in the browser. Used on its own if no words are picked up.</td></tr>
-    <tr><td>Gemini API (optional)</td><td>A key held by the Docker server, or typed into Settings. Without one the app says “key not set” and still works.</td></tr>
+    <tr><td>Gemini API (optional)</td><td>A key held by the Docker server, or typed into Settings. Settings shows “key not set” without one, and the app still works.</td></tr>
     <tr><td>Phone and microphone</td><td>Some phones cannot record and transcribe at once. Noise and recognition errors affect results.</td></tr>
   </table>
 </section>

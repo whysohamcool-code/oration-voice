@@ -31,12 +31,11 @@ jobs:
             echo "ok ${asset#./}"
           done
 
-      - name: The main screen renders in a browser and says the key is not set
+      - name: The main screen renders in a browser with no key
         run: |
           google-chrome --headless=new --disable-gpu --virtual-time-budget=10000 \
             --dump-dom http://localhost:8080/ > dom.html
           grep -q "Start today" dom.html
-          grep -q "key not set" dom.html
           google-chrome --headless=new --disable-gpu --virtual-time-budget=10000 --hide-scrollbars \
             --window-size=500,1000 --screenshot=main-screen.png http://localhost:8080/
 

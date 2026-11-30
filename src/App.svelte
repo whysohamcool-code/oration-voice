@@ -85,10 +85,6 @@
   {/if}
 </header>
 
-{#if showTabs && !settingsOpen}
-  <p class="key-status">Gemini: {keyStatus}</p>
-{/if}
-
 {#if settingsOpen && showTabs}
   <div class="panel card">
     <p class="eyebrow">Optional Gemini key</p>
@@ -174,10 +170,6 @@
     letter-spacing: -0.02em; color: var(--brand);
   }
   .settings { font-size: 14px; }
-  .key-status {
-    max-width: 480px; margin: -6px auto 10px; padding: 0 22px;
-    font-size: 13px; color: var(--ink-faint);
-  }
   .panel { width: calc(100% - 36px); max-width: 444px; margin: 0 auto 14px; display: grid; gap: 10px; }
   .panel p { margin: 0; }
   .panel .small { font-size: 13px; color: var(--ink-faint); }

@@ -36,7 +36,8 @@ Open <http://localhost:8080> in **Google Chrome** and allow the microphone. Stop
 it with `Ctrl+C`, then `docker compose down`.
 
 No `.env` file or key is needed: `docker compose up` starts the app and shows
-its main screen, with **Gemini: key not set** at the top.
+its main screen. **Settings** shows **Gemini: key not set**, and everything
+works without one.
 
 ### Environment variables
 
@@ -88,7 +89,46 @@ Open the printed address in **Google Chrome** and allow the microphone.
 With Docker, `GEMINI_API_KEY` stays on the server. A key typed into Settings is
 kept in that browser only. No key is ever in this repository.
 
-## How the starting questions are used
+## Our research and method
+
+**The aim:** get a student past the fear of speaking in public. The fear is not a
+lack of information, so the method is built around speaking, again and again, at
+a size the student can manage.
+
+### One practice session
+
+| Step | What the student does | Why | Source |
+|---|---|---|---|
+| Choose a starting point | Answers three self-check questions | Start where the first attempt is manageable | Our own rules (below) |
+| Settle | Optional slow breathing, a warm-up, or a worry to look at differently | Skills and cognitive approaches are among the treatments studied. Bodily arousal is one of the things that shapes self-belief | Allen et al. 1989; Beck 1976; Bandura 1977 |
+| Speak | Answers a short question aloud, in private | Graded exposure: meet the feared act in small steps | Wolpe 1958; Allen et al. 1989 |
+| Reflect | Answers “What went better than you feared?” | In exposure work, what matters is finding that the feared result did not happen, more than feeling calm during the attempt | Craske et al. 2014 |
+| Hear one next step | Reads or hears what was measured and what to do now | Useful feedback says what to do next. Feedback that turns attention to the self can make performance worse | Hattie & Timperley 2007; Kluger & DeNisi 1996 |
+| Come back | Meets earlier questions again after 1, 3, 7, 14 and 30 days | Spaced practice beats massed practice. These exact gaps are our choice | Cepeda et al. 2006 |
+| Move up | Longer speaking comes only after enough repeats | Succeeding at the task yourself is the most dependable source of self-belief, so a step reached too early works against it | Bandura 1977 |
+
+### How feedback is decided
+
+1. **Measure.** Words, pace and filler words from the transcript; pauses,
+   silence, volume and pitch from the waveform, in the browser.
+2. **Decide with written rules.** `src/lib/shared/evaluation.ts` picks one thing
+   to work on and says how confident it is. A model never picks it.
+3. **Say it as a next step.** The “right now” and “this time” lines are written
+   in advance. With Gemini, it also transcribes and adds one short observation.
+4. **Choose what comes next.** That focus decides which warm-ups come first.
+
+### What we deliberately never do
+
+- **No grade and no labels.** A reading describes one recording, not the person
+  (Kluger & DeNisi 1996; Clark & Wells 1995).
+- **No accent score.** Accent and being understood are partly separate things
+  (Munro & Derwing 1995).
+- **No ranking of talent.** Points reward finished sessions only.
+- **No diagnosis.** Someone who says they avoid speaking is pointed gently to
+  help, and can keep practising (performance-only social anxiety, DSM-5, is
+  beyond what practice drills should claim to treat).
+
+### How the starting questions are used
 
 | Question | What it changes |
 |---|---|
@@ -99,6 +139,44 @@ kept in that browser only. No key is ever in this repository.
 The rules are in `src/lib/intake.ts`. They are our own questions, not a
 validated anxiety scale, and they give no score or label. Someone who answers
 that they avoid speaking is also shown a gentle pointer to a helpline.
+
+### How far to trust this
+
+- **Oration has not been tested for effect.** The research supports the design.
+  It does not show that this app works.
+- The project's research notes record these as checked against the paper:
+  Allen et al. 1989, Cepeda et al. 2006, and the figures cited from Kluger &
+  DeNisi and Hattie & Timperley. The other sources are widely cited works that
+  the notes do not mark as checked in that way.
+- In Allen et al., combined approaches did well and skills training alone had the
+  smallest effect. That is why this is not only a delivery drill. Their result
+  for all three combined rests on just two small studies.
+- The pace, pause, pitch and volume thresholds, the “most follow best near 140”
+  reference, the practice gaps and the starting-question rules are our reasoned
+  choices. They are not fitted to data.
+
+### How we will test it
+
+Fear measured at the start and end of a term; whether students who avoided
+speaking now speak in class; and whether their latest recording is easier to
+understand than their first. Logins and streaks do not count. One candidate
+measure is the 17-item Public Speaking Class Anxiety Scale (Yaikhong & Usaha
+2012). The research notes record its publisher page as licensing it CC BY 4.0,
+which we will confirm before use.
+
+### References
+
+- Allen, M., Hunter, J. E., & Donohue, W. A. (1989). Meta-analysis of self-report data on the effectiveness of public speaking anxiety treatment techniques. *Communication Education, 38*(1), 54–76.
+- Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. *Psychological Review, 84*(2), 191–215.
+- Beck, A. T. (1976). *Cognitive Therapy and the Emotional Disorders.*
+- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks. *Psychological Bulletin, 132*(3), 354–380.
+- Clark, D. M., & Wells, A. (1995). A cognitive model of social phobia. In *Social Phobia* (Guilford).
+- Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., & Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. *Behaviour Research and Therapy, 58*, 10–23.
+- Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112.
+- Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance. *Psychological Bulletin, 119*(2), 254–284.
+- Munro, M. J., & Derwing, T. M. (1995). Foreign accent, comprehensibility, and intelligibility. *Language Learning, 45*(1), 73–97.
+- Wolpe, J. (1958). *Psychotherapy by Reciprocal Inhibition.*
+- Yaikhong, K., & Usaha, S. (2012). A measure of EFL public speaking class anxiety. *English Language Teaching, 5*(12), 23–35.
 
 ## What is real and what is simplified
 
