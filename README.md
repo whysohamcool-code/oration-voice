@@ -230,16 +230,8 @@ which we will confirm before use.
 
 ## What is real and what is simplified
 
-This is a small slice of the full Oration product, which has accounts, a Supabase
-backend and a fuller teacher's tool for live class turns.
-
-- **Copied from the product:** the screens' logic, redesigned for this
-  prototype, plus the waveform analyser, the metrics, the scheduling and focus
-  rules, and the practice content for fear (stages, questions, openers,
-  warm-ups and reframes). The teacher demo reuses the live-class rubric and the
-  class activities; its screen is a new, smaller one.
-- **Replaced for the prototype:** `src/lib/supabase.ts` and `src/lib/backend.ts`
-  answer in the browser instead of Supabase Edge Functions.
+- **No server backend.** `src/lib/backend.ts` and `src/lib/supabase.ts` answer
+  in the browser, so there is nothing to sign in to.
 - **Left out:** sign-in, real classes and saved class records, the link from
   class feedback to home practice, and anxiety questionnaires.
 
