@@ -194,14 +194,14 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e
   <h2>What we rely on, and what happens if it fails</h2>
   <table class="dense tighter">
     <tr><th style="width:300px">Tool, model or service</th><th style="width:330px">What we use it for</th><th>If it gets costly or stops working</th></tr>
-    <tr><td>Browser speech-to-text<cite>Chrome sends the audio to Google</cite></td><td>Turns speech into words. The default, with no fee to us</td><td>Recording and feedback from the sound alone still work. We would then need another speech-to-text service or an on-device model (not built)</td></tr>
+    <tr><td>Browser speech-to-text<cite>Chrome sends the audio to Google</cite></td><td>Turns speech into words. The default, with no fee to us</td><td>Recording and feedback from the sound alone still work. We would then need another speech-to-text service or a model on our own servers (not built)</td></tr>
     <tr><td>Browser text-to-speech<cite>A stand-in for this prototype</cite></td><td>Reads the question and feedback aloud</td><td>Both stay on screen as text. Production needs a good voice model (not yet chosen or built)</td></tr>
     <tr><td>Waveform analysis<cite>Our code, in the browser</cite></td><td>Pauses, silence, volume and pitch</td><td>No outside service and no per-use fee</td></tr>
     <tr><td>Gemini API<cite>Optional AI model</cite></td><td>Transcribes and adds one short observation</td><td>The app falls back to browser speech-to-text. Remove the key and it keeps working. Written rules, not the model, choose the focus</td></tr>
     <tr><td>Hosting and fonts<cite>GitHub Pages or Docker with nginx; Google Fonts</cite></td><td>Serves the app and its lettering</td><td>The app is static files, so it can move to another host. Fonts fall back to the device's own</td></tr>
     <tr><td>Supabase<cite>Full product only; not in this prototype</cite></td><td>Accounts, class data and server functions</td><td>Moving would take work. Its database is Postgres, and Supabase can be self-hosted</td></tr>
   </table>
-  <p class="line" style="font-size:18px;margin-top:12px"><strong style="color:#2f45e6">Our long-term plan for rising costs:</strong> use a good voice model in production, and later fine-tune (in time, perhaps pre-train) local models for our use, to rely less on any provider’s prices. Not built yet. Local models still cost money to run, and we would train only on data we have permission to use.</p>
+  <p class="line" style="font-size:18px;margin-top:12px"><strong style="color:#2f45e6">Our long-term plan for rising costs:</strong> use a good voice model in production, and later fine-tune (in time, perhaps pre-train) our own models for our use, running on our servers, to rely less on any provider’s prices. Not built yet. Our servers would still cost money to run, and we would train only on data we have permission to use.</p>
   <p style="font-size:16px;margin-top:8px">The full product also needs a teacher who takes part, parental consent for anyone under 18, and a phone with a microphone and internet.</p>
 </section>
 
