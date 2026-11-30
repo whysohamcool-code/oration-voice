@@ -1,6 +1,7 @@
 <script lang="ts">
   import { supabase } from '../lib/supabase'
   import { session } from '../lib/session.svelte'
+  import Icon from '../lib/Icon.svelte'
   import { api, messageFor, type SessionPlan } from '../lib/api'
 
   /**
@@ -138,319 +139,137 @@
 </script>
 
 <section class="shell">
-  <header class="hero">
-    <span class="glow" aria-hidden="true"></span>
-    <!-- Three states, and the middle one matters. Cheering is for finishing a
-         session — something they did. Resting is for having done enough, which
-         is not an achievement and should not be celebrated at them. -->
-    <img
-      class="ori"
-      src={doneToday ? 'ori-cheer.png' : restToday ? 'ori-rest.png' : 'ori-wave.png'}
-      alt=""
-    />
-    <div class="hero-text">
-      <p class="hi">{greeting}, {firstName}</p>
-      <p class="sub">
-        {#if doneToday}
-          You have already spoken today. That is the hard part done.
-        {:else if restToday}
-          That is a good amount for one day. Coming back tomorrow is what makes
-          it stick.
-        {:else if (progress?.streak_count ?? 0) > 1}
-          {progress?.streak_count} days in a row. Let us keep it going.
-        {:else}
-          One short thing to say out loud, and today counts.
-        {/if}
-      </p>
+  <header class="stage">
+    <div class="stage-top">
+      <div>
+        <p class="hi">{greeting}, {firstName}</p>
+        <p class="line">
+          {#if doneToday}
+            You spoke today. That is the hard part done.
+          {:else if (progress?.streak_count ?? 0) > 1}
+            {progress?.streak_count} days in a row. Let us keep it going.
+          {:else}
+            One short thing to say out loud, and today counts.
+          {/if}
+        </p>
+      </div>
+      <img class="ori" src={doneToday ? 'ori-cheer.png' : 'ori-wave.png'} alt="Ori the panda" />
     </div>
+
+    {#if planError}
+      <div class="msg msg-error">{planError}</div>
+    {:else if !plan}
+      <p class="waiting">Finding something to talk about…</p>
+    {:else}
+      <button class="cta" onclick={() => onStart(plan!)}>
+        <Icon name="mic" />
+        {doneToday ? 'Speak once more' : "Start today's task"}
+      </button>
+      {#if plan.session && !doneToday}
+        <p class="size">About {plan.session.minutes} minutes. Nobody is watching.</p>
+      {/if}
+    {/if}
   </header>
 
-  <!--
-    The streak only appears once there is one. Greeting a student who has never
-    spoken with "0 day streak" hands them a scoreboard of what they have failed
-    to do before they have been asked to do anything.
-  -->
   {#if !loading}
     <div class="stats">
-      <span class="chip"><b>{progress?.xp ?? 0}</b><span>points</span></span>
-      {#if (progress?.streak_count ?? 0) > 0}
-        <span class="chip"><b>{progress?.streak_count}</b><span>day streak</span></span>
-      {/if}
+      <p><b>{progress?.xp ?? 0}</b><span>points</span></p>
+      <p><b>{progress?.streak_count ?? 0}</b><span>day streak</span></p>
     </div>
   {/if}
 
-  <!--
-    Today's task.
-
-    NOTHING ON THIS SCREEN MENTIONS A TEACHER (product owner's rule, 2026-09-03).
-    Not "from your teacher", not "your teacher can see". A student opening this
-    app is about to speak out loud badly on purpose, and every reminder that
-    somebody is on the other end of it is a reason not to press record. What
-    they need to know is what to do and that it counts — the authorship of the
-    task is the least useful fact about it.
-
-    Framed as something to try rather than a report on how it went, for the same
-    reason nothing here carries a level: a verdict read by an anxious student is
-    a verdict whatever words surround it.
-  -->
-  <!-- The set task is NOT hidden by the daily take cap, because the server
-       exempts assigned work from it — a student who used their own five takes
-       at four o'clock can still do what they were given at eight. `restToday`
-       already accounts for that (`outOfBudget` takes the open task), so when it
-       is true here the task genuinely cannot be recorded and showing it with a
-       dead button would read as something they are failing at. -->
-  {#if plan?.task && !restToday}
-    <section class="card task">
-      <p class="eyebrow">Today's task{plan.session ? ` · about ${plan.session.minutes} min` : ''}</p>
-      <p class="task-brief">{plan.task.brief}</p>
-      <p class="task-size">
-        About {plan.task.targetSeconds} seconds{plan.task.dueAt
-          ? ` · by ${niceDate(plan.task.dueAt.slice(0, 10))}`
-          : ''}
-      </p>
-      <!--
-        What they are working on, and how many recordings are left today.
-
-        Both were computed and withheld. The focus label was left off because a
-        student "may learn nothing about where they are"; the count because a
-        visible meter "would turn practice into a resource to spend carefully".
-        Neither holds under the replacement principle — and finding out you are
-        out of recordings by being refused is worse than being told. `takesLeft`
-        is null when a teacher set the task, because assigned work is exempt
-        from the cap and a number there would be wrong rather than unhelpful.
-      -->
-      {#if plan.focus?.label}
-        <p class="task-focus">Working on: {plan.focus.label}</p>
-      {/if}
-      {#if typeof plan.takesLeft === 'number'}
-        <p class="task-size">
-          {plan.takesLeft} of {plan.dailyTakes ?? plan.takesLeft} recordings left today
-        </p>
-      {/if}
-      <button class="btn btn-primary btn-block task-go" onclick={() => plan && onStart(plan)}>
-        Start
-      </button>
-    </section>
-  {/if}
-
-  <!--
-    The line that came out of the last class. One line, feed-forward, and quiet,
-    because it is not a summons.
-  -->
-  {#if nextStep}
-    <section class="card step">
-      <p class="eyebrow">Something to try</p>
-      <p class="step-line">{nextStep.student_next_step}</p>
-      <p class="step-from">{niceDate(nextStep.class_date)}</p>
-      <!--
-        Said plainly rather than buried, because recordings are now read on the
-        other side and a student finding that out afterwards would be a betrayal
-        in a product about being watched. Phrased around what it is FOR, which
-        is both the honest framing and the true one.
-      -->
-      <p class="step-seen">
-        What you record here is used to choose what you practise next.
-      </p>
-    </section>
-  {/if}
-
-  <!--
-    Only after the task is done. Suggesting the word work first would be
-    offering a student the comfortable option before the frightening one, and
-    the frightening one is the treatment.
-  -->
   {#if doneToday}
-    <section class="card suggest">
-      <p class="eyebrow">Today is done</p>
-      <h2 class="display">Grow what you have to say</h2>
-      <p class="sub">
-        Speaking practice builds your nerve. A few minutes on words and phrases builds
-        what you say with it.
-      </p>
-      <button class="btn btn-primary btn-block" onclick={onPractise}>
-        Words &amp; phrases →
-      </button>
-      {#if plan}
-        <button class="link-btn again" onclick={() => onStart(plan!)}>
-          or speak once more
-        </button>
-      {/if}
-    </section>
+    <button class="words" onclick={onPractise}>
+      <b>Grow what you have to say</b>
+      <span>A few minutes on words and phrases →</span>
+    </button>
   {/if}
 
-  <ol class="climb" aria-label="Your stages">
-    {#each rungs as r (r.id)}
-      {@const done = r.order_index < currentIndex}
-      {@const here = r.order_index === currentIndex}
-      <li class:done class:here class:ahead={r.order_index > currentIndex}>
-        <span class="node" aria-hidden="true">
-          {#if done}✓{:else if here}<img src="ori-mic.png" alt="" />{:else}{r.order_index}{/if}
-        </span>
-
-        <div class="body">
-          <b class="title">{r.title}</b>
-
-          {#if here}
-            <p class="desc">{r.description}</p>
-
-            {#if repsNeeded > 0}
-              <!-- Segments, not a percentage bar: three things to do reads as
-                   countable, a bar reads as a fraction of something unknown. -->
-              <div class="reps" aria-label="{repsDone} of {repsNeeded} towards the next stage">
-                {#each Array(repsNeeded) as _, k}
-                  <span class="rep" class:filled={k < repsDone}></span>
-                {/each}
-                <span class="reps-label">{repsDone}/{repsNeeded}</span>
-              </div>
+  <section class="card path">
+    <h2>Your path</h2>
+    <ol class="climb" aria-label="Your stages">
+      {#each rungs as r (r.id)}
+        {@const done = r.order_index < currentIndex}
+        {@const here = r.order_index === currentIndex}
+        <li class:done class:here>
+          <span class="node" aria-hidden="true">{done ? '✓' : r.order_index}</span>
+          <div class="body">
+            <b>{r.title}</b>
+            {#if here}
+              <p class="desc">{r.description}</p>
+              {#if repsNeeded > 0}
+                <div class="reps" aria-label="{repsDone} of {repsNeeded} towards the next stage">
+                  {#each Array(repsNeeded) as _, k}
+                    <span class="rep" class:filled={k < repsDone}></span>
+                  {/each}
+                  <span class="reps-label">{repsDone} of {repsNeeded}</span>
+                </div>
+              {/if}
             {/if}
-
-            <!-- How long tonight is shaped to take (PRD F3). Said out loud
-                 because "about six minutes" is a decision a tired student can
-                 make, and an unbounded "start" is not. It is a plan and never
-                 a target: leaving after two minutes still counts. -->
-            {#if plan?.session && !finishedForToday}
-              <p class="session-size">About {plan.session.minutes} minutes tonight.</p>
-            {/if}
-
-            {#if plan && !finishedForToday}
-              <button class="btn btn-primary btn-block go" onclick={() => onStart(plan!)}>
-                Start today's task
-              </button>
-            {:else if planError}
-              <div class="msg msg-error">{planError}</div>
-            {:else if !plan}
-              <p class="waiting-text">Finding something to talk about…</p>
-            {/if}
-          {/if}
-        </div>
-      </li>
-    {/each}
-  </ol>
+          </div>
+        </li>
+      {/each}
+    </ol>
+  </section>
 </section>
 
 <style>
-  .shell { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  .shell { max-width: 480px; margin: 0 auto; padding: 0 18px; display: grid; gap: 14px; }
 
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative; display: flex; align-items: center; gap: 15px;
-    padding: 10px 0 22px;
+  .stage {
+    background: var(--brand); color: #fff; border-radius: 30px; padding: 26px 22px 22px;
+    box-shadow: var(--shadow-md);
   }
-  /* A little warmth behind the mascot. The screen was correct and cold. */
-  .glow {
-    position: absolute; left: -10px; top: -18px; width: 190px; height: 190px;
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .ori {
-    position: relative; width: 74px; height: 74px; border-radius: 50%;
-    background: var(--teal-soft); flex: none;
-  }
-  .hero-text { position: relative; min-width: 0; }
+  .stage-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
   .hi {
-    font-family: var(--font-display); font-size: 25px; font-weight: 500;
-    margin: 0; line-height: 1.12; color: var(--ink);
+    font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.04;
+    letter-spacing: -0.02em; margin: 0; text-wrap: balance;
   }
-  .sub { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+  .line { margin: 10px 0 0; font-size: 15.5px; color: #dfe3ff; }
+  .ori { width: 112px; height: 112px; border-radius: 50%; background: var(--sun); }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 60px; margin-top: 22px; border: 0; border-radius: 999px;
+    background: var(--sun); color: var(--sun-ink); font-size: 18px; font-weight: 700;
+  }
+  .size, .waiting { text-align: center; font-size: 13.5px; color: #dfe3ff; margin: 12px 0 0; }
 
-  /* ---------- stats ---------- */
-  .stats { display: flex; gap: 8px; margin-bottom: 20px; }
-  .chip {
-    flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 7px;
-    padding: 11px 6px; border-radius: 12px;
-    border: 1px solid var(--teal-line); background: var(--teal-soft);
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stats p {
+    margin: 0; background: var(--paper-raised); border: 1px solid var(--line);
+    border-radius: 18px; padding: 14px 16px; display: flex; align-items: baseline; gap: 8px;
   }
-  .chip b { font-family: var(--font-mono); font-size: 19px; color: var(--teal-ink); }
-  .chip span { font-size: 11.5px; color: var(--ink-soft); }
+  .stats b { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; }
+  .stats span { font-size: 14px; color: var(--ink-faint); font-weight: 600; }
 
-  /* ---------- the next step from class ---------- */
-  /* ---------- today's task ----------
-     The brightest card on the screen, because it is the one thing on it with a
-     deadline. It borrows the brand edge rather than the teal of the class line
-     so the two never read as the same kind of message. */
-  .task {
-    margin-bottom: 20px; border-color: var(--brand-dim);
-    background: linear-gradient(180deg, var(--paper-raised), var(--paper));
+  .words {
+    text-align: left; border: 1.5px solid var(--sun-line); background: var(--sun-soft);
+    color: var(--sun-ink); border-radius: 18px; padding: 16px 18px;
   }
-  .task-brief {
-    font-family: var(--font-display); font-size: 20px; line-height: 1.4;
-    color: var(--ink); margin: 4px 0 10px; text-wrap: pretty;
-  }
-  .task-size { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 14px; }
-  /* The thing they are working on, stated as the plan rather than as a
-     verdict about them. Same weight as the size line beside it. */
-  .task-focus { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 2px; }
-  .task-go { margin: 0; }
+  .words b { display: block; font-family: var(--font-display); font-size: 19px; }
+  .words span { font-size: 14.5px; }
 
-  .step { margin-bottom: 20px; border-color: var(--teal-line); background: var(--teal-soft); }
-  .step-line {
-    font-family: var(--font-display); font-size: 19px; line-height: 1.4;
-    color: var(--teal-ink); margin: 4px 0 10px; text-wrap: pretty;
-  }
-  .step-from { font-size: 12.5px; color: var(--ink-faint); margin: 0; }
-  .step-seen {
-    font-size: 12px; color: var(--ink-faint); margin: 8px 0 0;
-    padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.5;
-  }
-
-  /* ---------- the suggestion after a finished task ---------- */
-  .suggest { margin-bottom: 22px; }
-  .suggest .display { font-size: 23px; margin: 2px 0 8px; }
-  .suggest .sub { margin: 0 0 16px; font-size: 14.5px; }
-  .again { display: block; margin: 10px auto 0; color: var(--ink-faint); font-weight: 500; }
-
-  /* ---------- the climb ---------- */
+  .path h2 { font-family: var(--font-display); font-size: 19px; margin: 0 0 16px; }
   .climb { list-style: none; padding: 0; margin: 0; }
-  .climb li { display: flex; gap: 14px; position: relative; padding-bottom: 16px; }
-  /* The line joining one stage to the next — what makes it read as a path
-     rather than a list. */
+  .climb li { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
+  .climb li:last-child { padding-bottom: 0; }
   .climb li:not(:last-child)::before {
-    content: ''; position: absolute; left: 19px; top: 42px; bottom: 0;
-    width: 2px; background: var(--line); border-radius: 2px;
+    content: ''; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 3px;
+    border-radius: 3px; background: var(--line);
   }
-  .climb li.done:not(:last-child)::before { background: var(--brand-dim); }
-
+  .climb li.done::before { background: var(--brand) !important; }
   .node {
-    width: 40px; height: 40px; border-radius: 50%; flex: none;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-size: 14px;
-    border: 2px solid var(--line); background: var(--paper-raised);
-    color: var(--ink-faint); z-index: 1;
+    width: 35px; height: 35px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 14px; background: var(--paper-sunk); color: var(--ink-faint);
   }
-  .climb li.done .node {
-    background: var(--brand); border-color: var(--brand); color: #06201d; font-size: 17px;
-  }
-  .climb li.here .node {
-    border-color: var(--brand); background: var(--teal-soft); padding: 2px;
-    box-shadow: 0 0 0 4px var(--accent-glow);
-  }
-  .node img { width: 100%; height: 100%; border-radius: 50%; }
-
-  .body { flex: 1; padding-top: 9px; min-width: 0; }
-  .title { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
-  .climb li.ahead .title { color: var(--ink-faint); }
-  .climb li.here .title { font-size: 21px; }
-  .desc { font-size: 14.5px; color: var(--ink-soft); margin: 7px 0 13px; }
-
-  .reps { display: flex; align-items: center; gap: 5px; margin-bottom: 15px; }
-  .rep { height: 7px; width: 24px; border-radius: 999px; background: var(--line); }
-  .rep.filled { background: var(--brand); }
-  .session-size {
-    font-size: 13px; color: var(--ink-faint); text-align: center; margin: 10px 0 8px;
-  }
-
-  .reps-label {
-    font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); margin-left: 4px;
-  }
-
-  .go { font-size: 17px; padding: 15px; }
-  .waiting-text { font-size: 13.5px; color: var(--ink-faint); margin: 0; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .climb li.here .node { animation: breathe 3.4s ease-in-out infinite; }
-    @keyframes breathe {
-      0%, 100% { box-shadow: 0 0 0 4px var(--accent-glow); }
-      50%      { box-shadow: 0 0 0 9px rgba(130, 207, 202, 0.07); }
-    }
-  }
+  .done .node { background: var(--brand); color: #fff; }
+  .here .node { background: var(--sun); color: var(--sun-ink); box-shadow: 0 0 0 5px var(--sun-soft); }
+  .body { padding-top: 6px; min-width: 0; }
+  .body b { font-size: 16px; font-weight: 600; color: var(--ink-faint); }
+  .here .body b, .done .body b { color: var(--ink); font-weight: 700; }
+  .desc { font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 12px; }
+  .reps { display: flex; align-items: center; gap: 5px; }
+  .rep { width: 28px; height: 8px; border-radius: 999px; background: var(--paper-sunk); }
+  .rep.filled { background: var(--sun); }
+  .reps-label { font-size: 12.5px; color: var(--ink-faint); margin-left: 4px; }
 </style>

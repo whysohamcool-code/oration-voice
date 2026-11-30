@@ -3,6 +3,8 @@
   import { api, messageFor, uploadTake, type SessionPlan, type TakeResult } from '../lib/api'
   import { analyse } from '../lib/acoustics'
   import { session } from '../lib/session.svelte'
+  import Icon from '../lib/Icon.svelte'
+  import LiveWave from '../lib/LiveWave.svelte'
   import { speak, hush, startTranscript, stopTranscript, clearTranscript, canTranscribe } from '../lib/voice'
 
   /**
@@ -121,6 +123,7 @@
   let recTimer: ReturnType<typeof setInterval> | null = null
   let micError = $state<string | null>(null)
   let liveText = $state('')
+  let liveStream = $state.raw<MediaStream | null>(null)
 
   /**
    * "Busy" means there is something to lose — a running recording, a clip not
@@ -156,6 +159,7 @@
       }
       recorder.start()
       recording = true
+      liveStream = stream
       startTranscript((text) => (liveText = text), stopRecording)
       secondsLeft = speakSeconds
       recTimer = setInterval(() => {
@@ -172,6 +176,7 @@
     if (recTimer) clearInterval(recTimer)
     recTimer = null
     stopTranscript()
+    liveStream = null
     if (recorder?.state === 'recording') recorder.stop()
     recording = false
   }
@@ -311,11 +316,13 @@
     {#if !recording && !recordedUrl}
       <button class="leave" onclick={leave}>← Not right now</button>
     {/if}
-    <div class="card">
+    <div class="card speak-card">
       <p class="eyebrow">{speakSeconds} seconds</p>
       <h1 class="display">{plan.prompt?.text}</h1>
       {#if plan.prompt && !recording}
-        <button class="link-btn" onclick={() => speak(plan?.prompt?.text ?? '')}>Hear the question</button>
+        <button class="chip-btn" onclick={() => speak(plan?.prompt?.text ?? '')}>
+          <Icon name="sound" size={20} /> Hear the question
+        </button>
       {/if}
 
       {#if plan.promptPriorReps > 0}
@@ -327,11 +334,14 @@
 
       <div class="recorder">
         {#if !recordedUrl}
-          <button class="rec" class:on={recording}
-                  aria-label={recording ? 'Stop recording' : 'Start recording'}
-                  onclick={recording ? stopRecording : startRecording}>
-            <span class="glyph">{recording ? '■' : '●'}</span>
-          </button>
+          <div class="ring">
+            <LiveWave stream={liveStream} />
+            <button class="rec" class:on={recording}
+                    aria-label={recording ? 'Stop recording' : 'Start recording'}
+                    onclick={recording ? stopRecording : startRecording}>
+              <Icon name={recording ? 'stop' : 'mic'} size={52} />
+            </button>
+          </div>
           <p class="timer">{recording ? `${secondsLeft}s left` : 'Tap to start'}</p>
           {#if recording && canTranscribe}
             <p class="sub small">Say “I am done” to stop.</p>
@@ -527,8 +537,8 @@
               away by design. A step they cannot act on until then was spending
               that moment on a promise.
             -->
-            <button class="link-btn" onclick={() => speak([...(take?.feedback?.feed_back ?? []), take?.feedback?.feed_forward.step ?? ''].join(' '))}>
-              Hear this feedback
+            <button class="chip-btn" onclick={() => speak([...(take?.feedback?.feed_back ?? []), take?.feedback?.feed_forward.step ?? ''].join(' '))}>
+              <Icon name="sound" size={20} /> Hear this feedback
             </button>
 
             <div class="next">
@@ -609,165 +619,113 @@
 </section>
 
 <style>
-  .live, .heard { font-size: 14px; color: var(--ink-soft); text-align: left; }
-  .live { max-height: 6.5em; overflow-y: auto; }
-  .shell { max-width: 480px; margin: 8px auto 0; padding: 0 20px; }
+  .shell { max-width: 480px; margin: 0 auto; padding: 0 18px 28px; }
   .centre { text-align: center; }
-
   .leave {
-    background: none; border: 0; padding: 6px 2px 10px;
-    font-family: inherit; font-size: 13px; color: var(--ink-faint);
-    min-height: var(--tap-min);
+    background: none; border: 0; padding: 6px 4px; font-size: 14.5px; font-weight: 600;
+    color: var(--ink-soft); min-height: var(--tap-min); margin-bottom: 4px;
   }
-  .leave:hover { color: var(--ink-soft); }
-  .sub.small { font-size: 13.5px; }
-  .waiting-text { color: var(--ink-faint); font-size: 14px; margin: 20px 0; }
-
-  /* ---------- speak ---------- */
-  .recorder { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 26px 0; }
-  .rec {
-    width: 104px; height: 104px; border-radius: 50%; border: none;
-    background: var(--brand); color: #06201d; font-size: 30px;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 0 8px var(--accent-glow);
-  }
-  .rec .glyph { line-height: 1; }
-  .rec.on {
-    background: var(--danger); color: #2a0d0d;
-    box-shadow: 0 0 0 8px rgba(255, 123, 123, 0.18);
-  }
-  .timer { font-family: var(--font-mono); font-size: 14px; color: var(--ink-soft); margin: 0; }
-  .skip { display: block; margin: 2px auto 0; color: var(--ink-faint); font-weight: 500; }
-  audio { width: 100%; max-width: 320px; }
-
+  .speak-card { text-align: center; padding-top: 28px; }
+  .speak-card .display { font-size: 31px; margin-bottom: 14px; }
   .repeat-note {
-    background: var(--teal-soft); border: 1px solid var(--teal-line); border-radius: 10px;
-    padding: 12px 14px; font-size: 13.5px; color: var(--teal-ink); margin: 0 0 6px;
+    background: var(--sun-soft); border: 1px solid var(--sun-line); color: var(--sun-ink);
+    border-radius: 14px; padding: 11px 14px; font-size: 14px; margin: 14px 0 0;
   }
 
-  /* ---------- helpers ---------- */
-  .helpers { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .recorder { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 10px 0 6px; }
+  .ring { position: relative; width: 248px; height: 248px; display: grid; place-items: center; }
+  .rec {
+    position: relative; width: 128px; height: 128px; border-radius: 50%; border: 0;
+    background: var(--brand); color: #fff; display: grid; place-items: center;
+    box-shadow: var(--shadow-md);
+  }
+  .rec.on { background: var(--danger); }
+  .timer { font-weight: 700; font-size: 16px; color: var(--ink-soft); margin: 0; }
+  .live {
+    width: 100%; max-height: 6.5em; overflow-y: auto; margin: 8px 0 0; padding: 12px 14px;
+    background: var(--paper-sunk); border-radius: 14px; font-size: 15px; text-align: left;
+  }
+  .skip { display: block; margin: 2px auto 0; color: var(--ink-faint); }
+  audio { width: 100%; max-width: 340px; }
+  textarea {
+    width: 100%; padding: 14px; margin-bottom: 14px; border-radius: 14px; resize: vertical;
+    border: 1.5px solid var(--line); background: var(--paper-sunk); color: var(--ink);
+  }
+
+  .helpers { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
   .helpers-toggle {
-    display: block; width: 100%; background: none; border: 0; padding: 6px;
-    font-size: 13px; color: var(--ink-faint); font-family: inherit;
+    display: block; width: 100%; min-height: var(--tap-min); background: none; border: 0;
+    font-size: 14.5px; font-weight: 600; color: var(--ink-soft);
   }
-  .chev { display: inline-block; transition: transform 0.15s ease; }
+  .chev { display: inline-block; transition: transform 180ms var(--ease-out); }
   .chev.open { transform: rotate(180deg); }
-  .helper-row { display: flex; gap: 8px; margin-top: 10px; }
+  .helper-row { display: flex; gap: 8px; margin-top: 8px; }
   .helper {
-    flex: 1; padding: 11px 6px; border-radius: 10px; text-align: center;
-    border: 1px solid var(--line); background: var(--paper-sunk); color: var(--ink);
-    min-height: var(--tap-min);
+    flex: 1; min-height: 62px; padding: 10px 6px; border-radius: 16px; border: 0;
+    background: var(--teal-soft); color: var(--teal-ink);
   }
-  .helper:hover { border-color: var(--brand-deep); }
-  .helper b { display: block; font-size: 14px; font-weight: 600; }
-  .helper span {
-    display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-faint);
-  }
-  .helper.spent { opacity: 0.45; }
+  .helper b { display: block; font-size: 15px; }
+  .helper span { display: block; font-size: 12px; }
+  .helper.spent { opacity: 0.5; }
 
-  /* ---------- breathe ---------- */
   .breath {
-    width: 160px; height: 160px; border-radius: 50%; margin: 20px auto 12px;
-    background: var(--teal-soft); border: 2px solid var(--brand);
+    width: 180px; height: 180px; border-radius: 50%; margin: 28px auto 20px;
+    background: var(--sun-soft); border: 6px solid var(--sun); color: var(--sun-ink);
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-size: 15px; color: var(--teal-ink);
-    transform: scale(0.75);
-    /* Four seconds to expand, six to contract — the animation IS the pacing. */
+    font-family: var(--font-display); font-weight: 700; font-size: 19px;
     transition: transform 6s ease-in-out;
   }
-  .breath.inhale { transform: scale(1.1); transition: transform 4s ease-in-out; }
+  .breath.inhale { transform: scale(1.12); transition: transform 4s ease-in-out; }
   .breath.still { transition: none; transform: scale(1); }
-  .count { font-family: var(--font-mono); font-size: 13px; color: var(--ink-faint); margin: 0 0 12px; }
+  .count { font-size: 14px; color: var(--ink-faint); margin: 0 0 10px; }
+  .sub.small { font-size: 14px; margin-bottom: 12px; }
 
-  /* ---------- warm up ---------- */
   .say {
-    margin: 4px 0 16px; padding: 18px 20px;
-    border-left: 3px solid var(--brand); border-radius: 0 10px 10px 0;
-    background: var(--teal-soft);
-    font-family: var(--font-display); font-size: 22px; line-height: 1.35;
-    color: var(--teal-ink); text-wrap: balance;
+    margin: 14px 0; padding: 18px; border-radius: 18px; background: var(--sun-soft);
+    color: var(--sun-ink); font-family: var(--font-display); font-size: 23px; line-height: 1.3;
   }
-  .how {
-    background: var(--paper-sunk); border: 1px solid var(--line);
-    border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
-  }
-  .how .lbl {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em;
-    text-transform: uppercase; color: var(--ink-faint);
-  }
-  .how p { font-size: 15px; color: var(--ink); margin: 4px 0 0; }
-  .because {
-    font-size: 12.5px; color: var(--ink-faint); margin: 12px 0 0;
-    padding-top: 10px; border-top: 1px solid var(--line);
-  }
-
-  /* ---------- reframe ---------- */
-  .options { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 18px; }
+  .how { margin: 0 0 16px; }
+  .how .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); }
+  .how p { margin: 4px 0 0; }
+  .because { font-size: 13.5px; color: var(--ink-faint); }
+  .options { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 18px; }
   .option {
-    text-align: left; padding: 14px 16px; border: 1px solid var(--line);
-    border-radius: 10px; background: var(--paper-sunk); font-size: 15px;
-    color: var(--ink); min-height: var(--tap-min);
+    text-align: left; padding: 15px 16px; border: 2px solid var(--line); border-radius: 16px;
+    background: var(--paper-raised); color: var(--ink); min-height: var(--tap-min);
   }
-  .option.picked { border-color: var(--brand); background: var(--teal-soft); color: var(--teal-ink); }
+  .option.picked { border-color: var(--brand); background: var(--teal-soft); color: var(--teal-ink); font-weight: 600; }
 
-  /* ---------- reflect ---------- */
-  textarea {
-    width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
-    font-family: inherit; font-size: 16px; background: var(--paper-sunk);
-    color: var(--ink); resize: vertical; margin-bottom: 14px;
-  }
-  textarea::placeholder { color: var(--ink-faint); }
-
-  /* ---------- done ---------- */
-  .mascot { display: block; width: 104px; height: 104px; margin: 0 auto 14px; border-radius: 50%; }
-  .display.big { font-size: 34px; }
-  .earned { display: flex; gap: 8px; justify-content: center; margin: 4px 0 16px; flex-wrap: wrap; }
+  /* the result: a small celebration, then the one thing to do */
+  .mascot { display: block; width: 128px; height: 128px; margin: 0 auto 12px; border-radius: 50%; background: var(--sun); transition: transform 520ms var(--ease-out), opacity 300ms ease; }
+  @starting-style { .mascot { transform: scale(0.9); opacity: 0; } }
+  .display.big { font-size: 42px; font-weight: 800; }
+  .earned { display: flex; gap: 8px; justify-content: center; margin: 2px 0 20px; flex-wrap: wrap; }
   .pill {
-    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid var(--teal-line);
-    border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+    background: var(--sun-soft); color: var(--sun-ink); border: 1px solid var(--sun-line);
+    border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 700;
   }
-
-  .listening { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; }
-  /* Under the words now, and quieter for it. */
-  .numbers { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 4px 0 14px; opacity: 0.9; }
-  /* Quieter than the two sentences above it and plainer than the step below:
-     it is a reading, so it should not arrive as a headline. */
-  .reading { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 4px; }
-  .reading b { color: var(--ink); font-weight: 500; }
-  .hint { font-size: 15px; color: var(--ink); margin: 0 0 12px; }
-  .num {
-    background: var(--paper-sunk); border: 1px solid var(--line); border-radius: 10px;
-    padding: 10px 14px; min-width: 84px;
-  }
-  .num b { display: block; font-family: var(--font-mono); font-size: 18px; color: var(--brand); }
-  .num span {
-    font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em;
-  }
-  /* Quieter than the label and not shouted in caps: it is there to be read
-     once, by someone wondering whether their number is a problem. */
-  .num em {
-    display: block; margin-top: 3px; font-style: normal;
-    font-size: 10px; line-height: 1.3; color: var(--ink-faint); opacity: 0.8;
-  }
-
+  .listening { font-size: 14.5px; color: var(--ink-faint); margin: 0 0 16px; }
   .feedback { text-align: left; margin: 0 0 18px; }
-  .feedback > p { font-size: 15px; color: var(--ink); margin: 0 0 10px; }
-  .next {
-    background: var(--teal-soft); border: 1px solid var(--teal-line);
-    border-radius: 10px; padding: 14px 16px;
-  }
-  /* Sits under the line that tells them to play it back, so it wants a little
-     air above it and none of the centring the pre-submit player has. */
-  .next audio { margin-top: 10px; max-width: 100%; }
-  .next .lbl {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em;
-    text-transform: uppercase; color: var(--teal-ink); opacity: 0.75;
-  }
-  .next p { font-size: 15px; color: var(--teal-ink); margin: 4px 0 0; }
-  .next .why { font-size: 13.5px; opacity: 0.85; margin-top: 6px; }
+  .feedback > p { margin: 0 0 10px; }
+  .reading { font-size: 14px; color: var(--ink-faint); }
+  .reading b { color: var(--ink); }
+  .hint { font-size: 15.5px; }
+  .feedback > .chip-btn { margin: 4px 0 14px; }
+  .next { background: var(--brand); color: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow-md); }
+  .next .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sun); }
+  .next p { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.3; margin: 8px 0 0; }
+  .next p.why { font-family: var(--font-body); font-weight: 400; font-size: 14.5px; color: #dfe3ff; margin-top: 10px; }
+  .next audio { margin-top: 14px; max-width: 100%; }
 
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; text-align: left; }
+  .num { background: var(--paper-sunk); border-radius: 16px; padding: 13px 15px; }
+  .num:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .num b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.1; }
+  .num span { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+  .num em { display: block; font-style: normal; font-size: 12px; color: var(--ink-faint); }
+  .heard { font-size: 14.5px; text-align: left; margin-bottom: 6px; }
+  .heard summary { cursor: pointer; font-weight: 600; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; }
   .suggest { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .suggest p { font-size: 14px; color: var(--ink-soft); margin: 0 0 10px; }
-  .again { display: block; margin: 16px auto 0; color: var(--ink-faint); font-weight: 500; }
+  .suggest p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 10px; }
+  .again { display: block; margin: 10px auto 0; color: var(--ink-faint); }
 </style>

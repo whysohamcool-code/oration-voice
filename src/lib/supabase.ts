@@ -21,6 +21,17 @@ function table(name: string): Row[] {
     case 'sentence_frames': return content(frames, name)
     case 'pronunciation_targets': return content(pronunciation, name)
     case 'vocab_sets': return content(vocab, name)
+    case 'cohort_leaderboard': {
+      const sample = (name: string, points: number, streak_count: number) =>
+        ({ student_id: name, display_name: name, points, streak_count, is_me: false })
+      return [
+        sample('Aditi', 100, 3),
+        sample('Rohan', 60, 2),
+        sample('Meera', 40, 2),
+        sample('Kabir', 20, 1),
+        { student_id: 'guest', display_name: 'You', points: s.xp, streak_count: s.streak, is_me: true },
+      ].sort((a, b) => b.points - a.points || b.streak_count - a.streak_count)
+    }
     case 'vocab_bank': return s.words.map((word) => ({ word }))
     case 'progress': return [{ xp: s.xp, streak_count: s.streak, last_active_date: s.lastActive }]
     default: return []

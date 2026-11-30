@@ -25,6 +25,8 @@ Open the printed address in **Google Chrome** and allow the microphone.
 4. Tap **Done**, write a reflection if you like, then **Finish**.
 5. Read or hear what it noticed and the one thing to do now. Play your take back.
 6. Open **Practise** for sentence starters, warm-ups and new words.
+7. Open **Leaderboard**. It ranks effort only (20 points a session). With no
+   sign-in, the other rows are clearly labelled sample classmates.
 
 ## With and without a key
 
@@ -43,13 +45,13 @@ never in this repository.
 This is a small slice of the full Oration product, which has accounts, a Supabase
 backend and a teacher's tool for live class turns.
 
-- **Copied from the product:** the home, speaking and English tools screens, the
-  waveform analyser, the metrics, the scheduling and focus rules, and the
+- **Copied from the product:** the screens' logic, redesigned for this
+  prototype, plus the waveform analyser, the metrics, the scheduling and focus rules, and the
   practice content.
 - **Replaced for the prototype:** `src/lib/supabase.ts` and `src/lib/backend.ts`
   answer in the browser instead of Supabase Edge Functions.
-- **Left out:** sign-in, the teacher side, anxiety questionnaires and the
-  progress tab.
+- **Left out:** sign-in, the teacher side, anxiety questionnaires and progress
+  charts.
 
 ## Privacy
 

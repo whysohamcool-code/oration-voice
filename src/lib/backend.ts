@@ -180,7 +180,7 @@ async function takesProcess(body: {
 
   const feedBack = [...(heard?.strengths ?? []), ...(heard?.observations ?? [])]
   if (!feedBack.length) {
-    feedBack.push(`You spoke for ${metrics.duration_seconds} seconds and got ${metrics.word_count} words out.`)
+    feedBack.push(`You got ${metrics.word_count} words out loud. That counts.`)
   }
 
   return {

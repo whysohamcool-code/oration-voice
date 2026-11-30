@@ -3,11 +3,13 @@
   import Home from './routes/Home.svelte'
   import Speak from './routes/Speak.svelte'
   import EnglishTools from './routes/EnglishTools.svelte'
+  import You from './routes/You.svelte'
+  import Icon from './lib/Icon.svelte'
   import { geminiKey, setGeminiKey, reset } from './lib/store'
   import { canTranscribe } from './lib/voice'
 
-  // The student shell from the full product, without accounts or the You tab.
-  type Tab = 'today' | 'practise'
+  // The student shell from the full product, without accounts.
+  type Tab = 'today' | 'practise' | 'you'
   let tab = $state<Tab>('today')
   let inSession = $state(false)
   let startPlan = $state<SessionPlan | null>(null)
@@ -40,7 +42,7 @@
 </script>
 
 <header class="topbar">
-  <span class="brand"><span class="dot"></span>Oration</span>
+  <span class="brand">Oration</span>
   {#if showTabs}
     <button class="link-btn settings" aria-expanded={settingsOpen}
             onclick={() => (settingsOpen = !settingsOpen)}>
@@ -95,57 +97,57 @@
       <EnglishTools {focus} />
     </div>
   {/if}
+  <!-- Mounted fresh each visit, so the board is never stale. -->
+  {#if tab === 'you'}
+    <You />
+  {/if}
 </main>
 
 {#if showTabs}
   <nav class="tabs" aria-label="Sections">
     <button class:on={tab === 'today'} aria-current={tab === 'today' ? 'page' : undefined}
             onclick={() => (tab = 'today')}>
-      <span class="glyph" aria-hidden="true">●</span>Today
+      <Icon name="today" size={20} />Today
     </button>
     <button class:on={tab === 'practise'} aria-current={tab === 'practise' ? 'page' : undefined}
             onclick={() => (tab = 'practise')}>
-      <span class="glyph" aria-hidden="true">✦</span>Practise
+      <Icon name="practise" size={20} />Practise
+    </button>
+    <button class:on={tab === 'you'} aria-current={tab === 'you' ? 'page' : undefined}
+            onclick={() => (tab = 'you')}>
+      <Icon name="you" size={20} />Leaderboard
     </button>
   </nav>
 {/if}
 
 <style>
   .topbar {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 20px; max-width: 560px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px; max-width: 480px; margin: 0 auto;
   }
   .brand {
-    font-family: var(--font-display); font-weight: 600; font-size: 18px;
-    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 800; font-size: 22px;
+    letter-spacing: -0.02em; color: var(--brand);
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
-
-  /* Room for the bar, so the last control on a page is never under it. */
-  main.tabbed { padding-bottom: 92px; }
-
+  .settings { font-size: 14px; }
+  .panel { width: calc(100% - 36px); max-width: 444px; margin: 0 auto 14px; display: grid; gap: 10px; }
+  .panel p { margin: 0; }
+  .panel .small { font-size: 13px; color: var(--ink-faint); }
+  .panel input {
+    width: 100%; padding: 13px 14px; color: var(--ink);
+    background: var(--paper-sunk); border: 1.5px solid var(--line); border-radius: 14px;
+  }
+  main.tabbed { padding-bottom: 104px; }
   .tabs {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-    display: flex; max-width: 560px; margin: 0 auto;
-    background: var(--paper-raised); border-top: 1px solid var(--line);
-    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 5; display: flex; gap: 4px; max-width: 444px; margin: 0 auto; padding: 6px;
+    background: var(--paper-raised); border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: var(--shadow-md);
   }
   .tabs button {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    background: none; border: 0; padding: 10px 4px 12px;
-    font-family: inherit; font-size: 11.5px; color: var(--ink-faint);
-    min-height: var(--tap-min);
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 48px; border: 0; border-radius: 999px; background: none;
+    font-size: 14px; font-weight: 700; color: var(--ink-faint);
   }
-  .tabs .glyph { font-size: 15px; line-height: 1; }
-  .tabs button.on { color: var(--brand); }
-
-  .topbar { justify-content: space-between; }
-  .settings { font-size: 12.5px; color: var(--ink-faint); font-weight: 400; }
-  .panel { max-width: 520px; margin: 0 auto 12px; display: grid; gap: 10px; }
-  .panel p { margin: 0; }
-  .panel .small { font-size: 12.5px; color: var(--ink-faint); }
-  .panel input {
-    width: 100%; padding: 11px; font: inherit; color: var(--ink);
-    background: var(--paper-sunk); border: 1px solid var(--line); border-radius: 10px;
-  }
+  .tabs button.on { background: var(--teal-soft); color: var(--teal-ink); }
 </style>

@@ -1,0 +1,139 @@
+/**
+ * Oration prototype: bright stage.
+ * Cobalt is the stage and the actions. Marigold is the voice and the wins.
+ * One light theme, chosen on purpose.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+
+  --paper: #f3f5fd;
+  --paper-raised: #ffffff;
+  --paper-sunk: #eceffa;
+  --ink: #12143a;
+  --ink-soft: #42456b;
+  --ink-faint: #5c5f85;
+  --line: #dde1f3;
+
+  --brand: #2f45e6;
+  --brand-bright: #4358f0;
+  --brand-deep: #2436c4;
+  --brand-dark: #17238f;
+  --brand-dim: #c5ccfb;
+
+  --sun: #ffc233;
+  --sun-soft: #fff1cb;
+  --sun-line: #f6d57c;
+  --sun-ink: #4a3200;
+
+  --teal: var(--brand);
+  --teal-soft: #e9ecff;
+  --teal-line: #c5ccfb;
+  --teal-ink: #1b289a;
+  --accent: var(--brand);
+  --accent-soft: var(--teal-soft);
+  --accent-line: var(--teal-line);
+  --accent-ink: var(--teal-ink);
+  --accent-deep: var(--brand-dark);
+  --accent-glow: rgba(47, 69, 230, 0.16);
+
+  --danger: #c42b3a;
+  --danger-soft: #fde7e9;
+
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'Figtree', system-ui, sans-serif;
+
+  --radius: 22px;
+  --shadow-sm: 0 1px 2px rgba(23, 35, 143, 0.05), 0 8px 24px -16px rgba(23, 35, 143, 0.22);
+  --shadow-md: 0 18px 40px -20px rgba(23, 35, 143, 0.45);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tap-min: 44px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.5;
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+/* Every pressable thing answers the finger. */
+button { transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease; }
+button:active:not(:disabled) { transform: scale(0.97); }
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* A short rise when a screen or step arrives. */
+.shell > * {
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+@starting-style {
+  .shell > * { opacity: 0; transform: translateY(10px); }
+}
+
+.eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-faint); margin: 0 0 10px;
+}
+h1.display, h2.display {
+  font-family: var(--font-display); font-weight: 700; font-size: 29px; line-height: 1.14;
+  letter-spacing: -0.015em; margin: 0 0 8px; text-wrap: balance;
+}
+.sub { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 20px; }
+
+.btn {
+  border: 2px solid transparent; border-radius: 999px; padding: 13px 22px;
+  font-size: 16px; font-weight: 700; min-height: 52px;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-secondary { background: var(--paper-raised); border-color: var(--line); color: var(--ink); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-block { width: 100%; }
+
+.msg { font-size: 14px; padding: 12px 14px; border-radius: 14px; margin-top: 12px; }
+.msg-error { background: var(--danger-soft); color: var(--danger); }
+.msg-info { background: var(--teal-soft); color: var(--teal-ink); }
+
+.link-btn {
+  background: none; border: none; color: var(--brand); font-size: 14.5px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px; padding: 8px; min-height: var(--tap-min);
+}
+
+/* A small secondary action with an icon, large enough for a thumb. */
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap-min);
+  padding: 0 18px 0 14px; border-radius: 999px; border: 1.5px solid var(--teal-line);
+  background: var(--teal-soft); color: var(--teal-ink); font-size: 14.5px; font-weight: 700;
+}
+
+.hidden { display: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) { background: var(--brand-deep); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--brand); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

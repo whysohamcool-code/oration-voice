@@ -1,4 +1,4 @@
-# Demo video (aim for 2:30, limit 3:00)
+# Demo video (aim for 2:45, limit 3:00)
 
 Record in Chrome. On the Mac: Cmd+Shift+5, then Options, then choose your
 microphone. Play sound through speakers so the app's voice is captured, and do a
@@ -14,6 +14,7 @@ microphone. Play sound through speakers so the app's voice is captured, and do a
 | 1:35 | Result screen, tap Hear this feedback | "No grade and no accent score. One thing to do right now." |
 | 2:00 | Play the take back, open What we heard | "I can hear myself and see what was picked up." |
 | 2:10 | Practise tab | "It also builds the English: sentence starters, warm-ups and words said aloud." |
-| 2:25 | Settings | "It works with no keys using browser speech and waveform analysis. Add a Gemini key and Gemini listens instead." |
+| 2:18 | Leaderboard tab | "The leaderboard ranks effort only. Nobody is ranked on how well they spoke. These classmates are samples, since there is no sign-in." |
+| 2:30 | Settings | "It works with no keys using browser speech and waveform analysis. Add a Gemini key and Gemini listens instead." |
 
 Show the real product. If it mishears you, record again and cut the retake.
