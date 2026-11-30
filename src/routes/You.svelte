@@ -10,18 +10,13 @@
   }
 
   let board = $state<Row[]>([])
-  let words = $state(0)
 
   const me = $derived(board.find((r) => r.is_me))
   const rank = $derived(me ? board.indexOf(me) + 1 : 0)
 
   async function load() {
-    const [b, w] = await Promise.all([
-      supabase.from('cohort_leaderboard').select('student_id, display_name, points, streak_count, is_me'),
-      supabase.from('vocab_bank').select('word'),
-    ])
-    board = (b.data ?? []) as Row[]
-    words = (w.data ?? []).length
+    const { data } = await supabase.from('cohort_leaderboard').select()
+    board = (data ?? []) as Row[]
   }
 
   load()
@@ -31,7 +26,6 @@
   <div class="mine">
     <p><b>{me?.points ?? 0}</b><span>points</span></p>
     <p><b>{me?.streak_count ?? 0}</b><span>day streak</span></p>
-    <p><b>{words}</b><span>words banked</span></p>
   </div>
 
   <section class="card">
@@ -69,7 +63,7 @@
   .shell { max-width: 480px; margin: 0 auto; padding: 0 18px; display: grid; gap: 14px; }
 
   .mine {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     background: var(--brand); color: #fff; border-radius: 26px; padding: 20px 14px;
     box-shadow: var(--shadow-md); text-align: center;
   }

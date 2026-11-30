@@ -9,17 +9,17 @@ export interface State {
   /** Index into the home stages, and sessions finished on that stage. */
   stage: number
   reps: number
+  sessions: number
   takes: SubmissionSignals[]
   schedule: ScheduleEntry[]
   focus: string | null
-  words: string[]
 }
 
 const KEY = 'oration.demo'
 const GEMINI = 'oration.geminiKey'
 const fresh = (): State => ({
-  xp: 0, streak: 0, lastActive: null, stage: 0, reps: 0,
-  takes: [], schedule: [], focus: null, words: [],
+  xp: 0, streak: 0, lastActive: null, stage: 0, reps: 0, sessions: 0,
+  takes: [], schedule: [], focus: null,
 })
 
 let memory = fresh()
@@ -40,6 +40,18 @@ export function save(state: State): void {
 export function reset(): void {
   memory = fresh()
   try { localStorage.removeItem(KEY) } catch { /* nothing stored */ }
+}
+
+/** The date where the student is, not in UTC: 1 am in India is already today. */
+export function today(daysAgo = 0): string {
+  const d = new Date()
+  d.setDate(d.getDate() - daysAgo)
+  return d.toLocaleDateString('en-CA')
+}
+
+/** A streak counts only while yesterday or today is still on it. */
+export function currentStreak(s: State): number {
+  return s.lastActive === today() || s.lastActive === today(1) ? s.streak : 0
 }
 
 export function geminiKey(): string {

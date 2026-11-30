@@ -1,7 +1,7 @@
 {
   "name": "Oration",
   "short_name": "Oration",
-  "description": "Practise speaking in public and in English, privately, at your own pace.",
+  "description": "Get past the fear of public speaking, privately, at your own pace.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

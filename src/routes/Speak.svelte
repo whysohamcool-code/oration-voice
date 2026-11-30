@@ -7,19 +7,6 @@
   import LiveWave from '../lib/LiveWave.svelte'
   import { speak, hush, startTranscript, stopTranscript, clearTranscript, canTranscribe } from '../lib/voice'
 
-  /**
-   * The session runner. One job: the thing you are here to say.
-   *
-   * Everything about where a student stands — which stage, how many reps, what
-   * they have earned — lives on the home screen. Once a session starts, none of
-   * it is on screen: a prompt, a microphone, and the three calming steps folded
-   * behind one line. The rung still sets what is asked and for how long, it is
-   * simply not narrated here.
-   *
-   * The session ends by going *back* somewhere, never by starting another one.
-   * A screen whose only exit is "speak again" makes finishing feel like failing
-   * to leave.
-   */
 
   interface Props {
     /** The plan the home screen already fetched, so we don't ask twice. */
@@ -99,16 +86,7 @@
     step = 'speak'
   }
 
-  // --- speak -----------------------------------------------------------------
-  //
-  // Three sources, in order of how specific they are to tonight. A task was
-  // sized when it was set, and re-sizing it here would mean the brief they
-  // read yesterday asks for something different now. Otherwise the server's
-  // plan, which grows with their rung and how much they have been speaking
-  // (PRD F3). The last term is only a floor for an old cached plan.
-  const speakSeconds = $derived(
-    plan?.task?.targetSeconds ?? plan?.session?.speakSeconds ?? 30,
-  )
+  const speakSeconds = $derived(plan?.session.speakSeconds ?? 30)
 
   let recorder: MediaRecorder | null = null
   let chunks: Blob[] = []
@@ -117,6 +95,7 @@
   let recordedUrl = $state<string | null>(null)
   let recordedBlob: Blob | null = null
   let spokenSeconds = 0
+  let startedAt = 0
 
   let take = $state<TakeResult | null>(null)
   let takeState = $state<'idle' | 'working' | 'done' | 'failed'>('idle')
@@ -142,22 +121,34 @@
   )
   $effect(() => onBusyChange?.(busy))
 
+  let starting = false
+  let gone = false
+
   async function startRecording() {
+    if (starting || recording) return
+    starting = true
     micError = null
     hush()
     liveText = ''
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      // The permission prompt can outlast the screen that asked for it.
+      if (gone || step !== 'speak') {
+        stream.getTracks().forEach((t) => t.stop())
+        return
+      }
       chunks = []
       recorder = new MediaRecorder(stream)
       recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data) }
       recorder.onstop = () => {
         recordedBlob = new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' })
         recordedUrl = URL.createObjectURL(recordedBlob)
-        spokenSeconds = Math.max(speakSeconds - secondsLeft, 1)
+        // Measured, not counted in timer ticks: rounding down inflates the pace.
+        spokenSeconds = Math.max(Math.round((Date.now() - startedAt) / 1000), 1)
         stream.getTracks().forEach((t) => t.stop())
       }
       recorder.start()
+      startedAt = Date.now()
       recording = true
       liveStream = stream
       startTranscript((text) => (liveText = text), stopRecording)
@@ -169,6 +160,8 @@
     } catch {
       micError =
         'We could not reach your microphone. Check the permission in your browser, or carry on without recording.'
+    } finally {
+      starting = false
     }
   }
 
@@ -202,25 +195,15 @@
     if (!recordedBlob || !session.profile || !plan) return
     takeState = 'working'
     try {
-      // Measured here because the phone is already holding the waveform, and
-      // in parallel with the upload because both are waiting on the same clip
-      // and neither needs the other (PRD §21). `analyse` resolves to null on
-      // anything it cannot understand rather than throwing — a device that
-      // cannot decode its own recording must not cost the student their take.
       const [audioPath, acoustics] = await Promise.all([
         uploadTake(session.profile.id, recordedBlob),
         analyse(recordedBlob),
       ])
       take = await api.processTake({
         audioPath,
-        promptId: plan.prompt?.id,
-        promptText: plan.prompt?.text,
-        rungTitle: plan.rung.title,
+        promptText: plan.prompt.text,
         durationSeconds: spokenSeconds,
-        // What was asked for, alongside what happened. The model reading the
-        // audio needs both to say anything useful about pauses or pace.
         targetSeconds: speakSeconds,
-        assignmentId: plan.task?.id,
         acoustics,
       })
       takeState = 'done'
@@ -240,12 +223,9 @@
     saving = true
     error = null
     try {
-      finished = await api.completeSession({
-        rungId: plan.rung.id,
-        promptId: plan.prompt?.id,
-        reframe: chosenCounter ? { worry: plan.reframe?.worry, counter: chosenCounter } : null,
-        reflection: reflection.trim() || null,
-      })
+      // A skipped recording earns the points for showing up, but the question
+      // is not marked as spoken.
+      finished = await api.completeSession({ promptId: recordedUrl ? plan.prompt.id : undefined })
       await session.refreshProfile()
       step = 'done'
     } catch (err) {
@@ -291,6 +271,8 @@
   }
 
   $effect(() => () => {
+    gone = true
+    stopRecording()
     stopBreathing()
     stopTranscript()
     hush()
@@ -360,18 +342,12 @@
           Done
         </button>
       {:else if !recording}
-        <!-- Small on purpose. As a full-width primary button this was the
-             loudest thing on the screen, inviting a student to skip the one
-             step the whole session exists for. -->
         <button class="link-btn skip"
                 onclick={() => { step = 'reflect'; void processInBackground() }}>
           Skip recording today
         </button>
       {/if}
 
-      <!-- One line, closed. The three steps behind it are real interventions,
-           but as a permanent row under the microphone they read as three more
-           chores between a student and speaking. -->
       {#if !recording && !recordedUrl}
         <div class="helpers">
           <button class="helpers-toggle" aria-expanded={helpersOpen}
@@ -430,19 +406,6 @@
           <p>{plan?.drill?.instructions ?? 'Say your name and one thing about your day.'}</p>
         </div>
       {/if}
-      <!--
-        Why this warm-up and not another one. Only shown when the server
-        actually aimed it at the last thing they were asked to work on, so the
-        app never claims a connection it did not make. It is the sentence that
-        turns advice into something the practice is built around.
-
-        No mention of who asked (product owner's rule, 2026-09-03) — the student
-        app never names a teacher. "What you are working on" is both teacher-free
-        and the more accurate description: by this point it is theirs.
-      -->
-      {#if plan?.nextStep?.aimed}
-        <p class="because">This one is for what you are working on right now.</p>
-      {/if}
       <button class="btn btn-primary btn-block" onclick={() => backToSpeaking('warmup')}>
         Done — I said it out loud
       </button>
@@ -468,10 +431,10 @@
     <div class="card">
       <p class="eyebrow">Last thing · optional</p>
       <h1 class="display">What went better than you feared?</h1>
-      <p class="sub">Only you ever read this.</p>
+      <p class="sub">Just for this moment. It is not saved.</p>
       <textarea bind:value={reflection} rows="3" placeholder="Even something small."></textarea>
       <button class="btn btn-primary btn-block" onclick={finish} disabled={saving}>
-        {saving ? 'Saving…' : 'Finish'}
+        {saving ? 'Finishing…' : 'Finish'}
       </button>
       {#if error}<div class="msg msg-error">{error}</div>{/if}
     </div>
@@ -479,8 +442,8 @@
   {:else}
     <div class="card centre">
       <img class="mascot" src="ori-cheer.png" alt="" aria-hidden="true" />
-      <h1 class="display big">You spoke.</h1>
-      <p class="sub">That was the whole job.</p>
+      <h1 class="display big">{recordedUrl ? 'You spoke.' : 'You showed up.'}</h1>
+      <p class="sub">{recordedUrl ? 'That was the whole job.' : 'That counts. Try saying it out loud next time.'}</p>
       <div class="earned">
         <span class="pill">+{finished?.xpGained ?? 20} points</span>
         <span class="pill">{finished?.streak ?? 1} day streak</span>
@@ -489,34 +452,12 @@
       {#if takeState === 'working'}
         <p class="listening">Listening back to what you said…</p>
       {:else if takeState === 'done' && take}
-        <!--
-          Words first, numbers last, and that order is the point (PRD F4).
-
-          The sentence is what a student takes away from this screen; the
-          numbers are what they glance at. Leading with three figures made the
-          screen read as a scorecard for something they had just been brave
-          enough to do, and the figures were the least useful thing on it.
-        -->
         {#if take.feedback}
           <div class="feedback">
             {#each take.feedback.feed_back as line}
               <p>{line}</p>
             {/each}
 
-            <!--
-              The reading of this recording, and then the measured fact that
-              explains it.
-
-              The gap's name used to be withheld here, on the grounds that a
-              category with your name on it is what costs somebody their nerve.
-              That is true of a badge and not of a reading, and the distinction
-              is the whole of the principle this screen now follows: every
-              measurement of what they did, and no label for what they are.
-              "This recording: Keeping the thread — fair confidence" describes
-              the take. "Your gap is FLOW" would be the badge, and still is not
-              allowed. `confidence` is a statement about how much evidence stood
-              behind the call, not about the speaker.
-            -->
             {#if take.reading}
               <p class="reading">
                 This recording: <b>{take.reading.label}</b>{#if take.reading.confidence}
@@ -527,16 +468,6 @@
               <p class="hint">{take.hint}</p>
             {/if}
 
-            <!--
-              "Right now", not "next time", and the player under it is what
-              makes that true.
-
-              Every one of these lines starts from playing the recording back,
-              because this is the one moment the audio still exists and the
-              experience is still in their ear — their next recording is days
-              away by design. A step they cannot act on until then was spending
-              that moment on a promise.
-            -->
             <button class="chip-btn" onclick={() => speak([...(take?.feedback?.feed_back ?? []), take?.feedback?.feed_forward.step ?? ''].join(' '))}>
               <Icon name="sound" size={20} /> Hear this feedback
             </button>
@@ -547,13 +478,6 @@
               {#if take.feedback.feed_forward.why}
                 <p class="why">{take.feedback.feed_forward.why}</p>
               {/if}
-              <!--
-                The blob is still in memory: `recordedUrl` is revoked only by
-                `redo()` and by teardown, so submitting does not revoke it.
-                This touches no retention rule — §3 rule 0e governs the server,
-                where the clip was uploaded, read and deleted. What is left is
-                the file on their own phone, which never left it.
-              -->
               {#if recordedUrl}
                 <audio controls src={recordedUrl}></audio>
               {/if}
@@ -564,11 +488,6 @@
         {#if take.shown?.length}
           <div class="numbers">
             {#each take.shown as n}
-              <!--
-                The reference sits with the number it explains. A figure a
-                student cannot read against anything is the half of "a number
-                next to a friendly reference point" that does the harm.
-              -->
               <div class="num">
                 <b>{n.value}</b><span>{n.label}</span>
                 {#if n.note}<em>{n.note}</em>{/if}
@@ -587,29 +506,17 @@
         <p class="listening">
           We could not listen back this time — but the practice still counted.
         </p>
-        <!-- They can still hear their own take, which is better than nothing
-             at all on the one screen where nothing else worked. -->
         {#if recordedUrl}
           <audio controls src={recordedUrl}></audio>
         {/if}
       {/if}
 
-      <!--
-        Three exits, in the order they should be taken.
-
-        Home is primary because the session is over and the point of finishing
-        is to have finished. The word work sits under it as the thing worth
-        doing next — it grows what a student has to say, which is the other half
-        of being able to say it. "Speak again" stays available but quiet: it was
-        the only button here, and a finished student was handed straight back to
-        the start line with nothing to show for it.
-      -->
       <button class="btn btn-primary btn-block" onclick={home}>Back home</button>
 
       <div class="suggest">
-        <p>A few minutes on words and phrases, while it is fresh?</p>
+        <p>Pick up an opener or a warm-up for next time?</p>
         <button class="btn btn-secondary btn-block" onclick={() => { onFinished?.(); onPractise?.() }}>
-          Words &amp; phrases →
+          Openers &amp; warm-ups →
         </button>
       </div>
 
@@ -687,7 +594,6 @@
   .how { margin: 0 0 16px; }
   .how .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); }
   .how p { margin: 4px 0 0; }
-  .because { font-size: 13.5px; color: var(--ink-faint); }
   .options { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 18px; }
   .option {
     text-align: left; padding: 15px 16px; border: 2px solid var(--line); border-radius: 16px;

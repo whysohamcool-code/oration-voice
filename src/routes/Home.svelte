@@ -1,27 +1,10 @@
 <script lang="ts">
   import { supabase } from '../lib/supabase'
   import { session } from '../lib/session.svelte'
+  import { today } from '../lib/store'
   import Icon from '../lib/Icon.svelte'
   import { api, messageFor, type SessionPlan } from '../lib/api'
 
-  /**
-   * The welcome, the task, and the climb.
-   *
-   * This screen has been rebuilt twice in opposite directions, and both
-   * corrections were right about different things.
-   *
-   * It began as a wall: a hero, three stat chips, a five-rung ladder including
-   * two class stages a student cannot do on their own, an English tile and an
-   * anxiety-change card — with the microphone somewhere past the middle. So it
-   * was stripped back to a bare prompt and a record button, and that went too
-   * far: nothing greeted anyone, nothing said what to do, and finishing a
-   * session offered nothing but starting another one. Correct, and dead.
-   *
-   * What was worth keeping from the wall was the sense of a journey. So the
-   * climb is back — but only the stages a student can actually reach from
-   * their own phone, with no locks and no "in class" rows to wait on, and the
-   * whole thing sits under a greeting rather than in front of the microphone.
-   */
 
   interface Rung {
     id: string
@@ -34,23 +17,12 @@
   interface Props {
     onStart: (plan: SessionPlan) => void
     onPractise: () => void
-    /**
-     * Handed up so the tools tab can be curated without asking the server
-     * again (PRD F6e). This screen already loads the plan on mount, and the
-     * app is built for students paying for their data by the megabyte.
-     */
     onPlan?: (plan: SessionPlan) => void
   }
   let { onStart, onPractise, onPlan }: Props = $props()
 
-  interface NextStep {
-    id: string
-    student_next_step: string
-    class_date: string
-  }
 
   let rungs = $state<Rung[]>([])
-  let nextStep = $state<NextStep | null>(null)
   let progress = $state<{ xp: number; streak_count: number; last_active_date: string | null } | null>(null)
   let plan = $state<SessionPlan | null>(null)
   let planError = $state<string | null>(null)
@@ -58,26 +30,10 @@
 
   const firstName = $derived((session.profile?.display_name ?? '').split(' ')[0])
 
-  const today = new Date().toISOString().slice(0, 10)
-  const doneToday = $derived(progress?.last_active_date === today)
+  const doneToday = $derived(progress?.last_active_date === today())
 
-  /**
-   * They have used up today's listening budget, so the app stops offering a
-   * session rather than letting them record something it will refuse
-   * (`_shared/budget.ts`).
-   *
-   * Deliberately worded and shaped like `doneToday` everywhere it is used: to
-   * the student this is "enough for today", not a limit they have run into.
-   *
-   * This used to add "they are never shown how much is left, or that an amount
-   * exists". Since 2026-09-25 they are — `plan.takesLeft` is rendered below.
-   * The gentle wording of the *ending* is what survived; the concealment of the
-   * number did not.
-   */
-  const restToday = $derived(plan?.restToday === true)
 
   /** Anything that would start a session is hidden by either. */
-  const finishedForToday = $derived(doneToday || restToday)
 
   const currentIndex = $derived(plan?.rung.order_index ?? 1)
   // The bar a student fills is the *next* stage's entry requirement, because a
@@ -87,11 +43,6 @@
   const repsDone = $derived(Math.min(plan?.reps ?? 0, repsNeeded || 1))
 
   /** "3 September", or "today" — a date a student reads, not an ISO string. */
-  function niceDate(iso: string): string {
-    const d = new Date(`${iso}T00:00:00`)
-    if (iso === today) return 'today'
-    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' })
-  }
 
   const greeting = $derived.by(() => {
     const h = new Date().getHours()
@@ -102,26 +53,15 @@
 
   async function load() {
     const uid = session.profile!.id
-    const [p, r, n] = await Promise.all([
+    const [p, r] = await Promise.all([
       supabase.from('progress').select('xp, streak_count, last_active_date')
         .eq('student_id', uid).maybeSingle(),
-      // Home stages only. A class stage is the teacher's to run and cannot be
-      // started from this screen, so listing one here would only ever be a row
-      // telling a student to wait.
       supabase.from('program_rungs')
         .select('id, order_index, title, description, unlock_rule')
         .eq('status', 'published').eq('context', 'home').order('order_index'),
-      // The one thing that crosses from a class to a student. The view carries
-      // the shaped line and nothing around it — no rubric, no teacher's note,
-      // no classmate's anything — and it only holds rows once a teacher has
-      // published, so this cannot show half-finished scoring.
-      supabase.from('my_next_steps')
-        .select('id, student_next_step, class_date')
-        .order('scored_at', { ascending: false }).limit(1),
     ])
     progress = p.data ?? { xp: 0, streak_count: 0, last_active_date: null }
     rungs = (r.data ?? []) as unknown as Rung[]
-    nextStep = (n.data?.[0] ?? null) as NextStep | null
     loading = false
   }
 
@@ -145,7 +85,7 @@
         <p class="hi">{greeting}, {firstName}</p>
         <p class="line">
           {#if doneToday}
-            You spoke today. That is the hard part done.
+            You showed up today. That is the hard part done.
           {:else if (progress?.streak_count ?? 0) > 1}
             {progress?.streak_count} days in a row. Let us keep it going.
           {:else}
@@ -180,8 +120,8 @@
 
   {#if doneToday}
     <button class="words" onclick={onPractise}>
-      <b>Grow what you have to say</b>
-      <span>A few minutes on words and phrases →</span>
+      <b>Steady yourself</b>
+      <span>Openers and warm-ups for next time →</span>
     </button>
   {/if}
 

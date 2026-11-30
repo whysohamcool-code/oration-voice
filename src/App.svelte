@@ -2,7 +2,7 @@
   import type { SessionPlan } from './lib/api'
   import Home from './routes/Home.svelte'
   import Speak from './routes/Speak.svelte'
-  import EnglishTools from './routes/EnglishTools.svelte'
+  import Practise from './routes/Practise.svelte'
   import You from './routes/You.svelte'
   import Icon from './lib/Icon.svelte'
   import { geminiKey, setGeminiKey, reset } from './lib/store'
@@ -94,7 +94,7 @@
   </div>
   {#if practiseOpened}
     <div hidden={tab !== 'practise'}>
-      <EnglishTools {focus} />
+      <Practise {focus} />
     </div>
   {/if}
   <!-- Mounted fresh each visit, so the board is never stale. -->

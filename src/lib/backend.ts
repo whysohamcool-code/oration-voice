@@ -11,7 +11,7 @@ import drillsJson from '../../content/published/drills.json'
 import reframesJson from '../../content/published/reframes.json'
 import { computeMetrics, studentFacingMetrics } from './shared/metrics.ts'
 import {
-  choosePrompt, nextIntervalDays, sessionBudgetMinutes, speakSecondsFor, toolCountFor,
+  canAdvance, choosePrompt, nextIntervalDays, sessionBudgetMinutes, speakSecondsFor,
 } from './shared/scheduling.ts'
 import {
   briefFor, evaluate, hintFor, labelFor, listenNowFor, toolSkillsForFocus,
@@ -19,8 +19,8 @@ import {
 } from './shared/evaluation.ts'
 import type { Acoustics } from './acoustics'
 import { geminiListen, type Heard } from './gemini'
-import { geminiKey, load, save } from './store'
-import { transcript as liveTranscript } from './voice'
+import { geminiKey, load, save, today } from './store'
+import { stripDone, transcript as liveTranscript } from './voice'
 
 export const recordings = new Map<string, Blob>()
 
@@ -32,7 +32,6 @@ const drills = drillsJson
   .filter((d) => !d.timed)
   .map((d, i) => ({ ...d, id: `drill-${i}`, say: (d as { say?: string }).say ?? null }))
 
-const today = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86_400_000).toLocaleDateString('en-CA')
 const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
 
 function sessionNext() {
@@ -50,19 +49,14 @@ function sessionNext() {
   const reframe = pick(reframesJson)
 
   return {
-    rung: { id: rung.id, order_index: rung.order_index, title: rung.title, description: rung.description, context: 'home' },
+    rung: { id: rung.id, order_index: rung.order_index, title: rung.title, description: rung.description },
     reps: s.reps,
     prompt: { id: prompt.id, text: prompt.text },
-    promptReason: choice?.reason,
     promptPriorReps: s.schedule.find((e) => e.prompt_id === prompt.id)?.reps ?? 0,
     drill: pick(aimed.length ? aimed : drills),
-    reframe: { id: 'reframe', worry: reframe.worry, counters: reframe.counters },
-    task: null,
-    restToday: false,
-    takesLeft: null,
-    session: { minutes, speakSeconds: speakSecondsFor(rung.order_index, momentum), toolCount: toolCountFor(minutes) },
+    reframe: { worry: reframe.worry, counters: reframe.counters },
+    session: { minutes, speakSeconds: speakSecondsFor(rung.order_index, momentum) },
     focus: gap ? { toolSkills: skills, label: labelFor(gap) } : null,
-    nextStep: null,
   }
 }
 
@@ -74,6 +68,7 @@ function sessionComplete(body: { promptId?: string }) {
   }
   s.xp += 20
   s.reps += 1
+  s.sessions += 1
 
   if (body.promptId) {
     const old = s.schedule.find((e) => e.prompt_id === body.promptId)
@@ -85,17 +80,15 @@ function sessionComplete(body: { promptId?: string }) {
     ]
   }
 
+  // The product's own rule: enough repeats here AND enough sessions overall.
   const next = rungs[s.stage + 1]
-  const needed = next?.unlock_rule.min_sessions ?? Infinity
-  const advanced = Boolean(next) && s.reps >= needed
-  if (advanced) { s.stage += 1; s.reps = 0 }
+  if (next && canAdvance(s.reps, s.sessions, next.unlock_rule)) {
+    s.stage += 1
+    s.reps = 0
+  }
   save(s)
 
-  const rung = rungs[s.stage]
-  return {
-    sessionId: `session-${Date.now()}`, xp: s.xp, xpGained: 20, streak: s.streak, advanced,
-    rung: { id: rung.id, title: rung.title, order_index: rung.order_index },
-  }
+  return { xp: s.xp, xpGained: 20, streak: s.streak }
 }
 
 /** What the waveform alone can honestly say: sound and silence, never words. */
@@ -138,7 +131,6 @@ async function takesProcess(body: {
   if (!blob) throw new Error('We could not find that recording.')
   const acoustics = body.acoustics ?? null
   const seconds = Math.max(1, Math.round(body.durationSeconds))
-  const done = { taskDone: false, milestone: null, direction: 'steady' as const }
 
   let text = ''
   let heard: Heard | null = null
@@ -147,7 +139,7 @@ async function takesProcess(body: {
   if (key) {
     try {
       heard = await geminiListen(blob, key, body.promptText ?? 'speak aloud')
-      text = heard.transcript
+      text = stripDone(heard.transcript)
       source = 'Gemini'
     } catch (err) {
       console.warn('Gemini failed, using the browser instead:', err)
@@ -156,13 +148,17 @@ async function takesProcess(body: {
   }
   if (!heard) text = liveTranscript()
 
-  if (!text) return { ...waveformOnly(seconds, acoustics), ...done, source: 'waveform analysis' }
+  // A key that failed is still said out loud, or nobody would know to fix it.
+  const geminiFailed = Boolean(key) && !heard
+  if (!text) {
+    const note = geminiFailed ? ' (Gemini did not answer, so check your key)' : ''
+    return { ...waveformOnly(seconds, acoustics), source: `waveform analysis${note}` }
+  }
 
   const metrics = computeMetrics(text, seconds, source, acoustics)
   const signals: SubmissionSignals = {
     words_per_minute: metrics.words_per_minute,
     filler_per_minute: metrics.filler_per_minute,
-    register_per_minute: metrics.register_per_minute,
     word_count: metrics.word_count,
     duration_seconds: metrics.duration_seconds,
     target_seconds: body.targetSeconds,
@@ -184,13 +180,12 @@ async function takesProcess(body: {
   }
 
   return {
-    ...done,
     source,
     transcript: text,
     shown: studentFacingMetrics(metrics, []),
     feedback: { feed_back: feedBack, feed_forward: { step: listenNowFor(result.gap), why: briefFor(result.gap) } },
     hint: hintFor(result.gap, signals, heard?.observations ?? []),
-    reading: { gap: result.gap, label: labelFor(result.gap), confidence: result.confidence },
+    reading: { label: labelFor(result.gap), confidence: result.confidence },
   }
 }
 

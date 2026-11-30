@@ -1,7 +1,8 @@
 # Oration: prototype
 
 **Practise speaking by speaking.** A private, voice-first practice partner for
-Indian students who freeze when they have to speak, especially in English.
+Indian students who are afraid of speaking in public. It works on the fear:
+low-stakes practice, breathing, reframing a worry, repetition and one next step.
 
 Theme: Inclusive education.
 
@@ -21,10 +22,10 @@ Open the printed address in **Google Chrome** and allow the microphone.
 1. Tap **Start today's task**.
 2. Optional: **Hear the question**, or open **Need a moment first?** for
    breathing, a warm-up or a worry to reframe.
-3. Tap the record button and answer in English. Say **"I am done"** (or tap stop).
+3. Tap the record button and answer aloud (speech recognition expects English). Say **"I am done"** (or tap stop).
 4. Tap **Done**, write a reflection if you like, then **Finish**.
 5. Read or hear what it noticed and the one thing to do now. Play your take back.
-6. Open **Practise** for sentence starters, warm-ups and new words.
+6. Open **Practise** for openers and warm-ups.
 7. Open **Leaderboard**. It ranks effort only (20 points a session). With no
    sign-in, the other rows are clearly labelled sample classmates.
 
@@ -46,8 +47,9 @@ This is a small slice of the full Oration product, which has accounts, a Supabas
 backend and a teacher's tool for live class turns.
 
 - **Copied from the product:** the screens' logic, redesigned for this
-  prototype, plus the waveform analyser, the metrics, the scheduling and focus rules, and the
-  practice content.
+  prototype, plus the waveform analyser, the metrics, the scheduling and focus
+  rules, and the practice content for fear (stages, questions, openers,
+  warm-ups and reframes).
 - **Replaced for the prototype:** `src/lib/supabase.ts` and `src/lib/backend.ts`
   answer in the browser instead of Supabase Edge Functions.
 - **Left out:** sign-in, the teacher side, anxiety questionnaires and progress

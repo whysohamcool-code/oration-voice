@@ -110,17 +110,6 @@
     "say": null
   },
   {
-    "kind": "register",
-    "skill": "register",
-    "title": "Same story, two rooms",
-    "say": null,
-    "instructions": "Say what you did last weekend in two sentences, as if you were telling a friend. Now say the same two sentences as if you were sitting in an interview. Keep the story exactly the same. Change only the words you pick. Both versions are yours, and neither is wrong.",
-    "timed": false,
-    "level": 2,
-    "flags_excluded": [],
-    "research_basis": "Register awareness: learners perform better when formal and informal choices are practised side by side rather than one being labelled correct. Nation's four strands, language-focused learning."
-  },
-  {
     "kind": "expression",
     "skill": "expression",
     "title": "Lift the word that matters",
@@ -207,28 +196,6 @@
     "level": 2,
     "flags_excluded": [],
     "research_basis": "Levis (2005), the intelligibility principle: intonation carries meaning and is teachable, which is exactly the part of speech worth practising rather than accent."
-  },
-  {
-    "kind": "register",
-    "skill": "register",
-    "title": "Two ways to say hello",
-    "say": null,
-    "instructions": "Say hello out loud, the way you would to a friend. Now say it the way you would to a room of people you have not met. Both are correct English. They are two different rooms.",
-    "timed": false,
-    "level": 1,
-    "flags_excluded": [],
-    "research_basis": "Canagarajah (2011): moving between varieties is a competence rather than an error, so both greetings are named as choices and neither as the wrong one."
-  },
-  {
-    "kind": "register",
-    "skill": "register",
-    "title": "The words you keep for friends",
-    "say": null,
-    "instructions": "Say three sentences about your day, out loud and exactly as they come. Now say them again, and listen for the words you would only use with friends. Keep those words for friends. That is what they are for.",
-    "timed": false,
-    "level": 2,
-    "flags_excluded": [],
-    "research_basis": "Nation (2007), language-focused learning, framed by Canagarajah (2011): deliberate attention to a form the student already produces, named as belonging to one room rather than as an error. Noticing rather than producing, so it does not duplicate \"Same story, two rooms\", and it needs nobody else in the room."
   },
   {
     "kind": "projection",

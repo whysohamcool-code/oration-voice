@@ -75,6 +75,10 @@ export function clearTranscript(): void {
   current = ''
 }
 
+export function stripDone(text: string): string {
+  return text.replace(DONE, '').trim()
+}
+
 export function transcript(): string {
-  return full().replace(DONE, '').trim()
+  return stripDone(full())
 }
