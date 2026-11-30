@@ -85,8 +85,12 @@ Open the printed address in **Google Chrome** and allow the microphone.
 A simple version of the teacher's side, with no sign-in. The teacher view sends
 nothing anywhere. It has two tabs.
 
-**Home practice** shows what the app measured from practice done in the same
-browser: sessions, effort points, streak and stage, the focus the rules picked
+**Home practice** shows where the student stands on the five-stage speaking
+ladder, what is needed to move up, and how seconds spoken, pace, fillers,
+silence and the longest pause have changed from the first recording to the
+latest. A student is only compared with their own earlier recordings, no change
+is coloured good or bad, and the charts do not measure fear. It also lists what
+the app measured from practice done in the same browser: sessions, effort points, streak and stage, the focus the rules picked
 and its confidence, and for each recording the seconds, words, pace, filler
 words, silence, pauses, volume evenness and pitch movement (whichever could be
 measured). It shows no self-check answers or reflections, and no recording or
@@ -235,8 +239,7 @@ backend and a fuller teacher's tool for live class turns.
 - **Replaced for the prototype:** `src/lib/supabase.ts` and `src/lib/backend.ts`
   answer in the browser instead of Supabase Edge Functions.
 - **Left out:** sign-in, real classes and saved class records, the link from
-  class feedback to home practice, anxiety questionnaires and progress
-  charts.
+  class feedback to home practice, and anxiety questionnaires.
 
 ## Privacy
 

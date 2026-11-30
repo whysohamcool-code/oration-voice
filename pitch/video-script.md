@@ -4,7 +4,11 @@ Record in Google Chrome, not Brave: speech-to-text needs it. On Windows, press
 Win+Shift+R, select the Chrome window, and turn on both the microphone and
 system audio, so your voice and the app's voice are both captured. Record a
 10-second test first. Before the real take, use Settings, then "Reset my
-practice data", and make sure no Gemini key is saved.
+practice data", and make sure no Gemini key is saved. The change charts need
+two recordings, so after resetting, do one practice before you start recording.
+The one in the video is then your second. (The three starting questions will
+already be answered; use Settings, "Answer the starting questions again", to
+show them.)
 
 | Time | Show | Say |
 |---|---|---|
@@ -15,7 +19,7 @@ practice data", and make sure no Gemini key is saved.
 | 1:05 | Done, reflection, Finish | "What went better than you feared?" |
 | 1:18 | Result screen, tap Hear this feedback | "No grade and no accent score. What I did, and what to do next." |
 | 1:40 | Practise tab, then Leaderboard | "Openers and warm-ups for before you speak. Points reward effort, never talent. These classmates are samples." |
-| 1:52 | Tap Teacher view, then Home practice | "The teacher side, as a demo. Here is what the app measured from the practice I just did: pace, fillers, silence and pauses. These describe a recording. They are not grades." |
+| 1:52 | Tap Teacher view, then Home practice | "The teacher side, as a demo: where this student stands on the speaking ladder, and how their own recordings have changed. No classmates compared, no grades." |
 | 2:02 | Tap Live class | "In class, with a made-up class: the teacher picks groups or the whole class, and an activity. Students show a readiness label, never a score or ranking." |
 | 2:10 | Start class, tap a student, mark three things, Save turn. Do two students, one marked low on Shape | "After each turn the teacher taps what they saw. It takes a few seconds." |
 | 2:30 | Finish class | "Each student gets one next step, with no score. The teacher sees what to work on next." |

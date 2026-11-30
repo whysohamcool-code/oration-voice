@@ -2,11 +2,10 @@
   // What the app has measured from the practice done in this browser. These are
   // measurements of recordings, not marks. The self-check answers and the
   // reflection are not shown, and no recording or transcript is kept.
-  import { rungs } from '../lib/backend'
+  import TeacherProgress from './TeacherProgress.svelte'
   import { currentStreak, load, type PracticeEntry } from '../lib/store'
 
   const state = load()
-  const stage = rungs[Math.min(state.stage, rungs.length - 1)]
   const entries = [...state.log].reverse()
   const latestFocus = entries.find((e) => e.focus)
 
@@ -45,7 +44,6 @@
     <p><b>{state.xp}</b><span>effort points</span></p>
     <p><b>{currentStreak(state)}</b><span>day streak</span></p>
   </div>
-  <p class="stage">Current stage: <b>{stage.title}</b></p>
   {#if latestFocus}
     <p class="stage">
       Rules picked to work on: <b>{latestFocus.focus}</b>
@@ -62,6 +60,9 @@
     </p>
   </section>
 {:else}
+  <TeacherProgress practice={state} />
+
+  <p class="eyebrow">Every saved recording</p>
   {#each entries as e, i (i)}
     <section class="card">
       <p class="eyebrow">{when(e.at)}{i === 0 ? ' · latest' : ''}</p>

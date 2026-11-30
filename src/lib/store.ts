@@ -82,7 +82,9 @@ export function load(): State {
 
 export function logPractice(entry: PracticeEntry): void {
   const state = load()
-  save({ ...state, log: [...state.log, entry].slice(-20) })
+  const log = [...state.log, entry]
+  // The first recording is always kept, to compare the latest against.
+  save({ ...state, log: log.length > 20 ? [log[0], ...log.slice(-19)] : log })
 }
 
 export function save(state: State): void {
