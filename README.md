@@ -8,6 +8,24 @@ Theme: Inclusive education.
 
 No sign-in, no server and no keys needed.
 
+## For judges: run it in one command
+
+You need Docker (Docker Desktop on Windows or Mac) and Google Chrome. No keys,
+no sign-in, no `.env` file.
+
+```bash
+git clone https://github.com/whysohamcool-code/oration-voice.git
+cd oration-voice
+docker compose up
+```
+
+The first run downloads the base images and builds the app. When the log goes
+quiet, open <http://localhost:8080> in **Chrome**, allow the microphone, tap
+**Start today's task** and answer aloud. Say **"I am done"** to finish.
+
+[![Docker](https://github.com/whysohamcool-code/oration-voice/actions/workflows/docker.yml/badge.svg)](https://github.com/whysohamcool-code/oration-voice/actions/workflows/docker.yml)
+This check runs `docker compose up` on a fresh copy with no keys.
+
 ## Run it with Docker
 
 ```bash
