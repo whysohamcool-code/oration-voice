@@ -458,8 +458,7 @@
     border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px;
   }
   .practice .lbl {
-    font-family: var(--font-mono); font-size: var(--text-caption); letter-spacing: 0.07em;
-    text-transform: uppercase; color: var(--teal-ink); opacity: 0.7;
+    font-family: var(--font-mono); font-size: var(--text-caption); color: var(--teal-ink); opacity: 0.7;
   }
   .practice p { font-size: var(--text-ui); color: var(--teal-ink); margin: 4px 0 0; }
   .note { font-size: var(--text-caption); color: var(--ink-faint); margin: 0 0 16px; }

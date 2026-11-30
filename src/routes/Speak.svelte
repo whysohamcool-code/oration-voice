@@ -635,7 +635,7 @@
   .ring { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 30px; }
   .rec {
     width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--live); color: var(--ink); border: 0;
+    background: var(--live); color: var(--on-brand); border: 0;
     outline: 1px solid var(--line); outline-offset: 7px;
   }
   .rec:focus-visible { outline: 2px solid var(--ink); }
@@ -681,7 +681,7 @@
     font-size: var(--text-title); font-weight: 600; line-height: 1.3;
   }
   .how { margin: 0 0 18px; }
-  .how .lbl { font-size: var(--text-caption); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .how .lbl { font-size: var(--text-caption); font-weight: 600; color: var(--ink-faint); }
   .how p { margin: 6px 0 0; }
   .because { font-size: var(--text-ui); color: var(--ink-faint); }
   .options { display: flex; flex-direction: column; margin: 4px 0 20px; border-bottom: 1px solid var(--line); }
@@ -693,7 +693,7 @@
 
   /* the result: a poster, the one thing to do, then the readings as a table */
   .mascot { display: block; width: 112px; height: 112px; margin: 0 0 6px -10px; }
-  .display.big { font-size: var(--text-poster); text-transform: uppercase; line-height: 0.95; }
+  .display.big { font-size: var(--text-poster); line-height: 1.08; }
   .earned { display: flex; gap: 22px; margin: 0 0 22px; padding: 12px 0; border-block: 1px solid var(--line); }
   .pill { font-size: var(--text-ui); font-weight: 700; }
   .listening { font-size: var(--text-ui); color: var(--ink-faint); margin: 0 0 16px; }
@@ -704,7 +704,7 @@
   .hint { color: var(--ink-soft); }
   .feedback > .chip-btn { margin: 4px 0 18px; }
   .next { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 22px 20px; }
-  .next .lbl { font-size: var(--text-caption); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .next .lbl { font-size: var(--text-caption); font-weight: 700; }
   .next p { font-size: var(--text-title); font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; margin: 10px 0 0; }
   .next p.why { font-size: var(--text-ui); font-weight: 450; letter-spacing: 0; line-height: 1.5; margin-top: 12px; }
   .next audio { margin-top: 16px; color-scheme: light; }
@@ -714,7 +714,7 @@
     display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px;
     padding: 12px 0; border-top: 1px solid var(--line);
   }
-  .num b { grid-column: 2; grid-row: 1 / span 2; font-size: var(--text-heading); font-weight: 300; font-stretch: var(--wide); }
+  .num b { grid-column: 2; grid-row: 1 / span 2; font-size: var(--text-heading); font-weight: 500; font-family: var(--font-display); font-variation-settings: var(--soft); }
   .num span { grid-column: 1; grid-row: 1; font-size: var(--text-ui); font-weight: 600; }
   .num em { grid-column: 1; font-style: normal; font-size: var(--text-caption); color: var(--ink-faint); }
   .heard { font-size: var(--text-ui); margin-bottom: 8px; }

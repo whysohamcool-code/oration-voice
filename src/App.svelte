@@ -126,8 +126,8 @@
     padding: 10px 20px; max-width: 480px; margin: 0 auto;
   }
   .brand {
-    font-size: var(--text-body); font-weight: 850; font-stretch: var(--wide);
-    letter-spacing: 0.04em; text-transform: uppercase;
+    font-family: var(--font-display); font-variation-settings: var(--soft);
+    font-size: var(--text-title); font-weight: 650;
   }
   .settings { font-size: var(--text-ui); color: var(--ink-soft); }
   .panel { width: calc(100% - 40px); max-width: 440px; margin: 0 auto 14px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
@@ -148,5 +148,5 @@
     min-height: 66px; border: 0; background: none; font-size: var(--text-caption); font-weight: 600;
     color: var(--ink-faint); box-shadow: inset 0 2px 0 transparent;
   }
-  .tabs button.on { color: var(--ink); box-shadow: inset 0 2px 0 var(--ink); }
+  .tabs button.on { color: var(--brand); box-shadow: inset 0 2px 0 var(--brand); }
 </style>

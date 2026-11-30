@@ -72,7 +72,7 @@
   .mine p { margin: 0; padding: 16px 0 14px; }
   .mine p + p { border-left: 1px solid var(--line); padding-left: 14px; }
   .mine b {
-    display: block; font-size: var(--text-display); font-weight: 300; font-stretch: var(--wide);
+    display: block; font-size: var(--text-display); font-weight: 500; font-family: var(--font-display); font-variation-settings: var(--soft);
     line-height: 1; font-variant-numeric: tabular-nums;
   }
   .mine span { display: block; font-size: var(--text-caption); color: var(--ink-faint); margin-top: 6px; }
@@ -80,8 +80,8 @@
   .card { border: 0; padding: 0; }
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   h1 {
-    margin: 0; font-size: var(--text-heading); font-weight: 850; font-stretch: var(--wide);
-    letter-spacing: -0.035em; text-transform: uppercase;
+    margin: 0; font-size: var(--text-heading); font-weight: 600; font-family: var(--font-display); font-variation-settings: var(--soft);
+    letter-spacing: -0.015em;
   }
   .rank { font-weight: 700; font-size: var(--text-ui); }
   .rule { font-size: var(--text-ui); color: var(--ink-soft); margin: 10px 0 18px; }
@@ -95,8 +95,8 @@
   }
   @starting-style { li { opacity: 0; transform: translateY(8px); } }
   li.me { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .pos { font-size: var(--text-title); font-weight: 300; font-stretch: var(--wide); font-variant-numeric: tabular-nums; }
-  li.first .pos { font-weight: 850; }
+  .pos { font-size: var(--text-title); font-weight: 500; font-family: var(--font-display); font-variation-settings: var(--soft); font-variant-numeric: tabular-nums; }
+  li.first .pos { font-weight: 600; }
   .who { grid-column: 2; font-weight: 650; min-width: 0; }
   em {
     font-style: normal; font-size: var(--text-caption); font-weight: 500; color: var(--ink-faint);

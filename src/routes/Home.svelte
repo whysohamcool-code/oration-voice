@@ -157,7 +157,7 @@
       <p class="note">Finding something to talk about…</p>
     {:else}
       <button class="cta" onclick={() => onStart(plan!)}>
-        <span>{doneToday ? 'Speak once more' : "Start today's task"}</span>
+        <span>{doneToday ? 'Speak once more' : "Start today’s task"}</span>
         <span aria-hidden="true">→</span>
       </button>
       <p class="note">
@@ -213,10 +213,10 @@
   .shell { max-width: 480px; margin: 0 auto; padding: 0 20px; }
 
   .hero { position: relative; padding: 18px 0 4px; min-height: 270px; }
-  .hi { margin: 0 0 14px; font-size: var(--text-ui); color: var(--ink-soft); }
+  .hi { margin: 0 0 12px; font-size: var(--text-lead); font-weight: 600; color: var(--brand); }
   .poster {
-    margin: 0; font-size: var(--text-poster); font-weight: 850; font-stretch: var(--wide);
-    line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;
+    margin: 0; font-size: var(--text-poster); font-weight: 600; font-family: var(--font-display); font-variation-settings: var(--soft);
+    line-height: 1.08; letter-spacing: -0.015em;
     position: relative; z-index: 1;
   }
   .poster span { display: block; animation: rise 700ms var(--ease-out) backwards; }
@@ -241,8 +241,8 @@
   .tally div + div { border-left: 1px solid var(--line); padding-left: 20px; }
   .tally dt { font-size: var(--text-ui); color: var(--ink-faint); }
   .tally dd {
-    margin: 0; font-size: var(--text-poster); line-height: 1; font-weight: 300;
-    font-stretch: var(--wide); font-variant-numeric: tabular-nums;
+    margin: 0; font-size: var(--text-poster); line-height: 1; font-weight: 500;
+    font-family: var(--font-display); font-variation-settings: var(--soft); font-variant-numeric: tabular-nums;
   }
 
   .words {
