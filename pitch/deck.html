@@ -46,32 +46,46 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e
   <img class="ori" src="../public/ori-wave.png" alt="">
 </section>
 
-<section>
-  <small>The problem</small>
-  <h2>People know what they want to say. They freeze saying it in front of others.</h2>
-  <ul style="max-width:1040px;font-size:25px">
-    <li>The fear is of being judged.</li>
-    <li>The best way to learn public speaking is by doing it, and fear is what stops people doing it.</li>
-    <li>No app can force you to go out there and speak. A teacher can.</li>
-    <li>Speaking alone is not enough: a student also needs to know what to work on next.</li>
-  </ul>
-  <p class="line" style="max-width:1000px">So Oration gets a student ready for the moment in class, and is designed to help the teacher coach them through it.</p>
+<section class="snug">
+  <small>Problem and solution</small>
+  <h2>Students know what they want to say.<br>They freeze saying it in front of others.</h2>
+  <div class="two">
+    <div class="box"><b class="t">Who has the problem</b>
+      <ul>
+        <li>Students in India, first in classes 9 to 12, asked to speak in presentations, orals and school functions.</li>
+        <li>The fear is of being judged.</li>
+        <li>People learn to speak by speaking, and the fear stops them practising.</li>
+        <li>Practice alone is not enough: they also need to know what to work on next.</li>
+      </ul>
+    </div>
+    <div class="box dark"><b class="t">How Oration solves it</b>
+      <ul>
+        <li><strong>At home:</strong> the student speaks aloud in private, with no audience and no grade.</li>
+        <li><strong>After each try:</strong> the app gives one next step.</li>
+        <li><strong>In class:</strong> a teacher gives the push to speak live, then coaches what the student did.</li>
+        <li><strong>Then again:</strong> longer speaking and a bigger audience, one manageable step at a time.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="line">No app can make you stand up and speak. A teacher can. Oration gets the student ready for that moment.</p>
 </section>
 
-<section>
-  <small>Our users: who, where and how often</small>
-  <h2>Start where the fear sets in and a teacher is already in the room</h2>
-  <div class="two">
-    <div class="box dark"><b class="t">First: classes 9 to 12</b>It hurts every time they are asked to stand up: presentations, orals and school functions.</div>
-    <div class="box"><b class="t">Then it grows with them</b>College students in vivas, young professionals in a first pitch, and leaders facing a bigger room.</div>
+<section class="snug">
+  <small>Who it is for</small>
+  <h2>First, students in classes 9 to 12 and their teachers</h2>
+  <div class="three">
+    <div class="box dark"><b class="t">First users: students</b>Classes 9 to 12, who face the fear each time they are asked to stand up.</div>
+    <div class="box"><b class="t">With them: teachers</b>They run the class activities, give the push to speak and coach each live turn.</div>
+    <div class="box"><b class="t">Later</b>College students in vivas, young professionals in a first pitch, and leaders facing a bigger room.</div>
   </div>
-  <div class="three" style="margin-top:20px">
-    <div class="box"><span class="num">24.69 cr</span>students in school (1)</div>
-    <div class="box"><span class="num">1.01 cr</span>school teachers (1)</div>
-    <div class="box"><span class="num">4.50 cr</span>students in higher education (2)</div>
+  <p class="line" style="margin:18px 0 10px">How many there could be</p>
+  <div class="three">
+    <div class="box"><span class="num">6.48 cr</span>students in classes 9 to 12: our first group (1)</div>
+    <div class="box"><span class="num">24.69 cr</span>students in all of school, with 1.01 cr school teachers (2)</div>
+    <div class="box"><span class="num">4.50 cr</span>students in higher education: a later group (3)</div>
   </div>
-  <p class="line">About 29 crore students will have to speak up at some point. We don't yet know how many freeze, and we would rather measure it than guess.</p>
-  <div class="src">(1) Ministry of Education, UDISE+ 2024–25. (2) Ministry of Education, AISHE 2023–24. These count students and teachers, not people with speaking anxiety.</div>
+  <p class="line">These are people who could use Oration, not people who freeze. We don't yet know how many do, and we would rather measure it than guess.</p>
+  <div class="src">(1) Our sum of 3.72 cr (classes 9–10) and 2.76 cr (classes 11–12): UDISE+ 2024–25 as reported by educationforallinindia.com. (2) Ministry of Education, UDISE+ 2024–25. (3) Ministry of Education, AISHE 2023–24.</div>
 </section>
 
 <section class="snug">
@@ -174,18 +188,19 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e
   </table>
 </section>
 
-<section>
+<section class="snug">
   <small>What it depends on</small>
-  <h2>A teacher, a phone and permission</h2>
-  <table>
-    <tr><th>Dependency</th><th>What that means</th></tr>
-    <tr><td>A teacher who takes part</td><td>The push to speak live comes from the class, so the full loop needs a school and a teacher on board.</td></tr>
-    <tr><td>Consent</td><td>Classes 9 to 12 are mostly minors. A school pilot needs parental consent and careful handling of voice data first.</td></tr>
-    <tr><td>Browser speech recognition</td><td>The prototype's default. Best in Chrome, needs internet, and Chrome sends audio to Google.</td></tr>
-    <tr><td>Waveform analysis</td><td>Runs in the browser. Used on its own if no words are picked up.</td></tr>
-    <tr><td>Gemini API (optional)</td><td>A key held by the Docker server, or typed into Settings. Settings shows “key not set” without one, and the app still works.</td></tr>
-    <tr><td>Phone and microphone</td><td>Some phones cannot record and transcribe at once. Noise and recognition errors affect results.</td></tr>
+  <h2>What we rely on, and what happens if it fails</h2>
+  <table class="dense">
+    <tr><th style="width:300px">Tool, model or service</th><th style="width:330px">What we use it for</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Browser speech-to-text<cite>Chrome sends the audio to Google</cite></td><td>Turns speech into words. The default, with no fee to us</td><td>Recording and feedback from the sound alone still work. We would then need another speech-to-text service or an on-device model (not built)</td></tr>
+    <tr><td>Browser text-to-speech</td><td>Reads the question and feedback aloud</td><td>Both stay on screen as text</td></tr>
+    <tr><td>Waveform analysis<cite>Our code, in the browser</cite></td><td>Pauses, silence, volume and pitch</td><td>No outside service and no per-use fee</td></tr>
+    <tr><td>Gemini API<cite>Optional AI model</cite></td><td>Transcribes and adds one short observation</td><td>The app falls back to browser speech-to-text. Remove the key and it keeps working. Written rules, not the model, choose the focus</td></tr>
+    <tr><td>Hosting and fonts<cite>GitHub Pages or Docker with nginx; Google Fonts</cite></td><td>Serves the app and its lettering</td><td>The app is static files, so it can move to another host. Fonts fall back to the device's own</td></tr>
+    <tr><td>Supabase<cite>Full product only; not in this prototype</cite></td><td>Accounts, class data and server functions</td><td>Moving would take work. Its database is Postgres, and Supabase can be self-hosted</td></tr>
   </table>
+  <p class="line" style="font-size:20px">The full product also depends on people: a teacher who takes part, parental consent for anyone under 18, and a phone with a microphone and internet.</p>
 </section>
 
 <section>
@@ -211,22 +226,40 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e
   <p class="line">If we lose that trust, nothing else matters. (This prototype saves no recordings at all.)</p>
 </section>
 
-<section>
+<section class="snug">
   <small>Launch plan</small>
-  <h2>Measure the fear first, then grow</h2>
+  <h2>Reach students through teachers, then grow</h2>
   <div class="three">
-    <div class="box"><b class="t">1 · Try it</b>Test this prototype with a few adult volunteers. Fix where recognition and instructions fail them.</div>
-    <div class="box"><b class="t">2 · One school class, one term</b>With consent in place: a teacher, the class loop and the home practice.</div>
-    <div class="box"><b class="t">3 · Grow</b>Colleges, then workplaces, where a manager or trainer takes the teacher's place.</div>
+    <div class="box dark"><b class="t">1 · First users: about 100 adults</b>
+      <ul>
+        <li>Beta testers aged 18 and over.</li>
+        <li>Reach them by asking teachers and trainers who already run classes to try it with their group.</li>
+        <li>Share a web link, with nothing to install.</li>
+        <li>Fix where recognition and instructions fail.</li>
+      </ul>
+    </div>
+    <div class="box"><b class="t">2 · One school class, one term</b>
+      <ul>
+        <li>Approach a school with the beta results.</li>
+        <li>Get school approval and parental consent first.</li>
+        <li>One teacher runs the class activities; students practise at home.</li>
+      </ul>
+    </div>
+    <div class="box"><b class="t">3 · Grow, if it works</b>
+      <ul>
+        <li>More classes in the same school.</li>
+        <li>Then nearby schools, introduced by teachers who used it.</li>
+        <li>Then colleges and workplaces, where a trainer or manager takes the teacher's role.</li>
+      </ul>
+    </div>
   </div>
-  <table style="margin-top:24px;max-width:860px">
-    <tr><th colspan="2">How we will know it works</th></tr>
-    <tr><td>Fear</td><td>An anxiety measure at the start and end of a term, after checking its licence</td></tr>
+  <table class="dense" style="margin-top:18px">
+    <tr><th colspan="2">How we will know it works, before we grow</th></tr>
+    <tr><td style="width:160px">Fear</td><td>An anxiety measure at the start and end, after checking its licence</td></tr>
     <tr><td>Behaviour</td><td>People who avoided speaking now speak in class or meetings</td></tr>
     <tr><td>Clarity</td><td>Their latest recording is easier to understand than their first</td></tr>
   </table>
-  <p class="line">Logins and streaks don't count. The real test comes later: an interview or a townhall.</p>
-  <img class="ori" src="../public/ori-cheer.png" alt="" style="width:170px;bottom:100px;right:80px">
+  <p class="line" style="margin-top:14px;font-size:20px">Logins and streaks don't count.</p>
 </section>
 
 <section class="snug">
@@ -245,7 +278,7 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:#2f45e
     <p>Munro, M. J., &amp; Derwing, T. M. (1995). Foreign accent, comprehensibility, and intelligibility in the speech of second language learners. <i>Language Learning, 45</i>(1), 73–97. https://doi.org/10.1111/j.1467-1770.1995.tb00963.x</p>
     <p>Wolpe, J. (1958). <i>Psychotherapy by reciprocal inhibition.</i> Stanford University Press.</p>
   </div>
-  <div class="src">User figures on slide 3: Ministry of Education, UDISE+ 2024–25 and AISHE 2023–24.</div>
+  <div class="src">User figures on slide 3: Ministry of Education, UDISE+ 2024–25 and AISHE 2023–24. Classes 9–10 and 11–12 breakdown: educationforallinindia.com, analysis of UDISE+ 2024–25.</div>
 </section>
 
 </body>
