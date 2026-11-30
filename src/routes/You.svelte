@@ -66,44 +66,44 @@
 </section>
 
 <style>
-  .shell { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  .shell { max-width: 480px; margin: 0 auto; padding: 0 18px; display: grid; gap: 14px; }
 
-  .mine { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); margin-bottom: 30px; }
-  .mine p { margin: 0; padding: 16px 0 14px; }
-  .mine p + p { border-left: 1px solid var(--line); padding-left: 14px; }
-  .mine b {
-    display: block; font-size: var(--text-display); font-weight: 500; font-family: var(--font-display); font-variation-settings: var(--soft);
-    line-height: 1; font-variant-numeric: tabular-nums;
+  .mine {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: var(--brand); color: #fff; border-radius: 26px; padding: 20px 14px;
+    box-shadow: var(--shadow-md); text-align: center;
   }
-  .mine span { display: block; font-size: var(--text-caption); color: var(--ink-faint); margin-top: 6px; }
+  .mine p { margin: 0; }
+  .mine b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; }
+  .mine span { display: block; font-size: 13px; color: #dfe3ff; margin-top: 6px; }
 
-  .card { border: 0; padding: 0; }
-  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  h1 {
-    margin: 0; font-size: var(--text-heading); font-weight: 600; font-family: var(--font-display); font-variation-settings: var(--soft);
-    letter-spacing: -0.015em;
-  }
-  .rank { font-weight: 700; font-size: var(--text-ui); }
-  .rule { font-size: var(--text-ui); color: var(--ink-soft); margin: 10px 0 18px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  h1 { font-family: var(--font-display); font-size: 26px; margin: 0; }
+  .rank { font-weight: 700; color: var(--brand); font-size: 14.5px; }
+  .rule { font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 14px; }
 
-  ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   li {
-    display: grid; grid-template-columns: 44px 1fr auto auto; align-items: center; column-gap: 12px;
-    min-height: 62px; padding: 0 12px; border-top: 1px solid var(--line);
-    transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 12px;
+    border-radius: 16px; background: var(--paper-sunk);
+    transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
     transition-delay: calc(var(--i) * 45ms);
   }
   @starting-style { li { opacity: 0; transform: translateY(8px); } }
-  li.me { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .pos { font-size: var(--text-title); font-weight: 500; font-family: var(--font-display); font-variation-settings: var(--soft); font-variant-numeric: tabular-nums; }
-  li.first .pos { font-weight: 600; }
-  .who { grid-column: 2; font-weight: 650; min-width: 0; }
-  em {
-    font-style: normal; font-size: var(--text-caption); font-weight: 500; color: var(--ink-faint);
-    margin-left: 8px;
+  li.me { background: var(--teal-soft); box-shadow: inset 0 0 0 2px var(--brand); }
+  .pos {
+    width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    background: var(--paper-raised); font-weight: 700; font-size: 14px;
   }
-  .streak { grid-column: 3; font-size: var(--text-caption); color: var(--ink-faint); }
-  li.me .streak { color: var(--paper); }
-  li > b { grid-column: 4; min-width: 3ch; text-align: right; font-size: var(--text-lead); font-variant-numeric: tabular-nums; }
-  .fine { font-size: var(--text-ui); color: var(--ink-faint); margin: 14px 0 0; }
+  li.first .pos { background: var(--sun); color: var(--sun-ink); }
+  .who { flex: 1; min-width: 0; font-weight: 600; }
+  li.me .who { font-weight: 800; color: var(--teal-ink); }
+  em {
+    font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ink-faint);
+    border: 1px solid var(--line); background: var(--paper-raised); border-radius: 999px;
+    padding: 1px 8px; margin-left: 6px;
+  }
+  .streak { font-size: 12.5px; color: var(--ink-faint); }
+  li > b { font-family: var(--font-display); font-size: 20px; }
+  .fine { font-size: 13px; color: var(--ink-faint); margin: 14px 0 0; }
 </style>

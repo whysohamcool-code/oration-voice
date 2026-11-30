@@ -61,7 +61,7 @@
       With a key, Gemini listens to the recording instead.
     </p>
     <p class="small">
-      The key is kept only in this browser. With a key, your recording is sent to Google’s Gemini API.
+      The key is kept only in this browser. With a key, your recording is sent to Google's Gemini API.
       Without one, Chrome's speech recognition also sends audio to Google to turn it into text.
     </p>
     {#if savedKey}
@@ -123,30 +123,31 @@
 <style>
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 20px; max-width: 480px; margin: 0 auto;
+    padding: 12px 22px; max-width: 480px; margin: 0 auto;
   }
   .brand {
-    font-family: var(--font-display); font-variation-settings: var(--soft);
-    font-size: var(--text-title); font-weight: 650;
+    font-family: var(--font-display); font-weight: 800; font-size: 22px;
+    letter-spacing: -0.02em; color: var(--brand);
   }
-  .settings { font-size: var(--text-ui); color: var(--ink-soft); }
-  .panel { width: calc(100% - 40px); max-width: 440px; margin: 0 auto 14px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
+  .settings { font-size: 14px; }
+  .panel { width: calc(100% - 36px); max-width: 444px; margin: 0 auto 14px; display: grid; gap: 10px; }
   .panel p { margin: 0; }
-  .panel .small { font-size: var(--text-ui); color: var(--ink-faint); }
+  .panel .small { font-size: 13px; color: var(--ink-faint); }
   .panel input {
-    width: 100%; padding: 14px; color: var(--ink); background: var(--paper-raised);
-    border: 1px solid var(--line); border-radius: var(--radius);
+    width: 100%; padding: 13px 14px; color: var(--ink);
+    background: var(--paper-sunk); border: 1.5px solid var(--line); border-radius: 14px;
   }
-  main.tabbed { padding-bottom: 96px; }
+  main.tabbed { padding-bottom: 104px; }
   .tabs {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex;
-    max-width: 480px; margin: 0 auto; padding: 0 20px env(safe-area-inset-bottom);
-    background: var(--paper); border-top: 1px solid var(--line);
+    position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 5; display: flex; gap: 4px; max-width: 444px; margin: 0 auto; padding: 6px;
+    background: var(--paper-raised); border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: var(--shadow-md);
   }
   .tabs button {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    min-height: 66px; border: 0; background: none; font-size: var(--text-caption); font-weight: 600;
-    color: var(--ink-faint); box-shadow: inset 0 2px 0 transparent;
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 48px; border: 0; border-radius: 999px; background: none;
+    font-size: 14px; font-weight: 700; color: var(--ink-faint);
   }
-  .tabs button.on { color: var(--brand); box-shadow: inset 0 2px 0 var(--brand); }
+  .tabs button.on { background: var(--teal-soft); color: var(--teal-ink); }
 </style>

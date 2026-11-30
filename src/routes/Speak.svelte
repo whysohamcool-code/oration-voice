@@ -339,7 +339,7 @@
             <button class="rec" class:on={recording}
                     aria-label={recording ? 'Stop recording' : 'Start recording'}
                     onclick={recording ? stopRecording : startRecording}>
-              <Icon name={recording ? 'stop' : 'mic'} size={38} />
+              <Icon name={recording ? 'stop' : 'mic'} size={52} />
             </button>
           </div>
           <p class="timer">{recording ? `${secondsLeft}s left` : 'Tap to start'}</p>
@@ -619,107 +619,113 @@
 </section>
 
 <style>
-  .shell { max-width: 480px; margin: 0 auto; padding: 0 20px 28px; }
-  .centre { text-align: left; }
+  .shell { max-width: 480px; margin: 0 auto; padding: 0 18px 28px; }
+  .centre { text-align: center; }
   .leave {
-    background: none; border: 0; padding: 6px 0; font-size: var(--text-ui); font-weight: 600;
-    color: var(--ink-soft); min-height: var(--tap-min); margin-bottom: 6px;
+    background: none; border: 0; padding: 6px 4px; font-size: 14.5px; font-weight: 600;
+    color: var(--ink-soft); min-height: var(--tap-min); margin-bottom: 4px;
   }
-  .speak-card .display { font-size: var(--text-display); margin-bottom: 18px; }
+  .speak-card { text-align: center; padding-top: 28px; }
+  .speak-card .display { font-size: 31px; margin-bottom: 14px; }
   .repeat-note {
-    border-left: 2px solid var(--ink); color: var(--ink-soft);
-    padding: 2px 0 2px 12px; font-size: var(--text-ui); margin: 16px 0 0;
+    background: var(--sun-soft); border: 1px solid var(--sun-line); color: var(--sun-ink);
+    border-radius: 14px; padding: 11px 14px; font-size: 14px; margin: 14px 0 0;
   }
 
-  .recorder { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 32px 0 6px; }
-  .ring { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+  .recorder { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 10px 0 6px; }
+  .ring { position: relative; width: 248px; height: 248px; display: grid; place-items: center; }
   .rec {
-    width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--live); color: var(--on-brand); border: 0;
-    outline: 1px solid var(--line); outline-offset: 7px;
+    position: relative; width: 128px; height: 128px; border-radius: 50%; border: 0;
+    background: var(--brand); color: #fff; display: grid; place-items: center;
+    box-shadow: var(--shadow-md);
   }
-  .rec:focus-visible { outline: 2px solid var(--ink); }
-  .rec.on { outline-color: var(--live); }
-  .timer { margin: 8px 0 0; font-size: var(--text-ui); font-weight: 600; color: var(--ink-soft); }
+  .rec.on { background: var(--danger); }
+  .timer { font-weight: 700; font-size: 16px; color: var(--ink-soft); margin: 0; }
   .live {
-    width: 100%; max-height: 7.5em; overflow-y: auto; margin: 12px 0 0; padding: 16px 0 0;
-    border-top: 1px solid var(--line); font-size: var(--text-lead); text-align: left;
+    width: 100%; max-height: 6.5em; overflow-y: auto; margin: 8px 0 0; padding: 12px 14px;
+    background: var(--paper-sunk); border-radius: 14px; font-size: 15px; text-align: left;
   }
-  .skip { display: block; margin: 6px auto 0; color: var(--ink-faint); }
-  audio { width: 100%; }
+  .skip { display: block; margin: 2px auto 0; color: var(--ink-faint); }
+  audio { width: 100%; max-width: 340px; }
   textarea {
-    width: 100%; padding: 14px; margin-bottom: 14px; border-radius: var(--radius); resize: vertical;
-    border: 1px solid var(--line); background: var(--paper-raised); color: var(--ink);
+    width: 100%; padding: 14px; margin-bottom: 14px; border-radius: 14px; resize: vertical;
+    border: 1.5px solid var(--line); background: var(--paper-sunk); color: var(--ink);
   }
 
-  .helpers { margin-top: 22px; border-top: 1px solid var(--line); }
+  .helpers { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
   .helpers-toggle {
-    display: flex; justify-content: space-between; width: 100%; min-height: 52px; align-items: center;
-    background: none; border: 0; padding: 0; font-size: var(--text-ui); font-weight: 600; color: var(--ink-soft);
+    display: block; width: 100%; min-height: var(--tap-min); background: none; border: 0;
+    font-size: 14.5px; font-weight: 600; color: var(--ink-soft);
   }
   .chev { display: inline-block; transition: transform 180ms var(--ease-out); }
   .chev.open { transform: rotate(180deg); }
-  .helper-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); border: 1px solid var(--line); }
-  .helper { min-height: 64px; padding: 10px 6px; border: 0; background: none; color: var(--ink); }
-  .helper + .helper { border-left: 1px solid var(--line); }
-  .helper b { display: block; font-size: var(--text-ui); }
-  .helper span { display: block; font-size: var(--text-caption); color: var(--ink-faint); }
-  .helper.spent { opacity: 0.45; }
+  .helper-row { display: flex; gap: 8px; margin-top: 8px; }
+  .helper {
+    flex: 1; min-height: 62px; padding: 10px 6px; border-radius: 16px; border: 0;
+    background: var(--teal-soft); color: var(--teal-ink);
+  }
+  .helper b { display: block; font-size: 15px; }
+  .helper span { display: block; font-size: 12px; }
+  .helper.spent { opacity: 0.5; }
 
   .breath {
-    width: 200px; height: 200px; border-radius: 50%; margin: 36px auto 28px;
-    border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center;
-    font-size: var(--text-lead); font-weight: 600; transition: transform 6s ease-in-out;
+    width: 180px; height: 180px; border-radius: 50%; margin: 28px auto 20px;
+    background: var(--sun-soft); border: 6px solid var(--sun); color: var(--sun-ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 19px;
+    transition: transform 6s ease-in-out;
   }
-  .breath.inhale { transform: scale(1.15); transition: transform 4s ease-in-out; }
+  .breath.inhale { transform: scale(1.12); transition: transform 4s ease-in-out; }
   .breath.still { transition: none; transform: scale(1); }
-  .count { font-size: var(--text-ui); color: var(--ink-faint); margin: 0 0 10px; }
-  .sub.small { font-size: var(--text-ui); margin-bottom: 8px; }
+  .count { font-size: 14px; color: var(--ink-faint); margin: 0 0 10px; }
+  .sub.small { font-size: 14px; margin-bottom: 12px; }
 
   .say {
-    margin: 18px 0; padding: 20px 0; border-block: 1px solid var(--line);
-    font-size: var(--text-title); font-weight: 600; line-height: 1.3;
+    margin: 14px 0; padding: 18px; border-radius: 18px; background: var(--sun-soft);
+    color: var(--sun-ink); font-family: var(--font-display); font-size: 23px; line-height: 1.3;
   }
-  .how { margin: 0 0 18px; }
-  .how .lbl { font-size: var(--text-caption); font-weight: 600; color: var(--ink-faint); }
-  .how p { margin: 6px 0 0; }
-  .because { font-size: var(--text-ui); color: var(--ink-faint); }
-  .options { display: flex; flex-direction: column; margin: 4px 0 20px; border-bottom: 1px solid var(--line); }
+  .how { margin: 0 0 16px; }
+  .how .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); }
+  .how p { margin: 4px 0 0; }
+  .because { font-size: 13.5px; color: var(--ink-faint); }
+  .options { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 18px; }
   .option {
-    text-align: left; padding: 16px 12px; border: 0; border-top: 1px solid var(--line);
-    background: none; color: var(--ink); min-height: var(--tap-min);
+    text-align: left; padding: 15px 16px; border: 2px solid var(--line); border-radius: 16px;
+    background: var(--paper-raised); color: var(--ink); min-height: var(--tap-min);
   }
-  .option.picked { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .option.picked { border-color: var(--brand); background: var(--teal-soft); color: var(--teal-ink); font-weight: 600; }
 
-  /* the result: a poster, the one thing to do, then the readings as a table */
-  .mascot { display: block; width: 112px; height: 112px; margin: 0 0 6px -10px; }
-  .display.big { font-size: var(--text-poster); line-height: 1.08; }
-  .earned { display: flex; gap: 22px; margin: 0 0 22px; padding: 12px 0; border-block: 1px solid var(--line); }
-  .pill { font-size: var(--text-ui); font-weight: 700; }
-  .listening { font-size: var(--text-ui); color: var(--ink-faint); margin: 0 0 16px; }
-  .feedback { margin: 0 0 22px; }
+  /* the result: a small celebration, then the one thing to do */
+  .mascot { display: block; width: 128px; height: 128px; margin: 0 auto 12px; border-radius: 50%; background: var(--sun); transition: transform 520ms var(--ease-out), opacity 300ms ease; }
+  @starting-style { .mascot { transform: scale(0.9); opacity: 0; } }
+  .display.big { font-size: 42px; font-weight: 800; }
+  .earned { display: flex; gap: 8px; justify-content: center; margin: 2px 0 20px; flex-wrap: wrap; }
+  .pill {
+    background: var(--sun-soft); color: var(--sun-ink); border: 1px solid var(--sun-line);
+    border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 700;
+  }
+  .listening { font-size: 14.5px; color: var(--ink-faint); margin: 0 0 16px; }
+  .feedback { text-align: left; margin: 0 0 18px; }
   .feedback > p { margin: 0 0 10px; }
-  .reading { font-size: var(--text-ui); color: var(--ink-faint); }
+  .reading { font-size: 14px; color: var(--ink-faint); }
   .reading b { color: var(--ink); }
-  .hint { color: var(--ink-soft); }
-  .feedback > .chip-btn { margin: 4px 0 18px; }
-  .next { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 22px 20px; }
-  .next .lbl { font-size: var(--text-caption); font-weight: 700; }
-  .next p { font-size: var(--text-title); font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; margin: 10px 0 0; }
-  .next p.why { font-size: var(--text-ui); font-weight: 450; letter-spacing: 0; line-height: 1.5; margin-top: 12px; }
-  .next audio { margin-top: 16px; color-scheme: light; }
+  .hint { font-size: 15.5px; }
+  .feedback > .chip-btn { margin: 4px 0 14px; }
+  .next { background: var(--brand); color: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow-md); }
+  .next .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sun); }
+  .next p { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.3; margin: 8px 0 0; }
+  .next p.why { font-family: var(--font-body); font-weight: 400; font-size: 14.5px; color: #dfe3ff; margin-top: 10px; }
+  .next audio { margin-top: 14px; max-width: 100%; }
 
-  .numbers { margin: 0 0 12px; border-bottom: 1px solid var(--line); }
-  .num {
-    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px;
-    padding: 12px 0; border-top: 1px solid var(--line);
-  }
-  .num b { grid-column: 2; grid-row: 1 / span 2; font-size: var(--text-heading); font-weight: 500; font-family: var(--font-display); font-variation-settings: var(--soft); }
-  .num span { grid-column: 1; grid-row: 1; font-size: var(--text-ui); font-weight: 600; }
-  .num em { grid-column: 1; font-style: normal; font-size: var(--text-caption); color: var(--ink-faint); }
-  .heard { font-size: var(--text-ui); margin-bottom: 8px; }
-  .heard summary { cursor: pointer; font-weight: 600; min-height: var(--tap-min); display: list-item; align-content: center; }
-  .suggest { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .suggest p { font-size: var(--text-ui); color: var(--ink-soft); margin: 0 0 10px; }
-  .again { display: block; margin: 12px auto 0; color: var(--ink-faint); }
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; text-align: left; }
+  .num { background: var(--paper-sunk); border-radius: 16px; padding: 13px 15px; }
+  .num:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .num b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.1; }
+  .num span { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+  .num em { display: block; font-style: normal; font-size: 12px; color: var(--ink-faint); }
+  .heard { font-size: 14.5px; text-align: left; margin-bottom: 6px; }
+  .heard summary { cursor: pointer; font-weight: 600; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; }
+  .suggest { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .suggest p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 10px; }
+  .again { display: block; margin: 10px auto 0; color: var(--ink-faint); }
 </style>

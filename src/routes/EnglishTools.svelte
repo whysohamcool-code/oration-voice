@@ -432,47 +432,48 @@
 
   .tools { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 18px; }
   .tool {
-    text-align: left; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius);
+    text-align: left; padding: 16px; border: 1px solid var(--line); border-radius: 10px;
     background: var(--paper); min-height: var(--tap-min);
   }
   .tool:hover { border-color: var(--teal); background: var(--teal-soft); }
-  .tool b { display: block; font-size: var(--text-body); color: var(--ink); margin-bottom: 3px; }
-  .tool span { display: block; font-size: var(--text-ui); color: var(--ink-soft); }
+  .tool b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 3px; }
+  .tool span { display: block; font-size: 13.5px; color: var(--ink-soft); }
   .tool em {
     display: block; margin-top: 6px; font-style: normal;
-    font-family: var(--font-mono); font-size: var(--text-caption); color: var(--teal);
+    font-family: var(--font-mono); font-size: 11px; color: var(--teal);
   }
 
-  .aimed { font-size: var(--text-ui); color: var(--ink-soft); margin: 0 0 10px; }
+  .aimed { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 10px; }
   .say {
-    font-size: var(--text-lead); color: var(--teal-ink); margin: 0 0 12px; line-height: 1.4;
+    font-size: 20px; color: var(--teal-ink); margin: 0 0 12px; line-height: 1.4;
   }
 
-  .hint { font-size: var(--text-ui); color: var(--ink-soft); margin: 0 0 6px; }
-  .example { font-size: var(--text-ui); color: var(--teal-ink); margin: 0 0 16px; }
-  .frame { font-size: var(--text-title); }
-  .why { font-size: var(--text-ui); color: var(--ink-soft); margin: 0 0 14px; }
+  .hint { font-size: 15px; color: var(--ink-soft); margin: 0 0 6px; }
+  .example { font-size: 14.5px; color: var(--teal-ink); margin: 0 0 16px; }
+  .frame { font-size: 24px; }
+  .why { font-size: 15px; color: var(--ink-soft); margin: 0 0 14px; }
 
   .practice {
     background: var(--teal-soft); border: 1px solid var(--teal-line);
-    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px;
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
   }
   .practice .lbl {
-    font-family: var(--font-mono); font-size: var(--text-caption); color: var(--teal-ink); opacity: 0.7;
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--teal-ink); opacity: 0.7;
   }
-  .practice p { font-size: var(--text-ui); color: var(--teal-ink); margin: 4px 0 0; }
-  .note { font-size: var(--text-caption); color: var(--ink-faint); margin: 0 0 16px; }
+  .practice p { font-size: 15px; color: var(--teal-ink); margin: 4px 0 0; }
+  .note { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 16px; }
 
   textarea {
-    width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius);
-    font-family: inherit; font-size: var(--text-body); background: var(--paper);
+    width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+    font-family: inherit; font-size: 16px; background: var(--paper);
     color: var(--ink); resize: vertical; margin-bottom: 12px;
   }
 
   .row { display: flex; gap: 8px; }
   .grow { flex: 1; }
   .counter {
-    font-family: var(--font-mono); font-size: var(--text-caption); color: var(--ink-faint);
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint);
     text-align: center; margin: 12px 0 0;
   }
   .centred { display: block; margin: 12px auto 0; }

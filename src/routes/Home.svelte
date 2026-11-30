@@ -1,6 +1,7 @@
 <script lang="ts">
   import { supabase } from '../lib/supabase'
   import { session } from '../lib/session.svelte'
+  import Icon from '../lib/Icon.svelte'
   import { api, messageFor, type SessionPlan } from '../lib/api'
 
   /**
@@ -138,58 +139,61 @@
 </script>
 
 <section class="shell">
-  <header class="hero">
-    <p class="hi">{greeting}, {firstName}</p>
-    <h1 class="poster">
-      {#if doneToday}
-        <span>You spoke</span><span>today.</span>
-      {:else}
-        <span>Say one</span><span>thing out</span><span>loud.</span>
-      {/if}
-    </h1>
-    <img class="ori" src={doneToday ? 'ori-cheer.png' : 'ori-wave.png'} alt="Ori the panda" />
-  </header>
+  <header class="stage">
+    <div class="stage-top">
+      <div>
+        <p class="hi">{greeting}, {firstName}</p>
+        <p class="line">
+          {#if doneToday}
+            You spoke today. That is the hard part done.
+          {:else if (progress?.streak_count ?? 0) > 1}
+            {progress?.streak_count} days in a row. Let us keep it going.
+          {:else}
+            One short thing to say out loud, and today counts.
+          {/if}
+        </p>
+      </div>
+      <img class="ori" src={doneToday ? 'ori-cheer.png' : 'ori-wave.png'} alt="Ori the panda" />
+    </div>
 
-  <div class="act">
     {#if planError}
       <div class="msg msg-error">{planError}</div>
     {:else if !plan}
-      <p class="note">Finding something to talk about…</p>
+      <p class="waiting">Finding something to talk about…</p>
     {:else}
       <button class="cta" onclick={() => onStart(plan!)}>
-        <span>{doneToday ? 'Speak once more' : "Start today’s task"}</span>
-        <span aria-hidden="true">→</span>
+        <Icon name="mic" />
+        {doneToday ? 'Speak once more' : "Start today's task"}
       </button>
-      <p class="note">
-        {#if plan.session && !doneToday}About {plan.session.minutes} minutes. Nobody is watching.
-        {:else}The hard part is done. Anything more is extra.{/if}
-      </p>
+      {#if plan.session && !doneToday}
+        <p class="size">About {plan.session.minutes} minutes. Nobody is watching.</p>
+      {/if}
     {/if}
-  </div>
+  </header>
 
   {#if !loading}
-    <dl class="tally">
-      <div><dt>Points</dt><dd>{progress?.xp ?? 0}</dd></div>
-      <div><dt>Day streak</dt><dd>{progress?.streak_count ?? 0}</dd></div>
-    </dl>
+    <div class="stats">
+      <p><b>{progress?.xp ?? 0}</b><span>points</span></p>
+      <p><b>{progress?.streak_count ?? 0}</b><span>day streak</span></p>
+    </div>
   {/if}
 
   {#if doneToday}
     <button class="words" onclick={onPractise}>
-      <span><b>Grow what you have to say</b>A few minutes on words and phrases</span>
-      <span aria-hidden="true">→</span>
+      <b>Grow what you have to say</b>
+      <span>A few minutes on words and phrases →</span>
     </button>
   {/if}
 
-  <section class="path">
-    <h2 class="eyebrow">Your path</h2>
-    <ol aria-label="Your stages">
+  <section class="card path">
+    <h2>Your path</h2>
+    <ol class="climb" aria-label="Your stages">
       {#each rungs as r (r.id)}
         {@const done = r.order_index < currentIndex}
         {@const here = r.order_index === currentIndex}
         <li class:done class:here>
-          <span class="no" aria-hidden="true">{done ? '✓' : `0${r.order_index}`}</span>
-          <div>
+          <span class="node" aria-hidden="true">{done ? '✓' : r.order_index}</span>
+          <div class="body">
             <b>{r.title}</b>
             {#if here}
               <p class="desc">{r.description}</p>
@@ -210,60 +214,62 @@
 </section>
 
 <style>
-  .shell { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  .shell { max-width: 480px; margin: 0 auto; padding: 0 18px; display: grid; gap: 14px; }
 
-  .hero { position: relative; padding: 18px 0 4px; min-height: 270px; }
-  .hi { margin: 0 0 12px; font-size: var(--text-lead); font-weight: 600; color: var(--brand); }
-  .poster {
-    margin: 0; font-size: var(--text-poster); font-weight: 600; font-family: var(--font-display); font-variation-settings: var(--soft);
-    line-height: 1.08; letter-spacing: -0.015em;
-    position: relative; z-index: 1;
+  .stage {
+    background: var(--brand); color: #fff; border-radius: 30px; padding: 26px 22px 22px;
+    box-shadow: var(--shadow-md);
   }
-  .poster span { display: block; animation: rise 700ms var(--ease-out) backwards; }
-  .poster span:nth-child(2) { animation-delay: 70ms; }
-  .poster span:nth-child(3) { animation-delay: 140ms; }
-  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-  .ori { position: absolute; right: -22px; bottom: -12px; width: 150px; height: 150px; }
-
-  .act { border-top: 1px solid var(--line); padding-top: 18px; position: relative; z-index: 1; }
+  .stage-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+  .hi {
+    font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.04;
+    letter-spacing: -0.02em; margin: 0; text-wrap: balance;
+  }
+  .line { margin: 10px 0 0; font-size: 15.5px; color: #dfe3ff; }
+  .ori { width: 112px; height: 112px; border-radius: 50%; background: var(--sun); }
   .cta {
-    display: flex; align-items: center; justify-content: space-between; width: 100%;
-    min-height: 68px; padding: 0 22px; border: 0; border-radius: var(--radius);
-    background: var(--brand); color: var(--on-brand);
-    font-size: var(--text-lead); font-weight: 750;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 60px; margin-top: 22px; border: 0; border-radius: 999px;
+    background: var(--sun); color: var(--sun-ink); font-size: 18px; font-weight: 700;
   }
-  .cta span:last-child { font-size: var(--text-heading); transition: transform 220ms var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .cta:hover span:last-child { transform: translateX(6px); } }
-  .note { margin: 10px 0 22px; font-size: var(--text-ui); color: var(--ink-faint); }
+  .size, .waiting { text-align: center; font-size: 13.5px; color: #dfe3ff; margin: 12px 0 0; }
 
-  .tally { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-block: 1px solid var(--line); }
-  .tally div { display: flex; flex-direction: column-reverse; padding: 16px 0 14px; }
-  .tally div + div { border-left: 1px solid var(--line); padding-left: 20px; }
-  .tally dt { font-size: var(--text-ui); color: var(--ink-faint); }
-  .tally dd {
-    margin: 0; font-size: var(--text-poster); line-height: 1; font-weight: 500;
-    font-family: var(--font-display); font-variation-settings: var(--soft); font-variant-numeric: tabular-nums;
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stats p {
+    margin: 0; background: var(--paper-raised); border: 1px solid var(--line);
+    border-radius: 18px; padding: 14px 16px; display: flex; align-items: baseline; gap: 8px;
   }
+  .stats b { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; }
+  .stats span { font-size: 14px; color: var(--ink-faint); font-weight: 600; }
 
   .words {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-    text-align: left; background: none; color: var(--ink-soft); font-size: var(--text-ui);
-    border: 0; border-bottom: 1px solid var(--line); padding: 18px 0;
+    text-align: left; border: 1.5px solid var(--sun-line); background: var(--sun-soft);
+    color: var(--sun-ink); border-radius: 18px; padding: 16px 18px;
   }
-  .words b { display: block; color: var(--ink); font-size: var(--text-lead); }
+  .words b { display: block; font-family: var(--font-display); font-size: 19px; }
+  .words span { font-size: 14.5px; }
 
-  .path { padding-top: 28px; }
-  .path ol { list-style: none; margin: 0; padding: 0; }
-  .path li {
-    display: grid; grid-template-columns: 44px 1fr; padding: 16px 0;
-    border-top: 1px solid var(--line); color: var(--ink-faint);
+  .path h2 { font-family: var(--font-display); font-size: 19px; margin: 0 0 16px; }
+  .climb { list-style: none; padding: 0; margin: 0; }
+  .climb li { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
+  .climb li:last-child { padding-bottom: 0; }
+  .climb li:not(:last-child)::before {
+    content: ''; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 3px;
+    border-radius: 3px; background: var(--line);
   }
-  .path li.here, .path li.done { color: var(--ink); }
-  .no { font-size: var(--text-ui); font-weight: 700; padding-top: 3px; font-variant-numeric: tabular-nums; }
-  .path b { font-size: var(--text-lead); font-weight: 650; }
-  .desc { margin: 6px 0 14px; font-size: var(--text-ui); color: var(--ink-soft); }
-  .reps { display: flex; align-items: center; gap: 4px; }
-  .rep { width: 40px; height: 3px; background: var(--line); }
-  .rep.filled { background: var(--ink); }
-  .reps-label { margin-left: 8px; font-size: var(--text-caption); color: var(--ink-faint); }
+  .climb li.done::before { background: var(--brand) !important; }
+  .node {
+    width: 35px; height: 35px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 14px; background: var(--paper-sunk); color: var(--ink-faint);
+  }
+  .done .node { background: var(--brand); color: #fff; }
+  .here .node { background: var(--sun); color: var(--sun-ink); box-shadow: 0 0 0 5px var(--sun-soft); }
+  .body { padding-top: 6px; min-width: 0; }
+  .body b { font-size: 16px; font-weight: 600; color: var(--ink-faint); }
+  .here .body b, .done .body b { color: var(--ink); font-weight: 700; }
+  .desc { font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 12px; }
+  .reps { display: flex; align-items: center; gap: 5px; }
+  .rep { width: 28px; height: 8px; border-radius: 999px; background: var(--paper-sunk); }
+  .rep.filled { background: var(--sun); }
+  .reps-label { font-size: 12.5px; color: var(--ink-faint); margin-left: 4px; }
 </style>
