@@ -7,6 +7,7 @@
 
   const state = load()
   const entries = [...state.log].reverse()
+  const [latest, ...earlier] = entries
   const latestFocus = entries.find((e) => e.focus)
 
   const when = (at: string | null) =>
@@ -15,6 +16,14 @@
           day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
         })
       : 'Earlier practice'
+
+  /** One line for a folded recording. */
+  const short = (e: PracticeEntry) =>
+    [
+      e.seconds === null ? '' : `${e.seconds}s`,
+      e.wordsPerMinute === null ? '' : `${e.wordsPerMinute} wpm`,
+      e.pauseRatio === null ? '' : `${Math.round(e.pauseRatio * 100)}% silence`,
+    ].filter(Boolean).join(' · ')
 
   /** Only what was actually measured: a missing number is left out, not shown as zero. */
   function measures(e: PracticeEntry): Array<[string, string]> {
@@ -36,6 +45,19 @@
     )
   }
 </script>
+
+{#snippet detail(e: PracticeEntry)}
+  {#if e.prompt}<p class="question">{e.prompt}</p>{/if}
+  <dl>
+    {#each measures(e) as [label, value] (label)}
+      <div><dt>{label}</dt><dd>{value}</dd></div>
+    {/each}
+  </dl>
+  <p class="fine">
+    {e.source ? `Read with ${e.source}.` : 'Saved before sources were recorded.'}
+    {#if e.focus}Focus: {e.focus}{e.confidence ? `, ${e.confidence} confidence` : ''}.{/if}
+  </p>
+{/snippet}
 
 <section class="card">
   <p class="eyebrow">Student in this browser</p>
@@ -62,22 +84,22 @@
 {:else}
   <TeacherProgress practice={state} />
 
-  <p class="eyebrow">Every saved recording</p>
-  {#each entries as e, i (i)}
+  <section class="card">
+    <p class="eyebrow">Latest recording · {when(latest.at)}</p>
+    {@render detail(latest)}
+  </section>
+
+  {#if earlier.length}
     <section class="card">
-      <p class="eyebrow">{when(e.at)}{i === 0 ? ' · latest' : ''}</p>
-      {#if e.prompt}<p class="question">{e.prompt}</p>{/if}
-      <dl>
-        {#each measures(e) as [label, value] (label)}
-          <div><dt>{label}</dt><dd>{value}</dd></div>
-        {/each}
-      </dl>
-      <p class="fine">
-        {e.source ? `Read with ${e.source}.` : 'Saved before sources were recorded.'}
-        {#if e.focus}Focus: {e.focus}{e.confidence ? `, ${e.confidence} confidence` : ''}.{/if}
-      </p>
+      <p class="eyebrow">Earlier recordings · tap to open</p>
+      {#each earlier as e, i (i)}
+        <details>
+          <summary><b>{when(e.at)}</b><span>{short(e)}</span></summary>
+          {@render detail(e)}
+        </details>
+      {/each}
     </section>
-  {/each}
+  {/if}
 {/if}
 
 <p class="fine">
@@ -92,6 +114,16 @@
   .totals b { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1.1; }
   .totals span { font-size: 12px; color: var(--ink-faint); }
   .stage { margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); }
+  details { border-top: 1px solid var(--line); }
+  summary {
+    display: flex; align-items: center; gap: 10px; min-height: var(--tap-min);
+    cursor: pointer; font-size: 13.5px;
+  }
+  summary span { margin-left: auto; color: var(--ink-faint); font-size: 12.5px; text-align: right; }
+  summary::after { content: '+'; font-weight: 800; color: var(--brand); }
+  details[open] summary::after { content: '−'; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] { padding-bottom: 12px; }
   .question { margin: 0 0 12px; font-weight: 700; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
   dl div { padding: 10px 12px; background: var(--paper-sunk); border-radius: 14px; }

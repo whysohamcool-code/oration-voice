@@ -14,11 +14,12 @@ import {
   canAdvance, choosePrompt, nextIntervalDays, sessionBudgetMinutes, speakSecondsFor,
 } from './shared/scheduling.ts'
 import {
-  briefFor, evaluate, hintFor, labelFor, listenNowFor, toolSkillsForFocus,
+  evaluate, hintFor, labelFor, toolSkillsForFocus,
   type Gap, type SubmissionSignals,
 } from './shared/evaluation.ts'
 import type { Acoustics } from './acoustics'
 import { startingLevel, WORRIES } from './intake'
+import { coachingFor } from './wording.ts'
 import { geminiListen, type Heard } from './gemini'
 import { geminiKey, load, logPractice, save, serverHasKey, today } from './store'
 import { stripDone, transcript as liveTranscript, transcriptFailed } from './voice'
@@ -98,12 +99,24 @@ function sessionComplete(body: { promptId?: string }) {
 }
 
 /** What the waveform alone can honestly say: sound and silence, never words. */
-function waveformOnly(seconds: number, a: Acoustics | null, speechFailed: boolean) {
+/** When the sound shows nothing to work on, these take turns. */
+const SOUND_ONLY = [
+  { now: 'Play it back once, all the way through.', next: 'This time, try to say one more sentence than before.' },
+  { now: 'Play it back and notice one moment that sounded fine.', next: 'This time, have your first sentence ready before you begin.' },
+  { now: 'Play it back as if a friend had sent it to you.', next: 'This time, end on a sentence you have chosen.' },
+]
+
+const OPENERS = [
+  (words: number) => `You got ${words} words out loud. That counts.`,
+  (words: number) => `${words} words, said aloud. That is practice done.`,
+  (words: number) => `That was ${words} words you did not keep in your head.`,
+]
+
+function waveformOnly(seconds: number, a: Acoustics | null, speechFailed: boolean, timesBefore: number) {
   const shown: Array<{ label: string; value: string; note?: string }> = [
     { label: 'Seconds recorded', value: String(seconds) },
   ]
-  let step = 'Play it back once, all the way through.'
-  let why = 'This time, try to say one more sentence than before.'
+  let { now: step, next: why } = SOUND_ONLY[timesBefore % SOUND_ONLY.length]
   if (a) {
     shown.push(
       { label: 'Silence', value: `${Math.round(a.pause_ratio * 100)}%` },
@@ -115,7 +128,7 @@ function waveformOnly(seconds: number, a: Acoustics | null, speechFailed: boolea
       : a.volume_consistency < 0.35 ? 'volume'
       : a.pitch_variation_semitones > 0 && a.pitch_variation_semitones < 2.5 ? 'expression'
       : null
-    if (gap) { step = listenNowFor(gap); why = briefFor(gap) }
+    if (gap) ({ now: step, next: why } = coachingFor(gap, timesBefore))
   }
   const missed = speechFailed
     ? 'Speech-to-text did not work in this browser. For feedback on your words, try Google Chrome with an internet connection.'
@@ -165,6 +178,7 @@ async function takesProcess(body: {
     const note = geminiFailed
       ? ' (Gemini did not answer, so check your key)'
       : ''
+    const heardBefore = load().log.filter((e) => e.words === null).length
     // No words, so only what the sound itself showed is logged.
     logPractice({
       at: new Date().toISOString(), prompt: body.promptText ?? '', source: 'waveform analysis only',
@@ -176,7 +190,10 @@ async function takesProcess(body: {
       pitchSemitones: acoustics?.pitch_variation_semitones ?? null,
       focus: null, confidence: null,
     })
-    return { ...waveformOnly(seconds, acoustics, transcriptFailed()), source: `waveform analysis${note}` }
+    return {
+      ...waveformOnly(seconds, acoustics, transcriptFailed(), heardBefore),
+      source: `waveform analysis${note}`,
+    }
   }
 
   const metrics = computeMetrics(text, seconds, source, acoustics)
@@ -212,17 +229,21 @@ async function takesProcess(body: {
     focus: labelFor(result.gap), confidence: result.confidence,
   })
 
+  // `s` was read before this take was logged, so these count earlier ones only.
+  const coaching = coachingFor(result.gap, s.log.filter((e) => e.focus === labelFor(result.gap)).length)
   const feedBack = [...(heard?.strengths ?? []), ...(heard?.observations ?? [])]
   if (!feedBack.length) {
-    feedBack.push(`You got ${metrics.word_count} words out loud. That counts.`)
+    feedBack.push(OPENERS[s.log.length % OPENERS.length](metrics.word_count))
   }
+  const hint = hintFor(result.gap, signals, heard?.observations ?? [])
 
   return {
     source,
     transcript: text,
     shown: studentFacingMetrics(metrics, []),
-    feedback: { feed_back: feedBack, feed_forward: { step: listenNowFor(result.gap), why: briefFor(result.gap) } },
-    hint: hintFor(result.gap, signals, heard?.observations ?? []),
+    feedback: { feed_back: feedBack, feed_forward: { step: coaching.now, why: coaching.next } },
+    // The general fallback only repeats the word count already said above.
+    hint: /^You spoke for d+ seconds and got d+ words out.$/.test(hint) ? '' : hint,
     reading: { label: labelFor(result.gap), confidence: result.confidence },
   }
 }

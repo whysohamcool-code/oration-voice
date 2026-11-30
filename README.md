@@ -156,7 +156,9 @@ al. 2019). Those trials tested other interventions, not this app.
 2. **Decide with written rules.** `src/lib/shared/evaluation.ts` picks one thing
    to work on and says how confident it is. A model never picks it.
 3. **Say it as a next step.** The “right now” and “this time” lines are written
-   in advance. With Gemini, it also transcribes and adds one short observation.
+   in advance, and each focus takes turns among three wordings
+   (`src/lib/wording.ts`). With Gemini, it also transcribes and adds one short
+   observation.
 4. **Choose what comes next.** That focus decides which warm-ups come first.
 
 ### What we deliberately never do
