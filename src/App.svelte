@@ -5,6 +5,7 @@
   import Practise from './routes/Practise.svelte'
   import You from './routes/You.svelte'
   import Onboarding from './routes/Onboarding.svelte'
+  import Teacher from './routes/Teacher.svelte'
   import Icon from './lib/Icon.svelte'
   import { geminiKey, setGeminiKey, serverHasKey, reset, load } from './lib/store'
   import { canTranscribe } from './lib/voice'
@@ -19,7 +20,16 @@
   let speakBusy = $state(false)
   // The self-check: before the first task, or again from Settings.
   let asking = $state<'before-task' | 'from-settings' | null>(null)
-  const showTabs = $derived(!speakBusy && !inSession && !asking)
+  // The classroom demo sits beside the student app, not inside it.
+  let teaching = $state(false)
+  const idle = $derived(!speakBusy && !inSession && !asking)
+  const showTabs = $derived(idle && !teaching)
+
+  function switchView() {
+    settingsOpen = false
+    teaching = !teaching
+    window.scrollTo(0, 0)
+  }
 
   function begin(plan: SessionPlan) {
     settingsOpen = false
@@ -77,12 +87,19 @@
 
 <header class="topbar">
   <span class="brand">Oration</span>
-  {#if showTabs}
-    <button class="link-btn settings" aria-expanded={settingsOpen}
-            onclick={() => (settingsOpen = !settingsOpen)}>
-      Settings
-    </button>
-  {/if}
+  <span class="actions">
+    {#if idle}
+      <button class="link-btn settings" onclick={switchView}>
+        {teaching ? 'Student view' : 'Teacher view'}
+      </button>
+    {/if}
+    {#if showTabs}
+      <button class="link-btn settings" aria-expanded={settingsOpen}
+              onclick={() => (settingsOpen = !settingsOpen)}>
+        Settings
+      </button>
+    {/if}
+  </span>
 </header>
 
 {#if settingsOpen && showTabs}
@@ -116,7 +133,10 @@
 {/if}
 
 <main class:tabbed={showTabs}>
-  <div hidden={tab !== 'today'}>
+  {#if teaching}
+    <Teacher />
+  {/if}
+  <div hidden={teaching || tab !== 'today'}>
     {#if asking}
       <Onboarding onDone={answered} onBack={() => (asking = null)} />
     {:else if inSession}
@@ -133,12 +153,12 @@
     {/if}
   </div>
   {#if practiseOpened}
-    <div hidden={tab !== 'practise'}>
+    <div hidden={teaching || tab !== 'practise'}>
       <Practise {focus} />
     </div>
   {/if}
   <!-- Mounted fresh each visit, so the board is never stale. -->
-  {#if tab === 'you'}
+  {#if tab === 'you' && !teaching}
     <You />
   {/if}
 </main>
@@ -169,6 +189,7 @@
     font-family: var(--font-display); font-weight: 800; font-size: 22px;
     letter-spacing: -0.02em; color: var(--brand);
   }
+  .actions { display: flex; gap: 4px; }
   .settings { font-size: 14px; }
   .panel { width: calc(100% - 36px); max-width: 444px; margin: 0 auto 14px; display: grid; gap: 10px; }
   .panel p { margin: 0; }

@@ -21,7 +21,7 @@ import type { Acoustics } from './acoustics'
 import { startingLevel, WORRIES } from './intake'
 import { geminiListen, type Heard } from './gemini'
 import { geminiKey, load, save, serverHasKey, today } from './store'
-import { stripDone, transcript as liveTranscript } from './voice'
+import { stripDone, transcript as liveTranscript, transcriptFailed } from './voice'
 
 export const recordings = new Map<string, Blob>()
 
@@ -98,7 +98,7 @@ function sessionComplete(body: { promptId?: string }) {
 }
 
 /** What the waveform alone can honestly say: sound and silence, never words. */
-function waveformOnly(seconds: number, a: Acoustics | null) {
+function waveformOnly(seconds: number, a: Acoustics | null, speechFailed: boolean) {
   const shown: Array<{ label: string; value: string; note?: string }> = [
     { label: 'Seconds recorded', value: String(seconds) },
   ]
@@ -117,11 +117,14 @@ function waveformOnly(seconds: number, a: Acoustics | null) {
       : null
     if (gap) { step = listenNowFor(gap); why = briefFor(gap) }
   }
+  const missed = speechFailed
+    ? 'Speech-to-text did not work in this browser. For feedback on your words, try Google Chrome with an internet connection.'
+    : 'No words were picked up.'
   const feed_back = [
     `You recorded for ${seconds} seconds. That counts.`,
     a
-      ? 'No words were picked up, so this is read from the sound of your recording only.'
-      : 'No words were picked up, and this browser could not read the sound of the recording.',
+      ? `${missed} This is read from the sound of your recording only.`
+      : `${missed} This browser could not read the sound of the recording either.`,
   ]
   return { transcript: '', shown, feedback: { feed_back, feed_forward: { step, why } }, reading: null }
 }
@@ -162,7 +165,7 @@ async function takesProcess(body: {
     const note = geminiFailed
       ? ' (Gemini did not answer, so check your key)'
       : ''
-    return { ...waveformOnly(seconds, acoustics), source: `waveform analysis${note}` }
+    return { ...waveformOnly(seconds, acoustics, transcriptFailed()), source: `waveform analysis${note}` }
   }
 
   const metrics = computeMetrics(text, seconds, source, acoustics)

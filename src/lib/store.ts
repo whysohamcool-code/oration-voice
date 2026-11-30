@@ -2,6 +2,7 @@
 import type { SubmissionSignals } from './shared/evaluation.ts'
 import type { ScheduleEntry } from './shared/scheduling.ts'
 import type { Answers } from './intake.ts'
+import type { Rubric } from './shared/rubric.ts'
 
 export interface State {
   xp: number
@@ -43,7 +44,41 @@ export function save(state: State): void {
 
 export function reset(): void {
   memory = fresh()
-  try { localStorage.removeItem(KEY) } catch { /* nothing stored */ }
+  classMemory = freshClass()
+  try {
+    localStorage.removeItem(KEY)
+    localStorage.removeItem(CLASS)
+  } catch { /* nothing stored */ }
+}
+
+/** The teacher demo's sample class, kept apart from the student's practice. */
+export type ClassMode = 'groups' | 'class'
+
+export interface ClassState {
+  stage: 'plan' | 'live' | 'after'
+  mode: ClassMode
+  /** Index into the activities that suit the mode. */
+  activity: number
+  /** What the teacher marked, by sample student's name. */
+  turns: Record<string, Rubric>
+}
+
+const CLASS = 'oration.demoClass'
+const freshClass = (): ClassState => ({ stage: 'plan', mode: 'groups', activity: 0, turns: {} })
+
+let classMemory = freshClass()
+
+export function loadClass(): ClassState {
+  try {
+    const raw = localStorage.getItem(CLASS)
+    if (raw) classMemory = { ...freshClass(), ...JSON.parse(raw) }
+  } catch { /* private window: keep it in memory */ }
+  return classMemory
+}
+
+export function saveClass(state: ClassState): void {
+  classMemory = state
+  try { localStorage.setItem(CLASS, JSON.stringify(state)) } catch { /* see above */ }
 }
 
 /** The date where the student is, not in UTC: 1 am in India is already today. */

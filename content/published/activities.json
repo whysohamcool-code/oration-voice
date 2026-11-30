@@ -1,0 +1,99 @@
+[
+  {
+    "title": "Two truths, one made up",
+    "steps": [
+      "In your group, each person says three short things about themselves. Two are true, one is invented.",
+      "The group guesses which one was made up.",
+      "Move on to the next person straight away."
+    ],
+    "group_size": 4,
+    "suits_rungs": [
+      4
+    ]
+  },
+  {
+    "title": "Thirty seconds on something you own",
+    "steps": [
+      "Each person picks one object they have with them.",
+      "Thirty seconds on where it came from and why they still have it.",
+      "No questions from the group until everyone has spoken."
+    ],
+    "group_size": 4,
+    "suits_rungs": [
+      4
+    ]
+  },
+  {
+    "title": "Explain it to someone who has never heard of it",
+    "steps": [
+      "Each person picks something they know well — a game, a recipe, a route home.",
+      "Explain it to the group as if they know nothing about it.",
+      "The group may ask one question each at the end."
+    ],
+    "group_size": 4,
+    "suits_rungs": [
+      4
+    ]
+  },
+  {
+    "title": "The one-minute story",
+    "steps": [
+      "Each person tells the group about a day that did not go to plan.",
+      "One minute each. A beginning, a middle and an end.",
+      "The group says one thing they remember afterwards."
+    ],
+    "group_size": 4,
+    "suits_rungs": [
+      4
+    ]
+  },
+  {
+    "title": "Agree or disagree",
+    "steps": [
+      "Read out a statement, for example: homework should be optional.",
+      "Each person says whether they agree and gives one reason.",
+      "Nobody may repeat a reason already given."
+    ],
+    "group_size": 5,
+    "suits_rungs": [
+      4,
+      5
+    ]
+  },
+  {
+    "title": "Tell the class one thing you learned this week",
+    "steps": [
+      "Each student comes to the front for under a minute.",
+      "One thing they learned this week, in or out of school, and why it stuck.",
+      "The class listens. No comments between speakers."
+    ],
+    "group_size": null,
+    "suits_rungs": [
+      5
+    ]
+  },
+  {
+    "title": "Introduce someone else",
+    "steps": [
+      "In pairs, each person spends two minutes learning about the other.",
+      "Each student then introduces their partner to the whole class in thirty seconds.",
+      "The partner stays seated."
+    ],
+    "group_size": 2,
+    "suits_rungs": [
+      5
+    ]
+  },
+  {
+    "title": "Two minutes, no notes",
+    "steps": [
+      "Give each student their topic a day in advance.",
+      "Two minutes at the front, no notes and no slides.",
+      "The class holds its questions until the end of all the turns."
+    ],
+    "group_size": null,
+    "suits_rungs": [
+      5
+    ]
+  }
+]

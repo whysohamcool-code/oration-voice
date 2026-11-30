@@ -76,6 +76,22 @@ Open the printed address in **Google Chrome** and allow the microphone.
 6. Open **Practise** for openers and warm-ups.
 7. Open **Leaderboard**. It ranks effort only (20 points a session). With no
    sign-in, the other rows are clearly labelled sample classmates.
+8. Tap **Teacher view** at the top for the classroom demo: pick groups or the
+   whole class and an activity, start the class, mark a few turns, then finish
+   to see the one next step each student would receive.
+
+## The teacher view (a demo)
+
+A simple version of the classroom half, with no sign-in and a made-up class of
+eight. It is not connected to the student practice in this demo, and nothing is
+sent anywhere.
+
+- **Plan.** Small groups or whole class, and a class activity. Students carry a
+  readiness label (sample data), listed alphabetically. No score or ranking.
+- **Score a live turn.** Composure, clarity and shape, each marked by what the
+  teacher saw. Nothing scores accent.
+- **After class.** Each student who spoke gets one next step, with no score,
+  level or comparison, using the rules in `src/lib/shared/rubric.ts`.
 
 ## With and without a key
 
@@ -200,15 +216,17 @@ which we will confirm before use.
 ## What is real and what is simplified
 
 This is a small slice of the full Oration product, which has accounts, a Supabase
-backend and a teacher's tool for live class turns.
+backend and a fuller teacher's tool for live class turns.
 
 - **Copied from the product:** the screens' logic, redesigned for this
   prototype, plus the waveform analyser, the metrics, the scheduling and focus
   rules, and the practice content for fear (stages, questions, openers,
-  warm-ups and reframes).
+  warm-ups and reframes). The teacher demo reuses the live-class rubric and the
+  class activities; its screen is a new, smaller one.
 - **Replaced for the prototype:** `src/lib/supabase.ts` and `src/lib/backend.ts`
   answer in the browser instead of Supabase Edge Functions.
-- **Left out:** sign-in, the teacher side, anxiety questionnaires and progress
+- **Left out:** sign-in, real classes and saved class records, the link from
+  class feedback to home practice, anxiety questionnaires and progress
   charts.
 
 ## Privacy

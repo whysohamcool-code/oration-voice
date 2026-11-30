@@ -23,6 +23,15 @@ let rec: any = null
 let live = false
 let kept = ''
 let current = ''
+let failed = false
+
+/**
+ * True when the browser's speech-to-text could not run at all, as opposed to
+ * hearing nothing. Some browsers record fine but cannot turn speech into text.
+ */
+export function transcriptFailed(): boolean {
+  return !Recognition || failed
+}
 
 const full = () => `${kept} ${current}`.trim()
 
@@ -34,6 +43,7 @@ export function startTranscript(onText: (text: string) => void, onDone: () => vo
   stopTranscript()
   kept = ''
   current = ''
+  failed = false
   if (!Recognition) return
   live = true
   const start = () => {
@@ -49,7 +59,11 @@ export function startTranscript(onText: (text: string) => void, onDone: () => vo
       if (live && DONE.test(full())) onDone()
     }
     mine.onerror = (e: any) => {
-      if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error)) live = false
+      if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network', 'language-not-supported']
+        .includes(e.error)) {
+        live = false
+        failed = true
+      }
     }
     // Browsers end a session after a pause: keep the words and start again.
     mine.onend = () => {
@@ -58,7 +72,7 @@ export function startTranscript(onText: (text: string) => void, onDone: () => vo
       current = ''
       if (live) setTimeout(() => { if (live && rec === mine) start() }, 150)
     }
-    try { mine.start() } catch { /* recognition unavailable: waveform only */ }
+    try { mine.start() } catch { failed = true /* waveform only */ }
   }
   start()
 }
