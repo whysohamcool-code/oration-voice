@@ -61,10 +61,10 @@ jobs:
 
       - name: With a key, the server forwards to Gemini and never hands the key out
         run: |
-          printf 'GEMINI_API_KEY=not-a-real-key-ci-only\nPORT=8090\n' > .env
+          printf 'GEMINI_API_KEY=not-a-real-key-ci-only\n' > .env
           docker compose up --detach --wait
-          url=http://localhost:8090/api/gemini/gemini-flash-latest:generateContent
-          test "$(curl -fsS http://localhost:8090/api/status)" = '{"gemini":true}'
+          url=http://localhost:8080/api/gemini/gemini-flash-latest:generateContent
+          test "$(curl -fsS http://localhost:8080/api/status)" = '{"gemini":true}'
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$url")" = 403
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'x-oration: 1' "$url")" = 405
           # Google rejecting the made-up key proves the request reached Google.
@@ -72,7 +72,7 @@ jobs:
             -H 'Content-Type: application/json' -d '{"contents":[{"parts":[{"text":"hi"}]}]}' "$url")
           echo "Gemini answered HTTP $code"
           grep -qi 'API key not valid' reply.json
-          mkdir served && wget -q -r -np -nH -P served http://localhost:8090/
+          mkdir served && wget -q -r -np -nH -P served http://localhost:8080/
           if grep -r 'not-a-real-key-ci-only' served reply.json; then echo 'key leaked'; exit 1; fi
 
       - name: Server logs

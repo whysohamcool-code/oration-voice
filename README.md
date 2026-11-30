@@ -41,15 +41,16 @@ works without one.
 
 ### Environment variables
 
-Listed with placeholders in [.env.example](.env.example). Both are optional.
+Listed with a placeholder in [.env.example](.env.example). It is optional.
 
 | Variable | What it does | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Lets Gemini listen to recordings. Held by the server in the container and never sent to the browser | not set |
-| `PORT` | Port on your computer | `8080` |
 
-To set them, copy `.env.example` to `.env`, edit it, and run
-`docker compose up` again. The app is only reachable from your own computer.
+To set it, copy `.env.example` to `.env`, edit it, and run
+`docker compose up` again. The app is served on port 8080. Other devices on your
+network may be able to reach it, and with a key set they could make requests
+that use it, so add a key only on a network you trust.
 
 Use the `localhost` address. Browsers block the microphone on plain `http` at
 any other address, such as your computer's network IP.
