@@ -1,139 +1,165 @@
 /**
- * Oration prototype: bright stage.
- * Cobalt is the stage and the actions. Marigold is the voice and the wins.
- * One light theme, chosen on purpose.
+ * Oration prototype: the rehearsal studio.
+ *
+ * Black stage, off-white type, hairline rules, square edges. The one colour is
+ * the red recording light (and errors). Neutrals carry no blue.
  */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --paper: #f3f5fd;
-  --paper-raised: #ffffff;
-  --paper-sunk: #eceffa;
-  --ink: #12143a;
-  --ink-soft: #42456b;
-  --ink-faint: #5c5f85;
-  --line: #dde1f3;
+  /* primitives: neutral, very slightly warm */
+  --neutral-950: oklch(0.16 0.003 80);
+  --neutral-900: oklch(0.205 0.004 80);
+  --neutral-850: oklch(0.245 0.004 80);
+  --neutral-700: oklch(0.33 0.005 80);
+  --neutral-400: oklch(0.69 0.008 80);
+  --neutral-300: oklch(0.81 0.008 80);
+  --neutral-50: oklch(0.955 0.007 85);
 
-  --brand: #2f45e6;
-  --brand-bright: #4358f0;
-  --brand-deep: #2436c4;
-  --brand-dark: #17238f;
-  --brand-dim: #c5ccfb;
+  /* primitives: red */
+  --red-950: oklch(0.255 0.06 28);
+  --red-600: oklch(0.575 0.2 28);
+  --red-300: oklch(0.76 0.13 28);
 
-  --sun: #ffc233;
-  --sun-soft: #fff1cb;
-  --sun-line: #f6d57c;
-  --sun-ink: #4a3200;
+  /* roles */
+  --paper: var(--neutral-950);
+  --paper-raised: var(--neutral-900);
+  --paper-sunk: var(--neutral-850);
+  --line: var(--neutral-700);
+  --ink: var(--neutral-50);
+  --ink-soft: var(--neutral-300);
+  --ink-faint: var(--neutral-400);
 
-  --teal: var(--brand);
-  --teal-soft: #e9ecff;
-  --teal-line: #c5ccfb;
-  --teal-ink: #1b289a;
-  --accent: var(--brand);
-  --accent-soft: var(--teal-soft);
-  --accent-line: var(--teal-line);
-  --accent-ink: var(--teal-ink);
-  --accent-deep: var(--brand-dark);
-  --accent-glow: rgba(47, 69, 230, 0.16);
+  --brand: var(--neutral-50);        /* the one filled action: white */
+  --brand-hover: oklch(1 0 0);
+  --brand-text: var(--neutral-50);
+  --brand-dim: var(--neutral-700);
+  --on-brand: var(--neutral-950);
+  --stage: var(--neutral-950);
+  --stage-line: var(--line);
+  --stage-text: var(--ink-soft);
+  --highlight: var(--neutral-50);
+  --on-highlight: var(--neutral-950);
+  --highlight-bg: var(--neutral-900);
+  --highlight-line: var(--neutral-700);
+  --highlight-ink: var(--neutral-50);
 
-  --danger: #c42b3a;
-  --danger-soft: #fde7e9;
+  --teal: var(--ink);
+  --teal-soft: var(--neutral-900);
+  --teal-line: var(--neutral-700);
+  --teal-ink: var(--ink);
+  --accent: var(--ink);
+  --accent-soft: var(--neutral-900);
+  --accent-line: var(--neutral-700);
+  --accent-ink: var(--ink);
+  --accent-deep: var(--neutral-700);
+  --accent-glow: transparent;
 
-  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
-  --font-body: 'Figtree', system-ui, sans-serif;
-  --font-mono: 'Figtree', system-ui, sans-serif;
+  --live: var(--red-600);
+  --danger: var(--red-300);
+  --danger-solid: var(--red-600);
+  --danger-soft: var(--red-950);
 
-  --radius: 22px;
-  --shadow-sm: 0 1px 2px rgba(23, 35, 143, 0.05), 0 8px 24px -16px rgba(23, 35, 143, 0.22);
-  --shadow-md: 0 18px 40px -20px rgba(23, 35, 143, 0.45);
+  /* type: one family, the wide cut for headlines */
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --wide: 118%;
+  --text-caption: 0.8125rem;
+  --text-ui: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-title: 1.375rem;
+  --text-heading: 1.875rem;
+  --text-display: 2.375rem;
+  --text-poster: clamp(2.75rem, 13vw, 3.5rem);
+
+  --radius: 4px;
+  --shadow-sm: none;
+  --shadow-md: none;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --tap-min: 44px;
 }
 
 * { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: var(--text-body);
   line-height: 1.5;
   min-height: 100vh;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
 }
-button, input, select, textarea { font-family: inherit; font-size: inherit; }
+button, input, select, textarea { font-family: inherit; font-size: var(--text-body); }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--paper); }
 
-/* Every pressable thing answers the finger. */
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.timer, .count, .num b, .reps-label { font-variant-numeric: tabular-nums; }
+
 button { transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease; }
-button:active:not(:disabled) { transform: scale(0.97); }
+button:active:not(:disabled) { transform: scale(0.98); }
 
-.card {
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
-}
+/* A section is a ruled block, not a box. */
+.card { border-top: 1px solid var(--line); padding: 22px 0; }
 
-/* A short rise when a screen or step arrives. */
-.shell > * {
-  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
-}
-@starting-style {
-  .shell > * { opacity: 0; transform: translateY(10px); }
-}
+.shell > * { transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out); }
+@starting-style { .shell > * { opacity: 0; transform: translateY(10px); } }
 
 .eyebrow {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--ink-faint); margin: 0 0 10px;
+  font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px;
 }
 h1.display, h2.display {
-  font-family: var(--font-display); font-weight: 700; font-size: 29px; line-height: 1.14;
-  letter-spacing: -0.015em; margin: 0 0 8px; text-wrap: balance;
+  font-weight: 800; font-stretch: var(--wide); font-size: var(--text-heading);
+  line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 12px;
 }
-.sub { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 20px; }
+.sub { color: var(--ink-soft); font-size: var(--text-body); margin: 0 0 20px; }
 
 .btn {
-  border: 2px solid transparent; border-radius: 999px; padding: 13px 22px;
-  font-size: 16px; font-weight: 700; min-height: 52px;
+  border: 1px solid transparent; border-radius: var(--radius); padding: 14px 20px;
+  font-size: var(--text-body); font-weight: 700; min-height: 54px;
 }
-.btn-primary { background: var(--brand); color: #fff; }
-.btn-secondary { background: var(--paper-raised); border-color: var(--line); color: var(--ink); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-block { width: 100%; }
 
-.msg { font-size: 14px; padding: 12px 14px; border-radius: 14px; margin-top: 12px; }
+.msg { font-size: var(--text-ui); padding: 12px 14px; border-radius: var(--radius); margin-top: 12px; }
 .msg-error { background: var(--danger-soft); color: var(--danger); }
-.msg-info { background: var(--teal-soft); color: var(--teal-ink); }
+.msg-info { background: var(--paper-raised); color: var(--ink); }
 
 .link-btn {
-  background: none; border: none; color: var(--brand); font-size: 14.5px; font-weight: 600;
-  text-decoration: underline; text-underline-offset: 3px; padding: 8px; min-height: var(--tap-min);
+  background: none; border: none; color: var(--ink); font-size: var(--text-ui); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  padding: 8px 4px; min-height: var(--tap-min);
 }
 
-/* A small secondary action with an icon, large enough for a thumb. */
 .chip-btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap-min);
-  padding: 0 18px 0 14px; border-radius: 999px; border: 1.5px solid var(--teal-line);
-  background: var(--teal-soft); color: var(--teal-ink); font-size: 14.5px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 9px; min-height: var(--tap-min);
+  padding: 0 16px 0 13px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font-size: var(--text-ui); font-weight: 600;
 }
 
 .hidden { display: none !important; }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-primary:hover:not(:disabled) { background: var(--brand-deep); }
-  .btn-secondary:hover:not(:disabled) { border-color: var(--brand); }
+  .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+  .btn-secondary:hover:not(:disabled), .chip-btn:hover { border-color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
