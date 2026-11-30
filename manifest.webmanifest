@@ -1,0 +1,26 @@
+{
+  "name": "Oration",
+  "short_name": "Oration",
+  "description": "Get past the fear of public speaking, privately, at your own pace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5fd",
+  "theme_color": "#f3f5fd",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./ori-wave.png",
+      "sizes": "360x360",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./ori-wave.png",
+      "sizes": "360x360",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
